@@ -4,6 +4,10 @@ Releases and version numbers come from `knowledge/releases.yaml`, which also fee
 
 ## Unreleased
 
+### Added (Power BI model for NDL data quality, 30 November 2026)
+
+- `analytics/powerbi/`: a Power BI semantic model, report and dashboard built from the assessment files, refreshing daily. 8 tables, 17 measures with tooltip descriptions, generated Power Query and TMDL, and checks D-ndl-1 to D-ndl-4 (`tests/test_powerbi_model.py`, 11 tests including a negative test for each check). Separate from the DAM Policy analytics model.
+
 ### Added (worked example, 20 November 2026)
 
 - `examples/register-method-field`: a field can be valid and still incomplete. The kit measures the Digital Economy Act register of information sharing agreements (667 agreements, read 20 November 2026). Every method value is present and valid. But 3 agreements whose own text says data moves through DWP's Citizen API record another method, so a consistency rule fails (99.55% against 99.8%, High). `scripts/read_dea_register.py` reads the register's pages into a CSV with two derived 0/1 columns. The register's data isn't committed, following D-LIC-01.
