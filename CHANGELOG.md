@@ -4,6 +4,10 @@ Releases and version numbers come from `knowledge/releases.yaml`, which also fee
 
 ## Unreleased
 
+### Added (Power BI model of the whole data.gov.uk catalogue, 30 November 2026)
+
+- `analytics/powerbi/datagovuk/`: a Power BI model that reads all 60,923 data.gov.uk dataset records from the public catalogue API each day and assesses them against 12 DAM Policy and data quality checks (6 more listed as not assessable from the catalogue). Contact details are never loaded. Checks D-dgu-1 to D-dgu-4 (`tests/test_powerbi_datagovuk.py`, 10 tests).
+
 ### Added (Power BI model for NDL data quality, 30 November 2026)
 
 - `analytics/powerbi/`: a Power BI semantic model, report and dashboard built from the assessment files, refreshing daily. 8 tables, 17 measures with tooltip descriptions, generated Power Query and TMDL, and checks D-ndl-1 to D-ndl-5 (`tests/test_powerbi_model.py`, 14 tests including a negative test for each check). The report uses the GOV.UK web palette, Arial, a primary blue header band and an outline icon on each headline tile (`analytics/powerbi/icons/`). Separate from the DAM Policy analytics model.

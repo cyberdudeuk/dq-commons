@@ -1,0 +1,84 @@
+{
+  "model": "data.gov.uk catalogue - DAM Policy and data quality",
+  "captured": "2026-11-30",
+  "assessed_at_utc": "2026-11-30 05:17",
+  "how": "DAX query view after the refresh that followed the D-dgu-1 fix; each measure read next to the share recomputed from its raw column in the same query",
+  "population": {
+    "assessed": 60923,
+    "catalogue": 60923,
+    "distinct_ids": 60923,
+    "blank_ids": 0
+  },
+  "blank_check_values": {
+    "DAM-1": 0,
+    "DAM-4": 0,
+    "CDA-2": 0,
+    "CDA-3": 0,
+    "NDL-1": 0,
+    "NDL-2": 0,
+    "DQ-1": 0,
+    "FAIR-1": 0,
+    "FAIR-2": 0,
+    "DGU-1": 0,
+    "DGU-2": 0,
+    "DGU-3": 0
+  },
+  "headline": {
+    "publishers": 1177,
+    "harvested": 47340,
+    "mean_dataset_score": "57.34",
+    "datasets_meeting_every_check": 1
+  },
+  "checks": {
+    "DAM-1": {
+      "measure": "1.0000",
+      "raw": "1.0000"
+    },
+    "DAM-4": {
+      "measure": "0.5939",
+      "raw": "0.5939"
+    },
+    "CDA-2": {
+      "measure": "0.3742",
+      "raw": "0.3742"
+    },
+    "CDA-3": {
+      "measure": "0.8149",
+      "raw": "0.8149"
+    },
+    "NDL-1": {
+      "measure": "0.5672",
+      "raw": "0.5672"
+    },
+    "NDL-2": {
+      "measure": "0.5214",
+      "raw": "0.5214"
+    },
+    "DQ-1": {
+      "measure": "0.4827",
+      "raw": "0.4827"
+    },
+    "FAIR-1": {
+      "measure": "0.2232",
+      "raw": "0.2232"
+    },
+    "FAIR-2": {
+      "measure": "0.0839",
+      "raw": "0.0839"
+    },
+    "DGU-1": {
+      "measure": "0.8010",
+      "raw": "0.8010"
+    },
+    "DGU-2": {
+      "measure": "0.8607",
+      "raw": "0.8607"
+    },
+    "DGU-3": {
+      "measure": "0.5572",
+      "raw": "0.5572"
+    }
+  },
+  "independent_check": "Before the fix, a separate JavaScript implementation run in the browser against the live API matched Power BI's 12 flags for the first 17 records by name. After the fix, blanks (0) and measure-to-raw agreement were rechecked; the record-level comparison was not repeated.",
+  "defect_found": "D-dgu-1: CDA-2 was blank for 30,308 records before the fix (3.05% met); after it, 37.42% met with no blanks."
+}

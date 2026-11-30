@@ -1,5 +1,10 @@
 # Build journal
 
+## 2026-11-30 — Power BI model of the whole data.gov.uk catalogue (no release)
+- **Built:** semantic model "data.gov.uk catalogue - DAM Policy and data quality", reading every record from the data.gov.uk API (60,923 datasets, 1,177 publishers) and refreshing daily at 06:30 London time.
+- **Defect D-dgu-1, fixed:** `temporal_coverage-from/-to` are lists or numbers in about half the records. Converting them to text raised errors that Power BI loaded as blanks without failing: 30,308 records had no value for CDA-2, which read 3.05% met. The check now handles lists and numbers (37.42% met) and the query fails the refresh if any check errors. Found by counting blanks per check after the first load.
+- **Verified:** population read in full (60,923 of 60,923, no duplicate or blank ids); every check measure equals the share recomputed from its column; before the fix, an independent JavaScript implementation against the live API matched the 12 flags for the first 17 records.
+
 ## 2026-11-30 — Power BI model for NDL data quality (no release)
 - **Built:** semantic model "NDL data quality (DQ Commons)" in the owner's Power BI workspace, reading `assessments/` over an anonymous GitHub connection; report "NDL data quality report" (Overview page) pinned live to dashboard "NDL data quality"; daily refresh at 07:00 London time. Separate from the DAM Policy analytics model.
 - **Verified:** all 17 measures and 5 table row counts read back in the DAX query view equal the values recomputed from the source files (`analytics/powerbi/evidence/2026-11-30-measures.json`); the page was inspected after each change (two card labels were truncated and now wrap; a notice that hard-coded page counts was rewritten so it cannot go stale).
