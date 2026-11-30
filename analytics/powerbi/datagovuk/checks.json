@@ -1,0 +1,20 @@
+[
+ {"id": "DAM-1", "label": "Owner organisation named", "source": "DAM", "dimension": "metadata", "assessable": true, "basis": "The record has a publishing organisation."},
+ {"id": "DAM-2", "label": "Accountable data owner role shown", "source": "DAM", "dimension": "metadata", "assessable": false, "basis": "The catalogue has no data owner role field."},
+ {"id": "DAM-3", "label": "DQAP or equivalent linked", "source": "DAM / DQAP", "dimension": "metadata", "assessable": false, "basis": "The catalogue has no data quality action plan field."},
+ {"id": "DAM-4", "label": "Metadata updated in the last 12 months", "source": "DAM / CDA", "dimension": "timeliness", "assessable": true, "basis": "metadata_modified is within 365 days of the refresh. A proxy for review: it shows the record changed, not that it was reviewed."},
+ {"id": "CDA-1", "label": "Security classification stated", "source": "CDA", "dimension": "metadata", "assessable": false, "basis": "Everything on data.gov.uk is published openly; the catalogue has no classification field."},
+ {"id": "CDA-2", "label": "Time period stated", "source": "CDA", "dimension": "metadata", "assessable": true, "basis": "temporal_coverage-from or temporal_coverage-to is filled in."},
+ {"id": "CDA-3", "label": "Licence stated", "source": "CDA", "dimension": "metadata", "assessable": true, "basis": "license_id, or the licence field that harvested records carry, is filled in."},
+ {"id": "CDA-4", "label": "Schema or standard declared", "source": "CDA", "dimension": "validity", "assessable": false, "basis": "Too few records carry a schema field to assess fairly (1 in 1,000 sampled on 30 November 2026)."},
+ {"id": "NDL-1", "label": "Metadata updated in the last 6 months", "source": "NDL", "dimension": "timeliness", "assessable": true, "basis": "metadata_modified is within 183 days of the refresh. Same proxy as DAM-4."},
+ {"id": "NDL-2", "label": "Update frequency stated", "source": "NDL", "dimension": "timeliness", "assessable": true, "basis": "frequency-of-update or update_frequency is filled in."},
+ {"id": "DQ-1", "label": "Geography stated", "source": "DQAP", "dimension": "metadata", "assessable": true, "basis": "A spatial extent or bounding box is filled in."},
+ {"id": "DQ-2", "label": "Quality caveats stated", "source": "DQAP", "dimension": "accuracy", "assessable": false, "basis": "Needs the description to be read; not assessed automatically."},
+ {"id": "DQ-3", "label": "Methodology linked", "source": "DQAP", "dimension": "accuracy", "assessable": false, "basis": "Needs the description and links to be read; not assessed automatically."},
+ {"id": "FAIR-1", "label": "Open machine-readable format offered", "source": "FAIR", "dimension": "metadata", "assessable": true, "basis": "At least one resource is CSV, TSV, JSON, GeoJSON, JSON-LD, XML, RDF, TTL, ODS, GPKG, KML, GML or Parquet, as labelled by the publisher."},
+ {"id": "FAIR-2", "label": "API offered", "source": "FAIR", "dimension": "metadata", "assessable": true, "basis": "At least one resource is labelled as an API or OGC or ESRI web service."},
+ {"id": "DGU-1", "label": "At least one data link", "source": "data.gov.uk", "dimension": "completeness", "assessable": true, "basis": "The record lists at least one resource."},
+ {"id": "DGU-2", "label": "Description of at least 100 characters", "source": "data.gov.uk", "dimension": "metadata", "assessable": true, "basis": "The notes field has 100 or more characters."},
+ {"id": "DGU-3", "label": "Contact route stated", "source": "data.gov.uk", "dimension": "metadata", "assessable": true, "basis": "A contact or FOI field is filled in. Only whether it is filled in is read; contact details are never loaded."}
+]
