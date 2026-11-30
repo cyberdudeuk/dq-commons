@@ -26,6 +26,9 @@ The theme was entered through Customize theme, because the service would not acc
 
 Power BI's standard card visual has no entrance animation, so the report has none.
 
+The DAM Policy Analytics report (dam-returns-pipeline) uses the same palette by lens: each card strip has a title and a 6-pixel accent bar on every tile, returns process `#1D70B8`, content and capability `#B7592A`, coverage, reconciliation, operations and governance `#7F65B7`, under a `#1D70B8` header band.
+
+
 ## Tables
 
 | Table | Source file | Grain |
