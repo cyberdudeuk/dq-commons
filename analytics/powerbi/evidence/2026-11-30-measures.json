@@ -1,0 +1,38 @@
+{
+  "model": "NDL data quality (DQ Commons)",
+  "workspace": "My workspace",
+  "captured": "2026-11-30",
+  "how": "DAX query view in the Power BI service, after the measures script (SHA-256 eb2bd3dbaaf8) was applied",
+  "as_of": "2026-10-14",
+  "measures": {
+    "Pages assessed": "84",
+    "Mean page score": "50.93",
+    "Mean CDA metadata coverage": "46.42",
+    "Pages red": "36",
+    "Pages amber": "47",
+    "Pages green": "1",
+    "Last assessed": "2026-10-14",
+    "Checks meeting target": "3",
+    "Critical-priority checks": "3",
+    "Chart files": "8",
+    "Chart rules met": "43",
+    "Chart rules total": "49",
+    "Chart rules met %": "0.8776",
+    "Chart files not trustworthy": "6",
+    "Charts last measured": "2026-10-14",
+    "Open chart issues": "6",
+    "High-priority chart issues": "5"
+  },
+  "rows": {
+    "NdlPageChecks": "1680",
+    "NdlChecks": "20",
+    "NdlCdaCoverage": "1092",
+    "ChartRules": "49",
+    "ChartHistory": "49"
+  },
+  "relationships": {
+    "count_excluding_date_tables": "6",
+    "ChartIssues": "'ChartIssues'[AssetId] *[<-]1 'ChartAssets'[AssetId]"
+  },
+  "measure_count": "17"
+}

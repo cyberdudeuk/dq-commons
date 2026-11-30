@@ -1,0 +1,26 @@
+createOrReplace
+
+	relationship NdlPageChecks_Page
+		fromColumn: NdlPageChecks.PageId
+		toColumn: NdlPages.PageId
+
+	relationship NdlPageChecks_Check
+		fromColumn: NdlPageChecks.CheckId
+		toColumn: NdlChecks.CheckId
+
+	relationship NdlCdaCoverage_Page
+		fromColumn: NdlCdaCoverage.PageId
+		toColumn: NdlPages.PageId
+
+	relationship ChartIssues_Asset
+		fromColumn: ChartIssues.AssetId
+		toColumn: ChartAssets.AssetId
+
+	relationship ChartRules_Asset
+		fromColumn: ChartRules.AssetId
+		toColumn: ChartAssets.AssetId
+
+	relationship ChartHistory_Asset
+		fromColumn: ChartHistory.AssetId
+		toColumn: ChartAssets.AssetId
+

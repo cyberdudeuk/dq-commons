@@ -1,5 +1,11 @@
 # Build journal
 
+## 2026-11-30 — Power BI model for NDL data quality (no release)
+- **Built:** semantic model "NDL data quality (DQ Commons)" in the owner's Power BI workspace, reading `assessments/` over an anonymous GitHub connection; report "NDL data quality report" (Overview page) pinned live to dashboard "NDL data quality"; daily refresh at 07:00 London time. Separate from the DAM Policy analytics model.
+- **Verified:** all 17 measures and 5 table row counts read back in the DAX query view equal the values recomputed from the source files (`analytics/powerbi/evidence/2026-11-30-measures.json`); the page was inspected after each change (two card labels were truncated and now wrap; a notice that hard-coded page counts was rewritten so it cannot go stale).
+- **Defect D-ndl-2, fixed:** auto-detect joined ChartIssues to ChartAssets one-to-one in both directions, because each of the 6 open issues sat on a different file; the first file with a second issue would have stopped refresh. Replaced with many-to-one, single direction. Checked in the live model and in `relationships.tmdl`; the negative tests feed the auto-detected form and a reversed or two-way script, and both fail.
+- **Running cost:** about 15 minutes a month (refresh history; recapture evidence when the assessment date changes, which the test reports as a skip).
+
 ## 2026-11-23 — Weekly maintenance check (no release)
 - **Checked:** GitHub Actions for the last 7 days (203 runs; every workflow green on `main`, including the weekly data quality pipeline on 16 November and the daily portal publish; the only failures were on feature branches for pull requests #57 and #58 and the 17 November compliance and moderation branches, all fixed before merging); open issues (no new contact, content health, broken link or repository settings issues; join request #42 answered on 17 November; the 11 backlog items that need people stay open); Dependabot (no open pull requests; #59, two GitHub Actions updates, merged this morning with checks green); locally, 331 tests passed (3 skipped), 37 of 37 parity cases, content health (0 errors, 0 warnings, 2 notes) and the portal build (48 pages).
 - **Changed (documentation only):** the operations runbook's status now records the 16 November pipeline run.
