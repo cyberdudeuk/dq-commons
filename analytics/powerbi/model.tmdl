@@ -1,0 +1,91 @@
+createOrReplace
+
+	ref table NdlPages
+		/// Curated NDL data pages assessed against 20 checks.
+		measure 'Pages assessed' = COUNTROWS(NdlPages)
+			formatString: 0
+			displayFolder: 1 NDL pages
+
+		/// Average share of the 20 checks each page passes (0 to 100).
+		measure 'Mean page score' = AVERAGE(NdlPages[score])
+			formatString: 0.0
+			displayFolder: 1 NDL pages
+
+		/// Average share of the 13 critical data asset metadata properties each page shows (0 to 100).
+		measure 'Mean CDA metadata coverage' = AVERAGE(NdlPages[cda_metadata_coverage])
+			formatString: 0.0
+			displayFolder: 1 NDL pages
+
+		/// Pages rated red by the assessment.
+		measure 'Pages red' = CALCULATE(COUNTROWS(NdlPages), NdlPages[rag] = "red") + 0
+			formatString: 0
+			displayFolder: 1 NDL pages
+
+		/// Pages rated amber by the assessment.
+		measure 'Pages amber' = CALCULATE(COUNTROWS(NdlPages), NdlPages[rag] = "amber") + 0
+			formatString: 0
+			displayFolder: 1 NDL pages
+
+		/// Pages rated green by the assessment.
+		measure 'Pages green' = CALCULATE(COUNTROWS(NdlPages), NdlPages[rag] = "green") + 0
+			formatString: 0
+			displayFolder: 1 NDL pages
+
+		/// Date of the page assessment the figures come from.
+		measure 'Last assessed' = MAX(NdlPages[AssessedOn])
+			formatString: dd mmm yyyy
+			displayFolder: 1 NDL pages
+
+	ref table NdlChecks
+		/// Checks whose performance across all pages meets the data quality issues framework target.
+		measure 'Checks meeting target' = CALCULATE(COUNTROWS(NdlChecks), NdlChecks[MeetsTarget] = TRUE()) + 0
+			formatString: 0
+			displayFolder: 1 NDL pages
+
+		/// Checks scored Critical priority (resolve immediately) under the framework.
+		measure 'Critical-priority checks' = CALCULATE(COUNTROWS(NdlChecks), NdlChecks[Priority] = "Critical") + 0
+			formatString: 0
+			displayFolder: 1 NDL pages
+
+	ref table ChartAssets
+		/// NDL chart data files measured by the data quality pipeline.
+		measure 'Chart files' = COUNTROWS(ChartAssets)
+			formatString: 0
+			displayFolder: 2 Chart data files
+
+		/// Data quality rules met across the chart files.
+		measure 'Chart rules met' = SUM(ChartAssets[RulesMet])
+			formatString: 0
+			displayFolder: 2 Chart data files
+
+		/// Data quality rules applied across the chart files.
+		measure 'Chart rules total' = SUM(ChartAssets[RulesTotal])
+			formatString: 0
+			displayFolder: 2 Chart data files
+
+		/// Share of chart data quality rules met.
+		measure 'Chart rules met %' = DIVIDE([Chart rules met], [Chart rules total])
+			formatString: 0%
+			displayFolder: 2 Chart data files
+
+		/// Chart files whose trust level is below Trustworthy.
+		measure 'Chart files not trustworthy' = CALCULATE(COUNTROWS(ChartAssets), ChartAssets[TrustLevel] <> "Trustworthy") + 0
+			formatString: 0
+			displayFolder: 2 Chart data files
+
+		/// Most recent measurement date of the chart files.
+		measure 'Charts last measured' = MAX(ChartAssets[MeasuredOn])
+			formatString: dd mmm yyyy
+			displayFolder: 2 Chart data files
+
+	ref table ChartIssues
+		/// Open data quality issues on the chart files.
+		measure 'Open chart issues' = COUNTROWS(ChartIssues) + 0
+			formatString: 0
+			displayFolder: 2 Chart data files
+
+		/// Open chart issues of Critical or High priority.
+		measure 'High-priority chart issues' = CALCULATE(COUNTROWS(ChartIssues), ChartIssues[Priority] IN {"Critical", "High"}) + 0
+			formatString: 0
+			displayFolder: 2 Chart data files
+
