@@ -3,12 +3,15 @@
 This runbook is for the people who look after the pipeline day to day. You do not need to be a
 developer. Where you need to type a command, it is shown in full, ready to copy and paste.
 
-> **Status (checked 23 November 2026):** the repository is on GitHub and its everyday workflows run
+> **Status (checked 30 November 2026):** the repository is on GitHub and its everyday workflows run
 > there: tests, accessibility, content health, CodeQL and `publish portal`, which publishes the portal
 > to GitHub Pages. The weekly data quality pipeline (`.github/workflows/dq-pipeline.yml`) had its
 > first scheduled run on Monday 9 November 2026. It succeeded and committed "Data quality results as
 > of 2026-11-09". The second, on 16 November, also succeeded; nothing had changed, so it
-> made no commit, as designed. It is set for 06:17 UTC every Monday, but GitHub often starts scheduled runs hours
+> made no commit, as designed. The third, on 23 November, failed before measuring anything: its
+> test step found the offline documentation bundle out of date, because a documentation change that
+> morning had not rebuilt it. That was fixed the same evening (pull requests #63 and #64) and `main`
+> has been green since. It is set for 06:17 UTC every Monday, but GitHub often starts scheduled runs hours
 > late (the first one started at 16:11 UTC).
 
 ## 1. What the pipeline does
@@ -251,6 +254,15 @@ fill in the Causes and Actions tabs, and close the loop at the next measurement.
 3. **Protect release tags** (New tag ruleset): target `v*`; tick "Restrict deletions" and "Restrict updates", so a published version can never silently change.
 4. **Private vulnerability reporting** (Settings → Code security): turn on, so people can report security problems privately (see `SECURITY.md`).
 5. **Secrets for Jira and Confluence sync** (Settings → Secrets and variables → Actions): `JIRA_BASE_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN`, `CONFLUENCE_BASE_URL`. Without them those workflows skip safely.
+
+### Before you commit a documentation change
+If you edit any of the documents listed in `scripts/build_bundle.py` (the PRD, this runbook, the build
+journal and the others), rebuild the offline bundle in the same commit, or the tests and the weekly
+pipeline fail:
+
+```
+python scripts/build_bundle.py
+```
 
 ### Known follow-up
 - Numbers are read by the toolkit's own rule (`dqkit/numbers.py`, mirrored in `engine.js`), so pandas upgrades no longer change results (D-TK-02). If a pandas upgrade breaks the parity test, the cause is elsewhere: read the failing case first.

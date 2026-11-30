@@ -1,4 +1,4 @@
-# Content health report (2026-11-23, v2.16.1)
+# Content health report (2026-11-30, v2.16.1)
 
 **0 errors, 0 warnings, 2 notes.** Sources read in full: 156 of 157 (99.4%).
 
