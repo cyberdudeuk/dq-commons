@@ -1,0 +1,108 @@
+createOrReplace
+
+	ref table DguDatasets
+		/// Dataset records read from the data.gov.uk catalogue API at the last refresh.
+		measure 'Datasets assessed' = COUNTROWS(DguDatasets)
+			formatString: #,0
+			displayFolder: 1 Population
+
+		/// Dataset count the catalogue reported at the start of the last refresh.
+		measure 'Datasets in catalogue' = MAX(DguDatasets[CatalogueCount])
+			formatString: #,0
+			displayFolder: 1 Population
+
+		/// Datasets assessed as a share of the catalogue count. Below 100% means records were added, removed or skipped while paging.
+		measure 'Share of catalogue read' = DIVIDE([Datasets assessed], [Datasets in catalogue])
+			formatString: 0.0%
+			displayFolder: 1 Population
+
+		/// Publishing organisations with at least one dataset.
+		measure 'Publishers' = DISTINCTCOUNT(DguDatasets[Publisher])
+			formatString: #,0
+			displayFolder: 1 Population
+
+		/// Records harvested from another catalogue (for example the UK Location Programme) rather than entered on data.gov.uk.
+		measure 'Harvested datasets' = CALCULATE(COUNTROWS(DguDatasets), DguDatasets[Harvested] = TRUE()) + 0
+			formatString: #,0
+			displayFolder: 1 Population
+
+		/// When the catalogue was last read (UTC).
+		measure 'Last assessed' = MAX(DguDatasets[AssessedAt])
+			formatString: dd mmm yyyy hh:nn
+			displayFolder: 1 Population
+
+		/// Average share of the 12 assessable checks each dataset meets (0 to 100).
+		measure 'Mean dataset score' = AVERAGEX(DguDatasets, (INT(DguDatasets[DAM-1]) + INT(DguDatasets[DAM-4]) + INT(DguDatasets[CDA-2]) + INT(DguDatasets[CDA-3]) + INT(DguDatasets[NDL-1]) + INT(DguDatasets[NDL-2]) + INT(DguDatasets[DQ-1]) + INT(DguDatasets[FAIR-1]) + INT(DguDatasets[FAIR-2]) + INT(DguDatasets[DGU-1]) + INT(DguDatasets[DGU-2]) + INT(DguDatasets[DGU-3])) / 12 * 100)
+			formatString: 0.0
+			displayFolder: 3 Scores
+
+		/// Datasets that meet all 12 assessable checks.
+		measure 'Datasets meeting every check' = COUNTROWS(FILTER(DguDatasets, DguDatasets[DAM-1] && DguDatasets[DAM-4] && DguDatasets[CDA-2] && DguDatasets[CDA-3] && DguDatasets[NDL-1] && DguDatasets[NDL-2] && DguDatasets[DQ-1] && DguDatasets[FAIR-1] && DguDatasets[FAIR-2] && DguDatasets[DGU-1] && DguDatasets[DGU-2] && DguDatasets[DGU-3])) + 0
+			formatString: #,0
+			displayFolder: 3 Scores
+
+		/// Owner organisation named: share of datasets that meet it. The record has a publishing organisation.
+		measure 'DAM-1 met %' = DIVIDE(CALCULATE(COUNTROWS(DguDatasets), DguDatasets[DAM-1] = TRUE()) + 0, COUNTROWS(DguDatasets))
+			formatString: 0.0%
+			displayFolder: 2 Checks
+
+		/// Metadata updated in the last 12 months: share of datasets that meet it. metadata_modified is within 365 days of the refresh. A proxy for review: it shows the record changed, not that it was reviewed.
+		measure 'DAM-4 met %' = DIVIDE(CALCULATE(COUNTROWS(DguDatasets), DguDatasets[DAM-4] = TRUE()) + 0, COUNTROWS(DguDatasets))
+			formatString: 0.0%
+			displayFolder: 2 Checks
+
+		/// Time period stated: share of datasets that meet it. temporal_coverage-from or temporal_coverage-to is filled in.
+		measure 'CDA-2 met %' = DIVIDE(CALCULATE(COUNTROWS(DguDatasets), DguDatasets[CDA-2] = TRUE()) + 0, COUNTROWS(DguDatasets))
+			formatString: 0.0%
+			displayFolder: 2 Checks
+
+		/// Licence stated: share of datasets that meet it. license_id, or the licence field that harvested records carry, is filled in.
+		measure 'CDA-3 met %' = DIVIDE(CALCULATE(COUNTROWS(DguDatasets), DguDatasets[CDA-3] = TRUE()) + 0, COUNTROWS(DguDatasets))
+			formatString: 0.0%
+			displayFolder: 2 Checks
+
+		/// Metadata updated in the last 6 months: share of datasets that meet it. metadata_modified is within 183 days of the refresh. Same proxy as DAM-4.
+		measure 'NDL-1 met %' = DIVIDE(CALCULATE(COUNTROWS(DguDatasets), DguDatasets[NDL-1] = TRUE()) + 0, COUNTROWS(DguDatasets))
+			formatString: 0.0%
+			displayFolder: 2 Checks
+
+		/// Update frequency stated: share of datasets that meet it. frequency-of-update or update_frequency is filled in.
+		measure 'NDL-2 met %' = DIVIDE(CALCULATE(COUNTROWS(DguDatasets), DguDatasets[NDL-2] = TRUE()) + 0, COUNTROWS(DguDatasets))
+			formatString: 0.0%
+			displayFolder: 2 Checks
+
+		/// Geography stated: share of datasets that meet it. A spatial extent or bounding box is filled in.
+		measure 'DQ-1 met %' = DIVIDE(CALCULATE(COUNTROWS(DguDatasets), DguDatasets[DQ-1] = TRUE()) + 0, COUNTROWS(DguDatasets))
+			formatString: 0.0%
+			displayFolder: 2 Checks
+
+		/// Open machine-readable format offered: share of datasets that meet it. At least one resource is CSV, TSV, JSON, GeoJSON, JSON-LD, XML, RDF, TTL, ODS, GPKG, KML, GML or Parquet, as labelled by the publisher.
+		measure 'FAIR-1 met %' = DIVIDE(CALCULATE(COUNTROWS(DguDatasets), DguDatasets[FAIR-1] = TRUE()) + 0, COUNTROWS(DguDatasets))
+			formatString: 0.0%
+			displayFolder: 2 Checks
+
+		/// API offered: share of datasets that meet it. At least one resource is labelled as an API or OGC or ESRI web service.
+		measure 'FAIR-2 met %' = DIVIDE(CALCULATE(COUNTROWS(DguDatasets), DguDatasets[FAIR-2] = TRUE()) + 0, COUNTROWS(DguDatasets))
+			formatString: 0.0%
+			displayFolder: 2 Checks
+
+		/// At least one data link: share of datasets that meet it. The record lists at least one resource.
+		measure 'DGU-1 met %' = DIVIDE(CALCULATE(COUNTROWS(DguDatasets), DguDatasets[DGU-1] = TRUE()) + 0, COUNTROWS(DguDatasets))
+			formatString: 0.0%
+			displayFolder: 2 Checks
+
+		/// Description of at least 100 characters: share of datasets that meet it. The notes field has 100 or more characters.
+		measure 'DGU-2 met %' = DIVIDE(CALCULATE(COUNTROWS(DguDatasets), DguDatasets[DGU-2] = TRUE()) + 0, COUNTROWS(DguDatasets))
+			formatString: 0.0%
+			displayFolder: 2 Checks
+
+		/// Contact route stated: share of datasets that meet it. A contact or FOI field is filled in. Only whether it is filled in is read; contact details are never loaded.
+		measure 'DGU-3 met %' = DIVIDE(CALCULATE(COUNTROWS(DguDatasets), DguDatasets[DGU-3] = TRUE()) + 0, COUNTROWS(DguDatasets))
+			formatString: 0.0%
+			displayFolder: 2 Checks
+
+		/// Share of datasets meeting the check in context. Blank for checks the catalogue cannot assess.
+		measure 'Check met %' = SWITCH(SELECTEDVALUE(DguChecks[CheckId]), "DAM-1", [DAM-1 met %], "DAM-4", [DAM-4 met %], "CDA-2", [CDA-2 met %], "CDA-3", [CDA-3 met %], "NDL-1", [NDL-1 met %], "NDL-2", [NDL-2 met %], "DQ-1", [DQ-1 met %], "FAIR-1", [FAIR-1 met %], "FAIR-2", [FAIR-2 met %], "DGU-1", [DGU-1 met %], "DGU-2", [DGU-2 met %], "DGU-3", [DGU-3 met %])
+			formatString: 0.0%
+			displayFolder: 2 Checks
+
