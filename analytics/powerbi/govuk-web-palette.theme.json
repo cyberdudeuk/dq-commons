@@ -1,0 +1,103 @@
+{
+  "name": "GOV.UK web palette (analytics)",
+  "$comment": "Colours from the GOV.UK web palette, brand.design-system.service.gov.uk/colour/web, read 30 November 2026. Data colours are palette tints and shades chosen to pass lightness, chroma, colour-blind separation and 3:1 contrast checks; they are not hue-cycled. Arial stands in for GDS Transport, which is licensed for GOV.UK only. Slots 1-5 pass the colour checks as a set; slots 6-8 are dark palette shades used only when a chart has more than five series, which should then carry direct labels.",
+  "dataColors": [
+    "#1D70B8",
+    "#B7592A",
+    "#7F65B7",
+    "#0F7A52",
+    "#D7689D",
+    "#0F385C",
+    "#484949",
+    "#806F00"
+  ],
+  "foreground": "#0B0C0C",
+  "foregroundNeutralSecondary": "#484949",
+  "foregroundNeutralTertiary": "#858686",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F4F8FB",
+  "backgroundNeutral": "#CECECE",
+  "tableAccent": "#1D70B8",
+  "good": "#0F7A52",
+  "neutral": "#F47738",
+  "bad": "#CA3535",
+  "maximum": "#0F385C",
+  "center": "#D2E2F1",
+  "minimum": "#F4F8FB",
+  "hyperlink": "#1A65A6",
+  "visitedHyperlink": "#54319F",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Arial",
+      "fontSize": 36,
+      "color": "#0B0C0C"
+    },
+    "title": {
+      "fontFace": "Arial",
+      "fontSize": 14,
+      "color": "#0B0C0C"
+    },
+    "header": {
+      "fontFace": "Arial",
+      "fontSize": 12,
+      "color": "#0B0C0C"
+    },
+    "label": {
+      "fontFace": "Arial",
+      "fontSize": 12,
+      "color": "#484949"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F8FB"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#8EB8DC"
+              }
+            },
+            "radius": 0
+          }
+        ],
+        "title": [
+          {
+            "fontFamily": "Arial",
+            "fontColor": {
+              "solid": {
+                "color": "#0B0C0C"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -72,6 +72,20 @@ class MLists(unittest.TestCase):
         self.assertTrue(cm.check_m_lists('Table.FromRecords(x, ["a", "b"])'))
 
 
+class Palette(unittest.TestCase):
+    """D-ndl-5: theme and icon colours come from the GOV.UK web palette."""
+
+    def test_theme_and_icons_pass(self):
+        texts = [(PBI / "govuk-web-palette.theme.json").read_text()] + [p.read_text() for p in sorted((PBI / "icons").iterdir())]
+        self.assertEqual(cm.check_palette(texts), [])
+
+    def test_fails_on_a_power_bi_default(self):
+        self.assertEqual(cm.check_palette(['{"dataColors": ["#1D70B8", "#D64550"]}']), ["D64550"])
+
+    def test_fails_on_an_encoded_icon_colour(self):
+        self.assertEqual(cm.check_palette(["stroke='%23118DFF'"]), ["118DFF"])
+
+
 class Generated(unittest.TestCase):
     """D-ndl-4: committed scripts match the generator."""
 

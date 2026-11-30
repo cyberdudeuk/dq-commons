@@ -16,6 +16,16 @@ It is separate from the DAM Policy analytics model. The two share no tables.
 
 All are in the owner's My workspace. Anyone else needs a Pro licence or a capacity-backed workspace to view them.
 
+## Look and feel
+
+The report uses the GOV.UK web palette (`govuk-web-palette.theme.json`, from brand.design-system.service.gov.uk, read 30 November 2026), Arial in place of GDS Transport (which is licensed for GOV.UK only), the template background `#F4F8FB`, and a primary blue `#1D70B8` header band with white bold text (contrast about 5.2:1). Data colours 1 to 5 pass lightness, chroma, colour-blind separation and 3:1 contrast checks as a set.
+
+Each headline tile has an outline icon in `icons/`, drawn for this report on a 24-pixel grid and set as an inline SVG URL (`icons/data-uris.json`) in the card's Callout > Image. Icons support the labels; they never carry meaning alone. The card and header have alt text.
+
+The theme was entered through Customize theme, because the service would not accept a theme file upload from this session. To reuse it elsewhere, use Import theme with the JSON file.
+
+Power BI's standard card visual has no entrance animation, so the report has none.
+
 ## Tables
 
 | Table | Source file | Grain |

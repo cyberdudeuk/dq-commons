@@ -6,7 +6,7 @@ Releases and version numbers come from `knowledge/releases.yaml`, which also fee
 
 ### Added (Power BI model for NDL data quality, 30 November 2026)
 
-- `analytics/powerbi/`: a Power BI semantic model, report and dashboard built from the assessment files, refreshing daily. 8 tables, 17 measures with tooltip descriptions, generated Power Query and TMDL, and checks D-ndl-1 to D-ndl-4 (`tests/test_powerbi_model.py`, 11 tests including a negative test for each check). Separate from the DAM Policy analytics model.
+- `analytics/powerbi/`: a Power BI semantic model, report and dashboard built from the assessment files, refreshing daily. 8 tables, 17 measures with tooltip descriptions, generated Power Query and TMDL, and checks D-ndl-1 to D-ndl-5 (`tests/test_powerbi_model.py`, 14 tests including a negative test for each check). The report uses the GOV.UK web palette, Arial, a primary blue header band and an outline icon on each headline tile (`analytics/powerbi/icons/`). Separate from the DAM Policy analytics model.
 
 ### Added (worked example, 20 November 2026)
 

@@ -11,6 +11,8 @@ tests/test_powerbi_model.py that proves it fails when it should.
   D-ndl-3  Power Query lists use braces. A generator once wrote JSON-style [..] lists,
            which M reads as records or field access and rejects.
   D-ndl-4  The committed model.tmdl and relationships.tmdl match what the generator writes.
+  D-ndl-5  Every colour in the theme and the icons is in the GOV.UK web palette. Power BI's
+           default colours stayed in theme slots 6 to 8 until they were set by hand.
 """
 import json
 import pathlib
@@ -92,6 +94,27 @@ def check_m_lists(pq_text):
     return [m.group(0) for m in re.finditer(r'\[\s*"[^"\]]*"\s*,', pq_text)]
 
 
+# GOV.UK web palette, brand.design-system.service.gov.uk/colour/web, read 30 November 2026.
+GOVUK_WEB_PALETTE = set("""
+1D70B8 5694CA 8EB8DC D2E2F1 F4F8FB 1A65A6 16548A 0F385C
+0F7A52 4B9B7D 87BCA8 CFE4DC F3F8F6 0B5C3E 083D29
+158187 50A1A5 8AC0C3 D0E6E7 F3F9F9 106165 0B4144 00FFE0
+54319F 7F65B7 AA98CF DDD6EC F6F5FA 3F2577 2A1950
+CA357C D7689D E59ABE F4D7E5 FCF5F8 98285D 651B3E
+CA3535 D76868 E59A9A F4D7D7 FCF5F5 982828 651B1B
+F47738 F7996A FABB9C FDE4D7 FEF8F5 B7592A 7A3C1C
+FFDD00 FFE640 FFEE80 FFF8CC FFFDF2 BFA600 806F00
+99704A B39477 CCB8A5 FAF8F6
+0B0C0C 484949 858686 CECECE F3F3F3 FFFFFF
+""".split())
+
+
+def check_palette(texts):
+    """D-ndl-5. Returns colours found that are not in the GOV.UK web palette."""
+    found = {c.upper() for t in texts for c in re.findall(r"(?:#|%23)([0-9A-Fa-f]{6})\b", t)}
+    return sorted(found - GOVUK_WEB_PALETTE)
+
+
 def check_generated():
     """D-ndl-4."""
     import subprocess
@@ -110,7 +133,9 @@ def main():
     out = {"D-ndl-1": check_evidence(ev, exp),
            "D-ndl-2": check_issue_relationship(ev, (HERE / "relationships.tmdl").read_text()),
            "D-ndl-3": [f"{p.name}: {x}" for p in sorted((HERE / "queries").glob("*.pq")) for x in check_m_lists(p.read_text())],
-           "D-ndl-4": check_generated()}
+           "D-ndl-4": check_generated(),
+           "D-ndl-5": check_palette([(HERE / "govuk-web-palette.theme.json").read_text()]
+                                    + [p.read_text() for p in sorted((HERE / "icons").iterdir())])}
     failed = False
     for k, v in out.items():
         if v is None:
