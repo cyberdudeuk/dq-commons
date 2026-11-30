@@ -1,37 +1,89 @@
+<!-- coc-core:start v1.0.0 — canonical text: cyberdudeuk/.github CODE_OF_CONDUCT.md. Do not edit this block in a project; change it there. -->
 # Code of conduct
 
-The Public Sector Data Quality Commons is for everyone who works with public sector data, in the UK, the Crown
-Dependencies, the Overseas Territories, the Commonwealth and beyond. We want it to be welcoming, safe and useful.
+These projects are for everyone. We want taking part to be welcoming, safe and useful, whatever someone's age,
+disability (visible or not), ethnicity, race, nationality, nation, religion or belief, sex, gender identity and
+expression, sexual orientation, body size, appearance, education, socio-economic status, sector, role or level of
+experience.
 
-This code is based on the [Contributor Covenant](https://www.contributor-covenant.org/), version 2.1, adapted for a
-public sector community. It applies on GitHub, in the portal, in co-design sessions and anywhere you represent the Commons.
+## Where this applies
+
+Everywhere a project lives or is represented: issues, pull requests, discussions, commits, reviews, wikis, the
+published sites and portals, co-design and research sessions, and anywhere you speak on behalf of a project.
 
 ## What we expect
 
 - Be kind, patient and respectful, including when you disagree.
-- Welcome people of every background, identity, ability, nation, sector and level of experience.
+- Assume good intent, and ask before assuming.
+- Give and accept feedback about the work, systems and evidence, not the person.
+- Argue from sources, not status. Say where a claim comes from.
 - Write in plain English and explain jargon, so everyone can take part.
-- Give and accept constructive feedback about the work, not the person.
-- Respect people's privacy: never share anyone's personal data, including your own colleagues'.
+- Use inclusive language, and don't label people by any characteristic.
+- Say when you have a conflict of interest, such as working for a supplier of something being discussed.
 - Respect each jurisdiction: don't assume one country's laws or frameworks apply everywhere.
-- Say when you have a conflict of interest, such as working for a supplier of a product being discussed.
+- Own your mistakes: put them right and apologise to anyone affected.
 
 ## What isn't acceptable
 
-- Harassment, insults, discrimination or unwelcome attention of any kind.
-- Publishing anyone's private information without their explicit permission.
-- Sharing official-sensitive, classified or confidential material.
-- Advertising, spam, or using the Commons to sell.
-- Anything that would make the Commons unsafe for someone to take part.
+- Harassment, intimidation, trolling, insults, or personal or political attacks.
+- Racism or any other discrimination, and sexualised language, imagery or attention.
+- Publishing anyone's personal information, including your own colleagues', without their explicit permission.
+- Sharing anything that could identify a child or young person.
+- Sharing anything above OFFICIAL, anything marked sensitive or confidential, or anything taken from private channels.
+- Spam, advertising, or using a project to sell.
+- Anything else that would make a project unsafe for someone to take part in.
+
+If you work in the public sector, your own code still applies too: for civil servants, that is the
+[Civil Service Code](https://www.gov.uk/government/publications/civil-service-code/the-civil-service-code).
 
 ## Reporting a problem
 
-Use the contact form on the portal's **Help us build this** page (choose "Report a problem with content" or
-"Something else"). You don't need to give your name or email. Moderators reply within 5 working days. For security
-problems, use GitHub's private vulnerability reporting (see [SECURITY.md](SECURITY.md)).
+You can report anything that worries you, even if you are not sure it breaks this code.
 
-## What happens next
+- **To GitHub, privately:** use **… → Report content** on the comment, issue or pull request. On these projects that
+  report goes to GitHub Support, not to the maintainer, because they are on a personal account.
+- **To the maintainer, privately:** use **Report a vulnerability** on the project's Security tab and start the title
+  with "Conduct". It is the only private route to the maintainer on a personal account. Only the maintainer sees it. If you can't see the button, use the contact form and ask for a private follow-up.
+- **To the maintainer, in the open:** use the project's contact form (linked below). Contact forms create **public**
+  issues, so describe the problem without naming or identifying anyone, and ask for a private follow-up if you need one.
 
-Moderators may remove content, ask someone to change their behaviour, or remove someone from the community. We'll
-explain our decision unless doing so would put someone at risk. Decisions about the code itself are recorded in
-`docs/DECISIONS.md`.
+You don't need to give your name or email address. Security problems follow the project's security policy, on its Security tab. If anyone is
+in immediate danger, call 999 (or your local emergency number) first.
+
+## How reports are handled
+
+- The maintainer aims to acknowledge a report within 5 working days and to act fairly and without delay.
+- Reports are kept confidential. The person reporting is never named without their permission.
+- If a report is about the maintainer, use GitHub's **Report content**, so it goes to someone independent (GitHub Support).
+- Decisions are explained to the people involved, unless that would put someone at risk.
+
+## What can happen
+
+The response matches the impact, in four steps:
+
+1. **Correction.** For unwelcome or unprofessional behaviour: a private note explaining what was wrong. A public
+   apology may be asked for.
+2. **Warning.** For a single serious incident or repeated behaviour: a warning with a set period of no contact with the
+   people involved. Content may be edited, hidden or removed.
+3. **Temporary block.** For a serious breach or behaviour that continues: blocked from the project for a set period.
+4. **Permanent block.** For a pattern of breaches, harassment of a person, or hostility towards a group of people.
+
+You can ask once, through the contact form, for a decision to be looked at again.
+
+## Changes to this code
+
+There is one copy of this text, in [cyberdudeuk/.github](https://github.com/cyberdudeuk/.github). Changes are made by
+pull request there and copied to every project; an automated check flags any project whose copy has drifted.
+
+## Credits
+
+Adapted from the [Contributor Covenant](https://www.contributor-covenant.org/), version 2.1
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), written here in plain English for public sector
+projects. The four steps follow the Contributor Covenant's enforcement guidelines, which draw on
+[Mozilla's enforcement ladder](https://github.com/mozilla/inclusion).
+<!-- coc-core:end -->
+## This project
+- **Contact:** [contact form for dq-commons](https://github.com/cyberdudeuk/dq-commons/issues/new?template=0-contact.yml).
+- The Commons is for everyone who works with public sector data, in the UK, the Crown Dependencies, the Overseas Territories, the Commonwealth and beyond. This code also covers the portal and working group sessions.
+- The portal's **Help us build this** page uses the same contact form (choose "Report a problem with content" or "Something else").
+- Working group moderators share the maintainer's role in handling reports. Decisions about this code are recorded in `docs/DECISIONS.md`.
