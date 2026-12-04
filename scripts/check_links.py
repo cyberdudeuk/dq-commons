@@ -27,6 +27,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 URL = re.compile(r"https://[^\s\"'<>)\]]+")
 SKIP = ("https://fonts.googleapis.com", "https://fonts.gstatic.com", "https://cdnjs.cloudflare.com", "https://example.", "https://github.com/x/")
+# Identifiers, not links: xAPI extension keys name a field in a learning record and are never fetched
+# (dq-commons#71 reported them as broken 404s).
+IDENTIFIERS = ("https://github.com/cyberdudeuk/dq-commons/xapi/",)
+# A rate limit or a busy server says nothing about whether the page exists: report it for a person to check.
+BY_HAND = (401, 403, 429, 503)
 
 
 def collect() -> dict:
@@ -35,7 +40,7 @@ def collect() -> dict:
     for f in files:
         for u in URL.findall(f.read_text(encoding="utf-8")):
             u = u.rstrip(".,;:`")
-            if "${" in u or u.startswith(SKIP):
+            if "${" in u or u.startswith(SKIP) or u.startswith(IDENTIFIERS):
                 continue
             found.setdefault(u, set()).add(str(f.relative_to(ROOT)))
     return found
@@ -49,9 +54,9 @@ def check(url: str) -> tuple:
             with urllib.request.urlopen(req, timeout=20) as r:
                 return url, r.status, "ok"
         except urllib.error.HTTPError as e:
-            if method == "HEAD" and e.code in (403, 405, 429, 501):
+            if method == "HEAD" and e.code in (403, 405, 429, 501, 503):
                 continue
-            return url, e.code, "check by hand" if e.code in (401, 403, 429) else "broken"
+            return url, e.code, "check by hand" if e.code in BY_HAND else "broken"
         except Exception as e:  # noqa: BLE001 - network errors of any kind
             if method == "GET":
                 return url, 0, f"unreachable ({type(e).__name__})"
