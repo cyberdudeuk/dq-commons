@@ -1,28 +1,42 @@
 # Data Quality Commons agent (Claude Managed Agents)
 
-An agent that measures data quality with `dqkit` and writes a plain-English report, with an inclusion
-lens: who could be missed by the data. Anthropic hosts it (Claude Managed Agents, in beta), so there is
-no server to run. You pay for tokens and for session running time, and session history is kept until
-you delete it.
+**The aim:** every in-scope public data asset has a Data Quality Action Plan (DQAP), or an equivalent
+data quality assurance process, as the Data Asset Management (DAM) Policy requires.
 
-It covers:
+This agent works towards that aim. It finds the assets that matter, looks for evidence of a DQAP or an
+equivalent, measures them with `dqkit`, gives owners a **draft DQAP** where none is found, and tracks
+coverage week by week. Anthropic hosts it (Claude Managed Agents, in beta), so there is no server to
+run. You pay for tokens and for session running time, and session history is kept until you delete it.
 
-- **Part A:** the National Data Library portfolio (`portfolio.ndl.yaml`), the same 8 datasets the
-  weekly GitHub pipeline measures.
-- **Part B:** a rolling, prioritised sample of data.gov.uk. In order: master and reference data and
-  official registers; children's, young people's and adult social care; household income; NDL
-  kickstarter projects; the government's priority missions. A ledger remembers what has already been
-  assessed, so each run continues where the last one stopped.
+**In scope**, in this order:
 
-Results from data.gov.uk are **provisional**: the rules are drafted automatically and need a data
-steward's review.
+1. Assets behind the government's **top 75 services** (`scope/top-75-services.csv`)
+2. Assets that support **whole-of-government journeys** (`scope/whole-of-government-journeys.csv`)
+3. **Priority themes:** reference data and registers; children's, young people's and adult social care;
+   household income; NDL kickstarter projects; the priority missions
+4. The **National Data Library portfolio** (`portfolio.ndl.yaml`)
+
+Within that order, the agent first looks at assets used by services that people in vulnerable
+circumstances depend on.
+
+**Each asset gets one DQAP status:**
+
+- **DQAP published:** with the address where it's published
+- **Equivalent evidenced:** for example official statistics accreditation, or an NHS data quality
+  statement, with the address
+- **No public evidence found:** with where the agent looked
+- **Not assessable:** with the reason
+
+The agent never says an asset has "no DQAP" or is "non-compliant". Only the asset's owner can confirm
+that. Results from rules drafted automatically are marked **provisional**.
 
 ## What is in this folder
 
 | File | What it is |
 |---|---|
-| `agents/dq-report-lead.md` | The lead agent (Claude Opus 5.5): plans the run, writes the report. Its instructions are the Markdown text. |
-| `agents/dq-dataset-assessor.md` | A cheaper worker (Claude Sonnet 5.5) that assesses one dataset at a time |
+| `agents/dq-report-lead.md` | The lead agent (Claude Opus 5.5): decides scope, writes the report and DQAP register. Its instructions are the Markdown text. |
+| `scope/` | The top 75 services and journey lists the agent reads (see `scope/README.md`) |
+| `agents/dq-dataset-assessor.md` | A cheaper worker (Claude Sonnet 5.5) that handles one asset at a time: evidence, measurement, draft DQAP |
 | `environments/dq-commons-sandbox.yaml` | The sandbox, with internet access limited to PyPI, GitHub and public-sector hosts |
 | `memory_stores/dq-agent-ledger.yaml` | The ledger that persists between runs |
 | `deployments/weekly-dq-report.md` | The weekly schedule (Monday 11:23 UK time), budget cap and checklist for "done" |
@@ -53,7 +67,7 @@ python dq_agent.py ask --focus "children's social care"     # on-demand, on a th
 python dq_agent.py ask --dataset <data.gov.uk dataset name> # on-demand, one dataset
 ```
 
-Reports are saved in `agent-outputs/<session id>/` (not committed). Every session also has a live view
+Reports are saved in `agent-outputs/<session id>/` (not committed): `report.md` and `report.docx`, `dqap-register.csv`, and draft DQAP workbooks in `dqap-drafts/`. Every session also has a live view
 in the Console. The script prints the link.
 
 **About the weekly run:** nobody is watching it. If the agent's safety check can't decide about an
@@ -69,6 +83,7 @@ run carries on. Add `--interactive` to decide yourself.
   `agents/dq-report-lead.md`.
 - **A data host is blocked:** add its exact name to `allowed_hosts` in the environment file and run
   `ant apply` again.
-- **Priorities:** edit the priority list in `agents/dq-report-lead.md`.
+- **Scope:** fill in `scope/top-75-services.csv` and confirm `scope/whole-of-government-journeys.csv`. The agent reads the latest copy on GitHub each run, so a merged change takes effect next run without `ant apply`.
+- **Priorities:** edit the priority list in `agents/dq-report-lead.md`, then run `ant apply`.
 
 This is a personal, open project. It is not an official government product.

@@ -19,24 +19,26 @@ resources:
 initial_events:
   - type: user.define_outcome
     description: >-
-      Weekly run. Measure the National Data Library portfolio (Part A). Then assess up to 40 data.gov.uk
-      datasets not yet in the ledger, in the priority order in your instructions, plus any dataset whose
-      open issue in the ledger is more than 4 weeks old (Part B). Write the weekly report and outputs,
-      and update the ledger.
+      Weekly run. Re-measure the National Data Library portfolio. Then take up to 40 in-scope assets not
+      yet in the DQAP register, in the order in your instructions (top 75 services and journeys first),
+      plus any asset whose open issue in the ledger is more than 4 weeks old. Find each one's DQAP or
+      equivalent with evidence, measure it, draft a DQAP where none is found, write the report and
+      outputs, and update the ledger.
     max_iterations: 3
     rubric:
       type: text
       content: |
-        # Weekly report rubric (starter: tune the criteria)
-        1. /mnt/session/outputs/ holds report.md, report.docx, coverage.csv, a results/ folder and a rules-drafted/ folder.
-        2. The report opens with a summary of no more than one page, in plain English, with no undefined jargon.
-        3. Every NDL portfolio asset has a trust level that matches the dqkit results file exactly.
-        4. Every Critical or High issue is listed with its rule id, pass rate and how long it has been open.
-        5. The data.gov.uk section lists every dataset assessed this run, grouped by priority theme, each marked "provisional".
-        6. A "Who could be missed" section gives, for every dataset assessed, at least one inclusion finding or "none found" with what was checked.
-        7. The report compares this run with the previous run in the ledger (new, fixed and worsening issues).
-        8. The report gives 3 to 5 prioritised actions, each with a suggested owner role and a GOV.UK issues-framework priority.
-        9. No number appears in the report that is not in a dqkit results file; blocked hosts and unreadable files are listed, not guessed.
-        10. The report contains no personal data and states that this is a personal open project, not an official government product.
-        11. The ledger in the memory store has been updated (coverage.csv, open-issues.md, and one new line in run-log.md).
+        # Weekly DQAP coverage rubric (starter: tune the criteria)
+        1. /mnt/session/outputs/ holds report.md, report.docx, dqap-register.csv, a dqap-drafts/ folder and a results/ folder.
+        2. The report opens with DQAP coverage: counts for each status (DQAP published, Equivalent evidenced, No public evidence found, Not assessable), split by top 75 services, journeys and priority themes, with the change since the last run.
+        3. Every asset in dqap-register.csv has at least one in-scope reason, a DQAP status, and an evidence address or a list of where the agent looked.
+        4. Every link between an asset and a service or journey has an evidence address or is marked "inferred".
+        5. No asset is described as having "no DQAP" or as "non-compliant"; absence is reported only as "No public evidence found".
+        6. Every asset with "No public evidence found" and a readable data file has a draft DQAP workbook in dqap-drafts/, labelled as a draft for the owner.
+        7. Every NDL portfolio asset has a trust level that matches its dqkit results file exactly, and data.gov.uk results are marked provisional.
+        8. A "Who could be missed" section gives, for every asset assessed, at least one inclusion finding or "none found" with what was checked.
+        9. The report gives 3 to 5 prioritised actions, each with a suggested owner role and a GOV.UK issues-framework priority, putting gaps behind top 75 services and journeys first.
+        10. No number, service, journey or link appears that is not in a dqkit results file or a cited source; blocked hosts and unreadable files are listed, not guessed.
+        11. The report contains no personal data, says it reports public evidence and cannot confirm DAM Policy compliance, and states that this is a personal open project, not an official government product.
+        12. The ledger in the memory store has been updated (dqap-register.csv, open-issues.md, and one new line in run-log.md).
 ---

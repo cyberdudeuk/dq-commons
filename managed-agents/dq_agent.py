@@ -36,15 +36,16 @@ LOCK_KEYS = {
     "DQ_DEPLOYMENT_ID": "deployments/weekly-dq-report.md",
 }
 
-ON_DEMAND_RUBRIC = """# On-demand report rubric (starter: tune the criteria)
-1. /mnt/session/outputs/ holds report.md, report.docx, coverage.csv, a results/ folder and a rules-drafted/ folder.
-2. The report opens with a summary of no more than one page, in plain English, with no undefined jargon.
-3. Every dataset assessed is listed with its trust level, copied exactly from its dqkit results file, and marked "provisional".
-4. A "Who could be missed" section gives, for every dataset assessed, at least one inclusion finding or "none found" with what was checked.
-5. The report gives 3 to 5 prioritised actions, each with a suggested owner role and a GOV.UK issues-framework priority.
-6. No number appears in the report that is not in a dqkit results file; blocked hosts and unreadable files are listed, not guessed.
-7. The report contains no personal data and states that this is a personal open project, not an official government product.
-8. The ledger in the memory store has been updated with the datasets assessed.
+ON_DEMAND_RUBRIC = """# On-demand DQAP rubric (starter: tune the criteria)
+1. /mnt/session/outputs/ holds report.md, report.docx, dqap-register.csv, a dqap-drafts/ folder and a results/ folder.
+2. The report opens with DQAP coverage for the assets assessed: counts for each status (DQAP published, Equivalent evidenced, No public evidence found, Not assessable).
+3. Every asset assessed has an in-scope reason, a DQAP status, and an evidence address or a list of where the agent looked.
+4. No asset is described as having "no DQAP" or as "non-compliant"; absence is reported only as "No public evidence found".
+5. Every asset with "No public evidence found" and a readable data file has a draft DQAP workbook in dqap-drafts/, labelled as a draft for the owner.
+6. A "Who could be missed" section gives, for every asset assessed, at least one inclusion finding or "none found" with what was checked.
+7. No number, service, journey or link appears that is not in a dqkit results file or a cited source.
+8. The report contains no personal data, says it reports public evidence and cannot confirm DAM Policy compliance, and states that this is a personal open project, not an official government product.
+9. The ledger in the memory store has been updated with the assets assessed.
 """
 
 
@@ -116,10 +117,13 @@ def follow(client: anthropic.Anthropic, session_id: str, kickoff: dict) -> None:
 
 def cmd_ask(client: anthropic.Anthropic, args: argparse.Namespace) -> None:
     if args.dataset:
-        task = f"On-demand request. Assess this one data.gov.uk dataset in depth: {args.dataset}. Skip Part A."
+        task = (f"On-demand request. Assess this one data asset in depth: {args.dataset}. Find its DQAP or equivalent with evidence, "
+                "measure it, and draft a DQAP if none is found. Skip the NDL portfolio.")
     else:
-        task = (f"On-demand request. Focus: {args.focus}. Assess up to {args.max_datasets} data.gov.uk datasets on this focus, "
-                "most important first, skipping any assessed in the last 4 weeks according to the ledger. Skip Part A.")
+        task = (f"On-demand request. Focus: {args.focus}. Take up to {args.max_datasets} in-scope data assets on this focus, "
+                "most important first (assets behind top 75 services and journeys before others), skipping any assessed in the "
+                "last 4 weeks according to the ledger. Find each one's DQAP or equivalent with evidence, measure it, and draft a "
+                "DQAP where none is found. Skip the NDL portfolio.")
     session = client.beta.sessions.create(
         agent=setting("DQ_AGENT_ID"),
         environment_id=setting("DQ_ENV_ID"),

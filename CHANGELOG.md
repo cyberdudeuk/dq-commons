@@ -4,9 +4,9 @@ Releases and version numbers come from `knowledge/releases.yaml`, which also fee
 
 ## Unreleased
 
-### Added (data quality report agent on Claude Managed Agents, 4 December 2026)
+### Added (DQAP coverage agent on Claude Managed Agents, 4 December 2026)
 
-- `managed-agents/`: an agent, hosted by Anthropic (Claude Managed Agents, beta), that runs dqkit and writes a plain-English report with a "Who could be missed" section. Weekly (Monday 11:23 UK time, after the pipeline) and on demand (`dq_agent.py ask`). Covers the NDL portfolio and a rolling, prioritised sample of data.gov.uk: reference data and registers, social care, household income, NDL kickstarter projects and the priority missions. A ledger keeps coverage between runs. data.gov.uk results are marked provisional because their rules are drafted automatically. Defined as files synced with `ant apply`; limited internet access; $30 cap per weekly run.
+- `managed-agents/`: an agent, hosted by Anthropic (Claude Managed Agents, beta), working towards every in-scope data asset having a DQAP or equivalent assurance process, as the DAM Policy requires. In scope: assets behind the top 75 services and whole-of-government journeys (`managed-agents/scope/`), the priority themes (reference data and registers, social care, household income, NDL kickstarter projects, priority missions) and the NDL portfolio. For each asset it records a DQAP status with evidence (DQAP published, Equivalent evidenced, No public evidence found, Not assessable), measures it with dqkit, and drafts a DQAP workbook where none is found. It never reports "no DQAP" or "non-compliant": only owners can confirm that. Weekly (Monday 11:23 UK time) and on demand (`dq_agent.py ask`); a ledger keeps the DQAP register between runs; limited internet access; $30 cap per weekly run.
 
 ### Added (Power BI model of the whole data.gov.uk catalogue, 30 November 2026)
 
