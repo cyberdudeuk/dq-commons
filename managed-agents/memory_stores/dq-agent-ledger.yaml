@@ -3,7 +3,8 @@
 # Never store credentials or personal data here.
 name: dq-agent-ledger
 description: >-
-  The Data Quality Commons agent's ledger. coverage.csv lists every data.gov.uk dataset already assessed
-  (id, title, publisher, theme, date, trust level, provisional). open-issues.md lists open quality and
-  inclusion issues still to follow up. run-log.md has one line per run. Read it before choosing what to
-  assess; update it at the end of every run.
+  The Data Quality Commons agent's ledger. dqap-register.csv lists every data asset already assessed
+  (id, title, publisher, in-scope reasons including top 75 numbers and life event or organisation stage
+  ids, DQAP status and evidence, draft DQAP path, trust level, date). open-issues.md lists open quality
+  and inclusion issues still to follow up. run-log.md has one line per run. Read it before choosing what
+  to assess; update it at the end of every run.

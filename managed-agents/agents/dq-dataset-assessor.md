@@ -39,7 +39,8 @@ Steps:
    output folder with its rules file. It is a draft for the owner, never the owner's plan.
 
 Report back, in this order:
-- Asset id, title, publisher, and why it is in scope.
+- Asset id, title, publisher, and why it is in scope (top 75 numbers, journeys, life event or
+  organisation stage ids, themes, as given to you).
 - DQAP status and the evidence address (or where you looked).
 - Trust level and the five lowest-scoring rules (rule id, check, pass rate), copied from the results file.
 - Inclusion findings: who could be missed or misrepresented, or "none found" and what you checked.

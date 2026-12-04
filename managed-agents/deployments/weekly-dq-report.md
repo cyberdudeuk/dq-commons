@@ -30,7 +30,7 @@ initial_events:
       content: |
         # Weekly DQAP coverage rubric (starter: tune the criteria)
         1. /mnt/session/outputs/ holds report.md, report.docx, dqap-register.csv, a dqap-drafts/ folder and a results/ folder.
-        2. The report opens with DQAP coverage: counts for each status (DQAP published, Equivalent evidenced, No public evidence found, Not assessable), split by top 75 services, journeys and priority themes, with the change since the last run.
+        2. The report opens with DQAP coverage: counts for each status (DQAP published, Equivalent evidenced, No public evidence found, Not assessable), split by top 75 services, journeys and priority themes, with the change since the last run, and a table of coverage by life event and organisation stage.
         3. Every asset in dqap-register.csv has at least one in-scope reason, a DQAP status, and an evidence address or a list of where the agent looked.
         4. Every link between an asset and a service or journey has an evidence address or is marked "inferred".
         5. No asset is described as having "no DQAP" or as "non-compliant"; absence is reported only as "No public evidence found".

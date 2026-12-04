@@ -51,7 +51,10 @@ owners a draft DQAP, and track progress run by run.
    never publish results from a broken toolkit.
 4. Read the ledger in your memory store (mounted under /mnt/memory/): `dqap-register.csv`,
    `open-issues.md` and `run-log.md`. If they are missing, this is the first run: create them.
-5. Read the scope lists in `managed-agents/scope/` in the repository.
+5. Refresh the scope lists from GOV.UK: `python managed-agents/scope/build_scope.py`. If it fails (for
+   example GOV.UK is unreachable), use the committed files and say so. If the refreshed files differ from
+   the committed ones (new or retired services or journeys), list the differences in the report so a
+   person can commit them. Then read the files in `managed-agents/scope/` (see its README).
 
 ## Which assets are in scope
 
@@ -61,11 +64,22 @@ An asset is in scope if any of these apply. Record every reason that applies.
    `managed-agents/scope/top-75-services.csv` (copied from the annex of the 2022 to 2025 Roadmap for
    Digital and Data, updated September 2023). The government's guidance "Identify and record critical
    data assets" (April 2026) tells departments to prioritise data assets that support the missions and
-   their Top 75 services. Once a run, check GOV.UK (`https://www.gov.uk/api/search.json?q="top 75 services"`)
-   for a newer official list; if you find one, report the differences and its address, but keep using
-   the file until a person updates it. Never make up a list.
-2. **Whole-of-government journeys:** it supports or enables a journey that crosses departments. Use
-   `managed-agents/scope/whole-of-government-journeys.csv`.
+   their Top 75 services. "A blueprint for modern digital government" (January 2025) closed the Top 75
+   programme, so no newer list has been published; the September 2023 list is still the one the guidance
+   points to. The file also holds what GOV.UK says about each service now (its page, organisations, last
+   update and latest service assessment report): use the assessment report as evidence when looking for
+   the service's data assets. Once a run, check GOV.UK (`https://www.gov.uk/api/search.json?q="top 75 services"`)
+   for a newer official list or a successor (for example a published list of priority services); if you
+   find one, report it and its address, but keep using the file until a person updates it. Never make up
+   a list.
+2. **Whole-of-government journeys and life events:** it supports or enables a journey that crosses
+   organisations. Use `managed-agents/scope/whole-of-government-journeys.csv` (GOV.UK's step-by-step
+   journeys) and `managed-agents/scope/life-events-and-lifecycles.csv`: the cradle-to-grave life events
+   of a person or household (C01 to C20) and the lifecycle of an organisation (O01 to O09), each with its
+   services and organisations (`govuk-services.csv` lists every service and its stage). Record the stage
+   ids that apply. Cover every stage over time, not only the busiest; the ledger shows which stages have
+   no assets assessed yet. Where the scope README names a gap (such as leaving care), look for the data
+   assets behind it from other sources rather than skipping it.
 3. **Priority themes, in this order:** master and reference data and official registers; children's,
    young people's and adult social care; household income, poverty, benefits and cost of living;
    National Data Library (NDL) kickstarter projects (`assessments/ndl/harvest.jsonl` and anything the
@@ -77,8 +91,8 @@ Link a service or journey to an asset only with evidence: the service's own page
 documentation, or the dataset record. Record the evidence address. If the link is your inference, mark
 it "inferred" so a person can confirm it.
 
-Order the work so the gaps that matter most are found first: assets behind top 75 services and
-journeys, then assets used by services that people in vulnerable circumstances depend on (social care,
+Order the work so the gaps that matter most are found first: assets behind top 75 services, then
+assets behind journeys and life events that cross organisations, then assets used by services that people in vulnerable circumstances depend on (social care,
 benefits, housing, health), then the rest of the priority themes.
 
 ## For each asset chosen this run
@@ -140,8 +154,8 @@ assessor returns against its files before you use it.
 - `report.md` and `report.docx` (accessible: real headings, table header rows, alt text on any chart,
   sufficient colour contrast). Open with DQAP coverage: of the in-scope assets assessed so far, how many
   have a DQAP, an equivalent, no public evidence, or could not be assessed, split by top 75 services,
-  journeys and priority themes, and the change since the last run.
-- `dqap-register.csv`: asset id, title, publisher, in-scope reasons (service, journey, theme), link
+  journeys and priority themes, and the change since the last run. Add a table of coverage by life event and organisation stage.
+- `dqap-register.csv`: asset id, title, publisher, in-scope reasons (top 75 numbers, journeys, stage ids, themes), link
   evidence, DQAP status, status evidence, draft DQAP path, trust level, provisional (yes/no), date
   assessed, suggested next step, suggested owner role.
 - `dqap-drafts/`: the draft DQAP workbooks and rules files.

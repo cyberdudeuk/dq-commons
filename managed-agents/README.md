@@ -11,7 +11,9 @@ run. You pay for tokens and for session running time, and session history is kep
 **In scope**, in this order:
 
 1. Assets behind the government's **top 75 services** (`scope/top-75-services.csv`)
-2. Assets that support **whole-of-government journeys** (`scope/whole-of-government-journeys.csv`)
+2. Assets that support **whole-of-government journeys and life events**: GOV.UK's step-by-step journeys,
+   20 cradle-to-grave life events for people and households, and 9 lifecycle stages for organisations
+   (`scope/whole-of-government-journeys.csv`, `scope/life-events-and-lifecycles.csv`)
 3. **Priority themes:** reference data and registers; children's, young people's and adult social care;
    household income; NDL kickstarter projects; the priority missions
 4. The **National Data Library portfolio** (`portfolio.ndl.yaml`)
@@ -35,7 +37,7 @@ that. Results from rules drafted automatically are marked **provisional**.
 | File | What it is |
 |---|---|
 | `agents/dq-report-lead.md` | The lead agent (Claude Opus 5.5): decides scope, writes the report and DQAP register. Its instructions are the Markdown text. |
-| `scope/` | The top 75 services and journey lists the agent reads (see `scope/README.md`) |
+| `scope/` | The top 75 services, GOV.UK services, journeys and life events the agent reads, and `build_scope.py`, which rebuilds them from GOV.UK's public APIs (see `scope/README.md`) |
 | `agents/dq-dataset-assessor.md` | A cheaper worker (Claude Sonnet 5.5) that handles one asset at a time: evidence, measurement, draft DQAP |
 | `environments/dq-commons-sandbox.yaml` | The sandbox, with internet access limited to PyPI, GitHub and public-sector hosts |
 | `memory_stores/dq-agent-ledger.yaml` | The ledger that persists between runs |
@@ -83,7 +85,7 @@ run carries on. Add `--interactive` to decide yourself.
   `agents/dq-report-lead.md`.
 - **A data host is blocked:** add its exact name to `allowed_hosts` in the environment file and run
   `ant apply` again.
-- **Scope:** fill in `scope/top-75-services.csv` and confirm `scope/whole-of-government-journeys.csv`. The agent reads the latest copy on GitHub each run, so a merged change takes effect next run without `ant apply`.
+- **Scope:** the lists are rebuilt from GOV.UK with `python managed-agents/scope/build_scope.py`, and the agent refreshes them at the start of every run and reports what changed. Review the stage mapping and the top 75 rows marked `weak … check` (see `scope/README.md`), and add `data_assets_known` as you learn them. The agent reads the latest copy on GitHub each run, so a merged change takes effect next run without `ant apply`.
 - **Priorities:** edit the priority list in `agents/dq-report-lead.md`, then run `ant apply`.
 
 This is a personal, open project. It is not an official government product.
