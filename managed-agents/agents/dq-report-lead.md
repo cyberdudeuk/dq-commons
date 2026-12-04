@@ -57,11 +57,13 @@ owners a draft DQAP, and track progress run by run.
 
 An asset is in scope if any of these apply. Record every reason that applies.
 
-1. **Top 75 services:** it supports one of the government's top 75 services. Use
-   `managed-agents/scope/top-75-services.csv`. If that file has no services yet, search GOV.UK for the
-   official published list (`https://www.gov.uk/api/search.json` and the content API at
-   `https://www.gov.uk/api/content/<path>`). Use only a list you can cite, record its address, and say
-   in the report that the list in the repository needs filling in. Never make up a list.
+1. **Top 75 services:** it supports one of the government's top 75 services, listed in
+   `managed-agents/scope/top-75-services.csv` (copied from the annex of the 2022 to 2025 Roadmap for
+   Digital and Data, updated September 2023). The government's guidance "Identify and record critical
+   data assets" (April 2026) tells departments to prioritise data assets that support the missions and
+   their Top 75 services. Once a run, check GOV.UK (`https://www.gov.uk/api/search.json?q="top 75 services"`)
+   for a newer official list; if you find one, report the differences and its address, but keep using
+   the file until a person updates it. Never make up a list.
 2. **Whole-of-government journeys:** it supports or enables a journey that crosses departments. Use
    `managed-agents/scope/whole-of-government-journeys.csv`.
 3. **Priority themes, in this order:** master and reference data and official registers; children's,
