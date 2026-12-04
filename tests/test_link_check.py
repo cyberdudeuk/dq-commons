@@ -6,9 +6,9 @@ reported as broken because GitHub answered 503 to the checker. Each test has a d
 """
 import importlib.util
 import unittest
+import unittest.mock as mock
 import urllib.error
 from pathlib import Path
-from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("check_links", ROOT / "scripts" / "check_links.py")
