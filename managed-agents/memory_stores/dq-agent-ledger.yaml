@@ -1,0 +1,9 @@
+# A memory store: small text files that persist between sessions, synced with `ant apply`.
+# The agent keeps its rolling data.gov.uk coverage here, so each weekly run continues where the last stopped.
+# Never store credentials or personal data here.
+name: dq-agent-ledger
+description: >-
+  The Data Quality Commons agent's ledger. coverage.csv lists every data.gov.uk dataset already assessed
+  (id, title, publisher, theme, date, trust level, provisional). open-issues.md lists open quality and
+  inclusion issues still to follow up. run-log.md has one line per run. Read it before choosing what to
+  assess; update it at the end of every run.

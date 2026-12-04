@@ -4,6 +4,10 @@ Releases and version numbers come from `knowledge/releases.yaml`, which also fee
 
 ## Unreleased
 
+### Added (data quality report agent on Claude Managed Agents, 4 December 2026)
+
+- `managed-agents/`: an agent, hosted by Anthropic (Claude Managed Agents, beta), that runs dqkit and writes a plain-English report with a "Who could be missed" section. Weekly (Monday 11:23 UK time, after the pipeline) and on demand (`dq_agent.py ask`). Covers the NDL portfolio and a rolling, prioritised sample of data.gov.uk: reference data and registers, social care, household income, NDL kickstarter projects and the priority missions. A ledger keeps coverage between runs. data.gov.uk results are marked provisional because their rules are drafted automatically. Defined as files synced with `ant apply`; limited internet access; $30 cap per weekly run.
+
 ### Added (Power BI model of the whole data.gov.uk catalogue, 30 November 2026)
 
 - `analytics/powerbi/datagovuk/`: a Power BI model that reads all 60,923 data.gov.uk dataset records from the public catalogue API each day and assesses them against 12 DAM Policy and data quality checks (6 more listed as not assessable from the catalogue). Contact details are never loaded. Checks D-dgu-1 to D-dgu-4 (`tests/test_powerbi_datagovuk.py`, 10 tests).

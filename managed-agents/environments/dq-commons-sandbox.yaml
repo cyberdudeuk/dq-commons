@@ -1,0 +1,24 @@
+# The sandbox the agents run in (Anthropic's cloud), synced with `ant apply`.
+# Internet access is limited to what the job needs:
+#   - Python packages (PyPI), to install dqkit's libraries
+#   - github.com, to clone the public dq-commons repository (no token needed)
+#   - public-sector data hosts, where data.gov.uk datasets and their files live
+# A data.gov.uk file on any other host is recorded as "blocked" in the report. To allow it, add its
+# exact host name below and run `ant apply` again. "*.example.uk" matches every subdomain, not the bare name.
+name: dq-commons-sandbox
+config:
+  type: cloud
+  networking:
+    type: limited
+    allow_package_managers: true
+    allow_mcp_servers: false
+    allowed_hosts:
+      - github.com
+      - data.gov.uk          # the catalogue API (a bare name: "*.gov.uk" does not match it)
+      - "*.gov.uk"           # data.gov.uk, its CKAN API, ONS, GOV.UK assets, councils, NI Direct
+      - "*.nhs.uk"
+      - "*.gov.scot"
+      - "*.gov.wales"
+      - "*.llyw.cymru"
+      - "*.parliament.uk"
+      - "*.police.uk"
