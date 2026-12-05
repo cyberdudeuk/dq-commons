@@ -6,7 +6,9 @@
 #   2. It signs in to Microsoft Entra ID with GitHub's own identity token (a federated credential: no
 #      password or secret is stored anywhere).
 #   3. It copies every data file to a Fabric lakehouse and turns everything shaped like a table into a
-#      Delta table, so it shows in the OneLake catalog (integrations/fabric/onelake_mirror.py).
+#      Delta table, so it shows in the OneLake catalog (integrations/fabric/onelake_mirror.py; what to
+#      mirror is listed in .onelake-mirror.yaml). opengovernment-uk and github-repos-asset-catalogue use
+#      the same script, into the same lakehouse, each with its own folder and table prefix.
 #
 # It does nothing until the four repository variables below are set. See integrations/fabric/README.md.
 #   AZURE_TENANT_ID   the Microsoft Entra tenant (directory) id
@@ -33,6 +35,7 @@ on:
       - "docs/conformance/**"
       - "portfolio.ndl.yaml"
       - "integrations/fabric/**"
+      - ".onelake-mirror.yaml"
   schedule:
     # Every Monday at 07:43 UTC, after the data quality pipeline has saved its results.
     - cron: "43 7 * * 1"

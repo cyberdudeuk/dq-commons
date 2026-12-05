@@ -93,54 +93,82 @@ class HttpApiLogic(unittest.TestCase):
 
 
 class OneLakeMirror(unittest.TestCase):
-    """integrations/fabric/onelake_mirror.py: file discovery, table shaping, names, and a local lakehouse run."""
+    """integrations/fabric/onelake_mirror.py: config, file discovery, table shaping, names, a local run and clean-up."""
 
     @classmethod
     def setUpClass(cls):
         sys.path.insert(0, str(ROOT / "integrations" / "fabric"))
         import onelake_mirror
         cls.m = onelake_mirror
+        cls.cfg = onelake_mirror.load_config(ROOT)
+
+    def test_config(self):
+        self.assertEqual((self.cfg["name"], self.cfg["table_prefix"]), ("dq-commons", "dq_commons"))
+        self.assertIn("managed-agents/scope", self.cfg["include"])
+
+    def test_licence_last_matching_path_wins(self):
+        rules = [{"path": "**", "licence": "CC-BY-4.0"}, {"path": "sources/**", "licence": "OGL-UK-3.0"},
+                 {"path": "sources/vendor/**", "licence": "ISC"}]
+        self.assertEqual(self.m.licence_for("data/a.csv", rules), "CC-BY-4.0")
+        self.assertEqual(self.m.licence_for("sources/x.json", rules), "OGL-UK-3.0")
+        self.assertEqual(self.m.licence_for("sources/vendor/w.json", rules), "ISC")
+        self.assertEqual(self.m.licence_for("any", "MIT"), "MIT")
 
     def test_names_are_fabric_safe(self):
-        self.assertEqual(self.m.table_name("managed-agents/scope/top-75-services.csv"), "managed_agents_scope_top_75_services")
+        self.assertEqual(self.m.table_name("managed-agents/scope/top-75-services.csv", prefix="dq_commons"),
+                         "dq_commons_managed_agents_scope_top_75_services")
         self.assertEqual(self.m.table_name("knowledge/vendors.yaml", "vendors"), "knowledge_vendors_vendors")
         self.assertEqual(self.m.column_name("Baseline (%)"), "baseline_pct")
         self.assertEqual(self.m.column_name("2024 value"), "c_2024_value")
 
     def test_finds_the_scope_lists_and_no_code(self):
-        rels = {p.relative_to(ROOT).as_posix() for p in self.m.data_files()}
+        rels = {p.relative_to(ROOT).as_posix() for p in self.m.data_files(ROOT, self.cfg)}
         self.assertIn("managed-agents/scope/top-75-services.csv", rels)
         self.assertFalse(any(r.endswith((".py", ".md", ".html")) for r in rels))
+        excluded = dict(self.cfg, exclude=["managed-agents/**"])
+        self.assertFalse(any(p.relative_to(ROOT).as_posix().startswith("managed-agents/") for p in self.m.data_files(ROOT, excluded)))
 
-    def test_tables_from_yaml_csv_and_glossaries(self):
+    def test_tables_from_yaml_csv_jsonld_and_glossaries(self):
         import tempfile
         with tempfile.TemporaryDirectory() as d:
             y = Path(d) / "k.yaml"
             y.write_text("review: {by: x}\nitems:\n  - {id: a, tags: [1, 2]}\n  - {id: b}\nterms: {A: one, B: two, C: three, D: four, E: five}\n", encoding="utf-8")
-            t = self.m.tables_from(y, "knowledge/k.yaml")
-            self.assertEqual(sorted(t), ["knowledge_k_items", "knowledge_k_terms"])
-            self.assertEqual(t["knowledge_k_items"][0]["tags"], "[1, 2]")
-            self.assertEqual(t["knowledge_k_terms"][0], {"key": "A", "value": "one"})
+            t = self.m.tables_from(y, "knowledge/k.yaml", "p")
+            self.assertEqual(sorted(t), ["p_knowledge_k_items", "p_knowledge_k_terms"])
+            self.assertEqual(t["p_knowledge_k_items"][0]["tags"], "[1, 2]")
+            self.assertEqual(t["p_knowledge_k_terms"][0], {"key": "A", "value": "one"})
             c = Path(d) / "c.csv"
             c.write_text("Rule ID,Pass (%)\nR1,90\n", encoding="utf-8")
             self.assertEqual(self.m.tables_from(c, "x/c.csv"), {"x_c": [{"Rule ID": "R1", "Pass (%)": "90"}]})
+            j = Path(d) / "r.jsonld"
+            j.write_text(json.dumps({"@context": {}, "@graph": [{"@id": "o1", "name": "Office"}]}), encoding="utf-8")
+            self.assertEqual(list(self.m.tables_from(j, "docs/r.jsonld")), ["docs_r_graph"])
+            f = Path(d) / "e.ftm.json"
+            f.write_text('{"id": "1", "schema": "PublicBody"}\n{"id": "2", "schema": "Person"}\n', encoding="utf-8")
+            self.assertEqual(len(self.m.tables_from(f, "docs/e.ftm.json")["docs_e_ftm"]), 2)
 
-    def test_local_run_writes_files_tables_and_manifest(self):
+    def test_local_run_writes_files_tables_manifest_and_removes_stale_tables(self):
         try:
             from deltalake import DeltaTable
         except ImportError:
             self.skipTest("deltalake not installed (integrations/fabric/requirements.txt)")
         import tempfile
         with tempfile.TemporaryDirectory() as d:
-            files = [ROOT / "managed-agents" / "scope" / "top-75-services.csv", ROOT / "knowledge" / "vendors.yaml"]
-            result = self.m.mirror(self.m.Target(d, None, None), files)
+            top, vendors = ROOT / "managed-agents" / "scope" / "top-75-services.csv", ROOT / "knowledge" / "vendors.yaml"
+            target = self.m.Target(d, None, None)
+            result = self.m.mirror(target, ROOT, self.cfg, [top, vendors])
             self.assertEqual(result["files"], 2)
             self.assertTrue((Path(d) / "Files" / "dq-commons" / "knowledge" / "vendors.yaml").exists())
-            top = DeltaTable(str(Path(d) / "Tables" / "managed_agents_scope_top_75_services")).to_pyarrow_table()
-            self.assertEqual(top.num_rows, 75)
-            self.assertIn("_source_commit", top.column_names)
-            manifest = DeltaTable(str(Path(d) / "Tables" / "mirror_manifest")).to_pyarrow_table().to_pylist()
+            table = DeltaTable(str(Path(d) / "Tables" / "dq_commons_managed_agents_scope_top_75_services")).to_pyarrow_dataset().to_table()
+            self.assertEqual(table.num_rows, 75)
+            self.assertIn("_source_commit", table.column_names)
+            manifest = DeltaTable(str(Path(d) / "Tables" / "dq_commons_mirror_manifest")).to_pyarrow_dataset().to_table().to_pylist()
             self.assertEqual({r["path"] for r in manifest}, {"managed-agents/scope/top-75-services.csv", "knowledge/vendors.yaml"})
+            (Path(d) / "Tables" / "someone_elses_table").mkdir()
+            again = self.m.mirror(target, ROOT, self.cfg, [top])  # vendors.yaml is "gone"
+            self.assertIn("dq_commons_knowledge_vendors_vendors", again["removed"])
+            self.assertFalse((Path(d) / "Tables" / "dq_commons_knowledge_vendors_vendors").exists())
+            self.assertTrue((Path(d) / "Tables" / "someone_elses_table").exists())  # never touches other tables
 
     def test_workflow_is_least_privilege_and_switched_off_until_configured(self):
         wf = yaml.safe_load((ROOT / ".github" / "workflows" / "onelake-mirror.yml").read_text(encoding="utf-8"))
