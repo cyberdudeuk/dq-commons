@@ -90,3 +90,61 @@ class HttpApiLogic(unittest.TestCase):
                          "as_of": "2026-11-03"})
         self.assertEqual(res["rules_total"], 1)
         self.assertNotIn("examples", res["results"][0])
+
+
+class OneLakeMirror(unittest.TestCase):
+    """integrations/fabric/onelake_mirror.py: file discovery, table shaping, names, and a local lakehouse run."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "integrations" / "fabric"))
+        import onelake_mirror
+        cls.m = onelake_mirror
+
+    def test_names_are_fabric_safe(self):
+        self.assertEqual(self.m.table_name("managed-agents/scope/top-75-services.csv"), "managed_agents_scope_top_75_services")
+        self.assertEqual(self.m.table_name("knowledge/vendors.yaml", "vendors"), "knowledge_vendors_vendors")
+        self.assertEqual(self.m.column_name("Baseline (%)"), "baseline_pct")
+        self.assertEqual(self.m.column_name("2024 value"), "c_2024_value")
+
+    def test_finds_the_scope_lists_and_no_code(self):
+        rels = {p.relative_to(ROOT).as_posix() for p in self.m.data_files()}
+        self.assertIn("managed-agents/scope/top-75-services.csv", rels)
+        self.assertFalse(any(r.endswith((".py", ".md", ".html")) for r in rels))
+
+    def test_tables_from_yaml_csv_and_glossaries(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            y = Path(d) / "k.yaml"
+            y.write_text("review: {by: x}\nitems:\n  - {id: a, tags: [1, 2]}\n  - {id: b}\nterms: {A: one, B: two, C: three, D: four, E: five}\n", encoding="utf-8")
+            t = self.m.tables_from(y, "knowledge/k.yaml")
+            self.assertEqual(sorted(t), ["knowledge_k_items", "knowledge_k_terms"])
+            self.assertEqual(t["knowledge_k_items"][0]["tags"], "[1, 2]")
+            self.assertEqual(t["knowledge_k_terms"][0], {"key": "A", "value": "one"})
+            c = Path(d) / "c.csv"
+            c.write_text("Rule ID,Pass (%)\nR1,90\n", encoding="utf-8")
+            self.assertEqual(self.m.tables_from(c, "x/c.csv"), {"x_c": [{"Rule ID": "R1", "Pass (%)": "90"}]})
+
+    def test_local_run_writes_files_tables_and_manifest(self):
+        try:
+            from deltalake import DeltaTable
+        except ImportError:
+            self.skipTest("deltalake not installed (integrations/fabric/requirements.txt)")
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            files = [ROOT / "managed-agents" / "scope" / "top-75-services.csv", ROOT / "knowledge" / "vendors.yaml"]
+            result = self.m.mirror(self.m.Target(d, None, None), files)
+            self.assertEqual(result["files"], 2)
+            self.assertTrue((Path(d) / "Files" / "dq-commons" / "knowledge" / "vendors.yaml").exists())
+            top = DeltaTable(str(Path(d) / "Tables" / "managed_agents_scope_top_75_services")).to_pyarrow_table()
+            self.assertEqual(top.num_rows, 75)
+            self.assertIn("_source_commit", top.column_names)
+            manifest = DeltaTable(str(Path(d) / "Tables" / "mirror_manifest")).to_pyarrow_table().to_pylist()
+            self.assertEqual({r["path"] for r in manifest}, {"managed-agents/scope/top-75-services.csv", "knowledge/vendors.yaml"})
+
+    def test_workflow_is_least_privilege_and_switched_off_until_configured(self):
+        wf = yaml.safe_load((ROOT / ".github" / "workflows" / "onelake-mirror.yml").read_text(encoding="utf-8"))
+        self.assertEqual(wf["permissions"], {"contents": "read"})
+        job = wf["jobs"]["mirror"]
+        self.assertEqual(job["permissions"], {"contents": "read", "id-token": "write"})
+        self.assertIn("vars.FABRIC_WORKSPACE != ''", job["if"])
