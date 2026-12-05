@@ -936,6 +936,78 @@
      }
     ]
    }
+  },
+  {
+   "url": "standards-conformance.csv",
+   "dc:title": "Each candidate checked against DCAT-AP-UK and the Metadata Exchange Model (catalogue/check_standards.py)",
+   "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "asset_id",
+      "titles": "asset_id",
+      "dc:description": "Candidate, as in candidate-critical-data-assets.csv",
+      "datatype": "string",
+      "propertyUrl": "http://purl.org/dc/terms/identifier"
+     },
+     {
+      "name": "dcat_ap_uk_level",
+      "titles": "dcat_ap_uk_level",
+      "dc:description": "DCAT-AP-UK conformance level the record reaches, from the profile's own validator",
+      "datatype": "string"
+     },
+     {
+      "name": "dcat_ap_uk_quality",
+      "titles": "dcat_ap_uk_quality",
+      "dc:description": "The validator's UK quality reading, out of 7.5",
+      "datatype": "string"
+     },
+     {
+      "name": "dcat_ap_uk_missing",
+      "titles": "dcat_ap_uk_missing",
+      "dc:description": "Mandatory DCAT-AP-UK properties the record still lacks",
+      "datatype": "string"
+     },
+     {
+      "name": "dcat_ap_uk_if_designated_also",
+      "titles": "dcat_ap_uk_if_designated_also",
+      "dc:description": "Properties also mandatory if the owner designates it a critical data asset",
+      "datatype": "string"
+     },
+     {
+      "name": "mem_missing",
+      "titles": "mem_missing",
+      "dc:description": "Required Metadata Exchange Model slots the record still lacks",
+      "datatype": "string"
+     },
+     {
+      "name": "mem_publisher_listed",
+      "titles": "mem_publisher_listed",
+      "dc:description": "yes if the owner is in the model's list of organisations; no for councils and others it does not list",
+      "datatype": "string"
+     },
+     {
+      "name": "owner_to_supply",
+      "titles": "owner_to_supply",
+      "dc:description": "Of the gaps, those only the owner can fill",
+      "datatype": "string"
+     },
+     {
+      "name": "gap_from_public_evidence",
+      "titles": "gap_from_public_evidence",
+      "dc:description": "Of the gaps, those public evidence could fill but does not yet",
+      "datatype": "string"
+     },
+     {
+      "name": "gap_in_standard",
+      "titles": "gap_in_standard",
+      "dc:description": "Gaps the standard itself causes, such as an owner its list of organisations leaves out",
+      "datatype": "string"
+     }
+    ]
+   }
   }
  ]
 }
