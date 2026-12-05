@@ -21,7 +21,7 @@ bodies:
   name: "Chief Data Officer Council"
   layer: decide
   scope: UK government
-  host: "Government Digital Service (DSIT)"
+  host: "Government Digital Service (Department for Digital, Culture, Media and Sport since November 2026; formerly DSIT)"
   purpose: "The most senior cross-government governance body for data management issues. Collectively accountable for government's own use and reuse of data, and named by the DAM Policy as the body with oversight of the policy's implementation."
   aims: ["Set strategic direction for government's use of data", "Oversee implementation of the Data Asset Management Policy", "Help the Data Standards Authority see strategic risks, problems and opportunities in adopting common standards"]
   outcomes: ["Departments implement the DAM Policy, with chief data officers accountable in each organisation", "Strategic risks to data standardisation are surfaced and acted on"]
@@ -39,7 +39,7 @@ bodies:
   name: "Data Standards Authority Steering Board"
   layer: decide
   scope: UK government
-  host: "Government Digital Service (DSIT)"
+  host: "Government Digital Service (Department for Digital, Culture, Media and Sport since November 2026; formerly DSIT)"
   purpose: "A senior group that shapes the Data Standards Authority's work and acts as its decision-making body: it gives final approval to cross-government data standards."
   aims: ["Set a cross-government standardisation strategy and delivery plan", "Oversee DSA priorities, monitoring, enforcement and assurance", "Drive implementation in the organisations members represent"]
   outcomes: ["Cross-government data standards approved and adopted", "Recent work includes the data ownership model and policies that underpin the DAM Policy"]
@@ -124,7 +124,7 @@ bodies:
   name: "National Data Library Expert Advisory Group"
   layer: advise
   scope: UK
-  host: "Department for Science, Innovation and Technology"
+  host: "Set up by the Department for Science, Innovation and Technology, which GOV.UK records as split in November 2026 (between the Cabinet Office, the Department for Business, Innovation, Science and Trade and the Department for Digital, Culture, Media and Sport); check the National Data Library's own page for its current home"
   purpose: "Set up in September 2025 to support and challenge the design and delivery of the National Data Library, testing its strategic direction with experts and organisations representing all stakeholders."
   aims: ["Give strategic insight and scrutiny to shape NDL design and delivery", "Review proposals and advise on user impact and operational feasibility"]
   outcomes: ["NDL decisions, made in other forums, are informed by industry, academia and civil society"]
@@ -174,7 +174,7 @@ bodies:
   name: "Geospatial Commission (and its expert board)"
   layer: decide
   scope: UK
-  host: "Department for Science, Innovation and Technology"
+  host: "Government Digital Service (GOV.UK records the Geospatial Commission as merged into it in January 2025)"
   purpose: "Leads the UK geospatial strategy. Its expert board endorses geospatial data standards, and with its partner bodies it runs data improvement work on the quality, findability and reuse of public sector location data (Q-FAIR)."
   aims: ["Endorse geospatial data standards", "Improve the quality and FAIRness of national geospatial data assets"]
   outcomes: ["Consistent, better quality location data across the public sector"]
