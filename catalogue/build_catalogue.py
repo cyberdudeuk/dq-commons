@@ -236,7 +236,6 @@ def build() -> dict:
     # --- Organisations --------------------------------------------------------------------------------------
     orgs: dict[str, dict] = {}
     by_title: dict[str, str] = {}
-    by_slug = {o["slug"]: o for o in govuk}
     devolved = {o["slug"] for o in govuk if o["format"] == "Devolved government"}
 
     def applies_govuk(o: dict) -> str:
@@ -396,7 +395,7 @@ def build() -> dict:
     # Score each series (a group of releases of the same data) as a candidate critical data asset.
     by_name = {r["dataset"]: r for r in ds_rows}
     candidates = []
-    for (oid, key), names in series.items():
+    for (oid, _key), names in series.items():
         rows = [by_name[n] for n in names]
         latest = max(rows, key=lambda r: r["modified"])
         purp = sorted({p for r in rows for p in r["purposes"].split(";") if p})
@@ -406,26 +405,25 @@ def build() -> dict:
             continue
         o = orgs.get(oid, {})
         applies = o.get("cda_applicability", "")
-        signals, score = [], 0
-        def add(label: str, pts: int) -> None:
-            nonlocal score
-            signals.append(label)
-            score += pts
-        add(f"supports {len(purp)} purpose{'s' if len(purp) > 1 else ''}", 1 + min(len(purp) - 1, 2))
+        found: list[tuple[str, int]] = []  # (signal, points)
+        add = found.append
+        add((f"supports {len(purp)} purpose{'s' if len(purp) > 1 else ''}", 1 + min(len(purp) - 1, 2)))
         if any(r["reference_data"] == "yes" for r in rows):
-            add("reference data others build on", 2)
+            add(("reference data others build on", 2))
         if top75_orgs.get(oid):
-            add("owner runs a top 75 service", 2)
+            add(("owner runs a top 75 service", 2))
         elif journey_orgs.get(oid):
-            add("owner is part of a GOV.UK journey", 1)
+            add(("owner is part of a GOV.UK journey", 1))
         if any(r["national"] == "yes" for r in rows):
-            add("national coverage", 1)
+            add(("national coverage", 1))
         if latest["_age"] <= 24:
-            add("new or current (created, or covering, the last 2 years)", 1)
+            add(("new or current (created, or covering, the last 2 years)", 1))
         if len(rows) >= 6:
-            add(f"regular releases ({len(rows)})", 1)
+            add((f"regular releases ({len(rows)})", 1))
         if applies.startswith("mandatory"):
-            add("owner must follow the guidance", 1)
+            add(("owner must follow the guidance", 1))
+        signals = [label for label, _ in found]
+        score = sum(pts for _, pts in found)
         level = "strong candidate" if score >= 7 else "candidate" if score >= 5 else "not flagged"
         for r in rows:
             r["candidate"] = level
