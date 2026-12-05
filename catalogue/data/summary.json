@@ -1,0 +1,254 @@
+{
+  "built": "2026-12-05",
+  "fingerprint": "051ee6e18ecd7fe9",
+  "sources": {
+    "govuk_organisations": "2026-12-05T00:55:57Z",
+    "datagovuk_publishers": "2026-12-05T00:55:57Z",
+    "datagovuk_datasets": "2026-12-05T00:55:57Z"
+  },
+  "organisations_in_scope": 1333,
+  "organisations_by_applicability": {
+    "not required: alignment encouraged (local authority)": 401,
+    "check: NHS body (health data has its own governance)": 328,
+    "mandatory (arm's-length body)": 290,
+    "closed": 111,
+    "mandatory (department)": 51,
+    "check: type not recorded on data.gov.uk": 50,
+    "covered through its parent": 27,
+    "optional (public corporation)": 21,
+    "check: confirm whether it is an arm's-length body": 21,
+    "own approach (devolved)": 20,
+    "not in scope (not a public body)": 13
+  },
+  "datagovuk": {
+    "datasets": 61164,
+    "publishers": 1044,
+    "no_licence_recorded": 38789,
+    "current_created_or_covering_last_2_years": 14365,
+    "bulk_refresh_days": {
+      "2026-07-08": 8866,
+      "2026-12-04": 4928,
+      "2026-11-27": 3483,
+      "2026-09-25": 2633,
+      "2026-07-13": 2159,
+      "2025-08-26": 1398,
+      "2016-02-10": 1395,
+      "2026-11-06": 1360,
+      "2013-12-12": 1266,
+      "2018-05-17": 1037
+    },
+    "with_a_purpose": 36607,
+    "series": 38254,
+    "published_under_abolished_councils": 865
+  },
+  "candidate_assets": {
+    "total": 2611,
+    "from_top_75": 75,
+    "from_govuk_services": 225,
+    "council_asset_types": 32,
+    "from_datagovuk": 2279,
+    "strong": 246,
+    "uk_cda_metadata_known": {
+      "1 of 11": 1,
+      "2 of 11": 299,
+      "3 of 11": 32,
+      "4 of 11": 1329,
+      "5 of 11": 950
+    },
+    "by_purpose": {
+      "P1": 1889,
+      "P2": 289,
+      "P3": 358,
+      "P4": 805,
+      "P5": 950,
+      "P6": 244,
+      "P7": 65
+    }
+  },
+  "local_authorities": {
+    "authorities": 398,
+    "on_datagovuk": 289,
+    "expected_asset_records": 8516,
+    "found_on_datagovuk": 860,
+    "by_nation": {
+      "England": {
+        "authorities": 333,
+        "with_datagovuk_data": 275
+      },
+      "Wales": {
+        "authorities": 22,
+        "with_datagovuk_data": 11
+      },
+      "Scotland": {
+        "authorities": 32,
+        "with_datagovuk_data": 3
+      },
+      "Northern Ireland": {
+        "authorities": 11,
+        "with_datagovuk_data": 0
+      }
+    },
+    "asset_types": {
+      "LA01": {
+        "name": "Spending, contracts and assets published under the transparency code",
+        "expected": 333,
+        "found": 116
+      },
+      "LA02": {
+        "name": "Brownfield land register",
+        "expected": 296,
+        "found": 171
+      },
+      "LA03": {
+        "name": "Planning applications and decisions",
+        "expected": 382,
+        "found": 56
+      },
+      "LA04": {
+        "name": "Children in need records",
+        "expected": 153,
+        "found": 4
+      },
+      "LA05": {
+        "name": "Looked-after children and care leavers records",
+        "expected": 153,
+        "found": 6
+      },
+      "LA06": {
+        "name": "Special educational needs and EHC plan records",
+        "expected": 153,
+        "found": 7
+      },
+      "LA07": {
+        "name": "Homelessness case records",
+        "expected": 296,
+        "found": 15
+      },
+      "LA08": {
+        "name": "Adult social care records",
+        "expected": 153,
+        "found": 15
+      },
+      "LA09": {
+        "name": "Social housing lettings and sales",
+        "expected": 296,
+        "found": 25
+      },
+      "LA10": {
+        "name": "Council tax base and billing",
+        "expected": 350,
+        "found": 12
+      },
+      "LA11": {
+        "name": "Council Tax Reduction",
+        "expected": 350,
+        "found": 2
+      },
+      "LA12": {
+        "name": "Business rates",
+        "expected": 350,
+        "found": 28
+      },
+      "LA13": {
+        "name": "Housing Benefit",
+        "expected": 350,
+        "found": 11
+      },
+      "LA14": {
+        "name": "Electoral register",
+        "expected": 350,
+        "found": 55
+      },
+      "LA15": {
+        "name": "Registration of births, deaths and marriages",
+        "expected": 218,
+        "found": 7
+      },
+      "LA16": {
+        "name": "Pupil and school census records",
+        "expected": 153,
+        "found": 11
+      },
+      "LA17": {
+        "name": "School admissions",
+        "expected": 153,
+        "found": 12
+      },
+      "LA18": {
+        "name": "Free school meals eligibility",
+        "expected": 153,
+        "found": 4
+      },
+      "LA19": {
+        "name": "Public health and joint strategic needs assessment",
+        "expected": 153,
+        "found": 13
+      },
+      "LA20": {
+        "name": "Domestic abuse safe accommodation",
+        "expected": 153,
+        "found": 1
+      },
+      "LA21": {
+        "name": "Revenue and capital spending returns",
+        "expected": 333,
+        "found": 17
+      },
+      "LA22": {
+        "name": "Address gazetteer (UPRN)",
+        "expected": 350,
+        "found": 8
+      },
+      "LA23": {
+        "name": "Street gazetteer and street works (USRN)",
+        "expected": 207,
+        "found": 4
+      },
+      "LA24": {
+        "name": "Highway condition and assets",
+        "expected": 153,
+        "found": 37
+      },
+      "LA25": {
+        "name": "Household waste",
+        "expected": 350,
+        "found": 57
+      },
+      "LA26": {
+        "name": "Food hygiene inspections",
+        "expected": 361,
+        "found": 7
+      },
+      "LA27": {
+        "name": "Premises licences",
+        "expected": 318,
+        "found": 28
+      },
+      "LA28": {
+        "name": "Houses in multiple occupation licences",
+        "expected": 361,
+        "found": 14
+      },
+      "LA29": {
+        "name": "Local air quality",
+        "expected": 361,
+        "found": 89
+      },
+      "LA30": {
+        "name": "Blue Badges",
+        "expected": 207,
+        "found": 6
+      },
+      "LA31": {
+        "name": "Concessionary bus travel",
+        "expected": 169,
+        "found": 1
+      },
+      "LA32": {
+        "name": "Emergency planning and local risk",
+        "expected": 398,
+        "found": 21
+      }
+    }
+  }
+}

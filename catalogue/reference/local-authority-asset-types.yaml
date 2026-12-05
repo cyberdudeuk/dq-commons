@@ -1,0 +1,474 @@
+# Critical data asset types that councils hold
+#
+# Local authorities do not have to follow "Identify and record critical data assets" (GDS, April 2026), but
+# the guidance says there are many benefits to aligning across the UK. Many council data assets already meet its
+# definition in spirit: data provided by one public body to a government department to support an essential
+# process of the receiving department, for example the statutory data returns below. This list is the Data
+# Quality Commons' starting point for filling that gap. It is a judgement, not a government classification:
+# check it, and change it here.
+#
+# Each type says:
+#   tiers        which councils hold it: single (unitary, metropolitan, London borough, Welsh and Scottish
+#                councils), lower (district), upper (county), ni-district (Northern Ireland), strategic
+#                (combined and strategic authorities)
+#   nations      where that is true. Elsewhere a devolved equivalent may exist (see note).
+#   purposes     the guidance's purposes: P1 public service delivery, P2 legislative, legal or contractual,
+#                P3 defence, national security and resilience, P4 policy development and evaluation,
+#                P5 official statistics (the source data, not the statistics), P6 public interest,
+#                P7 fraud and error
+#   shared_with  receiving organisations, as GOV.UK organisation slugs
+#   route        how it is shared
+#   personal_data, people_at_risk   for the inclusion lens: who could be missed or harmed if it is wrong
+#   open         yes: expected on open data portals; aggregate: only statistics should be open; no: never open
+#   source       a GOV.UK page about it (each was checked to exist in December 2026)
+#   datagovuk_keywords   words used to look for it among the council's datasets on data.gov.uk
+#   service_keywords     words that link it to council services on GOV.UK (local transactions)
+#
+# Source pages are Crown copyright, published under the Open Government Licence v3.0.
+version: 1
+reviewed: 2026-12-05
+types:
+  - id: LA01
+    name: Spending, contracts and assets published under the transparency code
+    description: Spending over 500 pounds, contracts, procurement card spend, grants, land and building assets, senior salaries, organisation chart, parking and fraud data.
+    tiers: [single, lower, upper, strategic]
+    nations: [England]
+    purposes: [P6, P7, P2]
+    shared_with: [ministry-of-housing-communities-local-government]
+    route: open publication required by the Local Government Transparency Code 2015
+    personal_data: no
+    people_at_risk: ""
+    open: yes
+    source: https://www.gov.uk/government/publications/local-government-transparency-code-2015
+    datagovuk_keywords: [spend, spending, expenditure over, payments over, "£500", contracts register, procurement card, purchase card, senior salaries, pay policy, land and assets, land and building, organisation chart, trade union facility, parking account, grants to voluntary, fraud]
+  - id: LA02
+    name: Brownfield land register
+    description: Previously developed land suitable for housing, kept to a national data standard.
+    tiers: [single, lower]
+    nations: [England]
+    purposes: [P2, P1, P4]
+    shared_with: [ministry-of-housing-communities-local-government]
+    route: statutory register published to a data standard (planning.data.gov.uk)
+    personal_data: no
+    people_at_risk: ""
+    open: yes
+    source: https://www.gov.uk/guidance/brownfield-land-registers
+    datagovuk_keywords: [brownfield]
+  - id: LA03
+    name: Planning applications and decisions
+    description: Applications, decisions and appeals, and the quarterly district planning matters return.
+    tiers: [single, lower, upper, ni-district]
+    nations: [England, Wales, Scotland, Northern Ireland]
+    purposes: [P1, P2, P5]
+    shared_with: [ministry-of-housing-communities-local-government]
+    route: PS1 and PS2 returns in England; planning registers; devolved equivalents in Wales, Scotland and Northern Ireland
+    personal_data: partly
+    people_at_risk: ""
+    open: yes
+    source: https://www.gov.uk/government/publications/district-planning-matters-return-ps1-and-ps2
+    datagovuk_keywords: [planning application, planning decision, planning applications, development management]
+    service_keywords: [planning permission, planning application, lawful development]
+  - id: LA04
+    name: Children in need records
+    description: Children referred to and assessed by children's social care, sent each year as the children in need census.
+    tiers: [single, upper]
+    nations: [England]
+    purposes: [P1, P5, P4, P2]
+    shared_with: [department-for-education]
+    route: statutory data return (children in need census)
+    personal_data: yes
+    people_at_risk: Children and families in contact with children's social care, including disabled children.
+    open: aggregate
+    source: https://www.gov.uk/guidance/children-in-need-census
+    datagovuk_keywords: [children in need, child protection, safeguarding children]
+    service_keywords: [child protection, report a child]
+  - id: LA05
+    name: Looked-after children and care leavers records
+    description: Children in care and young people leaving care, sent each year as the children looked after return (SSDA903).
+    tiers: [single, upper]
+    nations: [England]
+    purposes: [P1, P5, P4, P2]
+    shared_with: [department-for-education]
+    route: statutory data return (SSDA903)
+    personal_data: yes
+    people_at_risk: Children in care and care leavers. GOV.UK has no journey for leaving care, so this data is how their needs are seen.
+    open: aggregate
+    source: https://www.gov.uk/guidance/children-looked-after-return
+    datagovuk_keywords: [looked after children, looked-after children, children in care, care leavers, fostering, adoption]
+    service_keywords: [foster, adopt, care leaver]
+  - id: LA06
+    name: Special educational needs and EHC plan records
+    description: Children and young people with education, health and care (EHC) plans, sent each year as the SEN2 return.
+    tiers: [single, upper]
+    nations: [England]
+    purposes: [P1, P5, P2]
+    shared_with: [department-for-education]
+    route: statutory data return (SEN2)
+    personal_data: yes
+    people_at_risk: Disabled children and young people and those with special educational needs.
+    open: aggregate
+    source: https://www.gov.uk/guidance/special-educational-needs-survey
+    datagovuk_keywords: [special educational needs, ehc plan, ehcp, send, sen2]
+    service_keywords: [special educational needs, ehc]
+  - id: LA07
+    name: Homelessness case records
+    description: Households assessed as homeless or threatened with homelessness, sent each quarter as the homelessness case level information collection (H-CLIC).
+    tiers: [single, lower]
+    nations: [England]
+    purposes: [P1, P5, P4, P2]
+    shared_with: [ministry-of-housing-communities-local-government]
+    route: statutory data return (H-CLIC)
+    personal_data: yes
+    people_at_risk: People who are homeless or at risk, including people fleeing domestic abuse, care leavers and people with disabilities.
+    open: aggregate
+    source: https://www.gov.uk/guidance/homelessness-data-notes-and-definitions
+    datagovuk_keywords: [homeless, homelessness, temporary accommodation, rough sleeping]
+    service_keywords: [homeless]
+  - id: LA08
+    name: Adult social care records
+    description: People receiving adult social care and carers supported, sent as client level data.
+    tiers: [single, upper]
+    nations: [England]
+    purposes: [P1, P5, P4]
+    shared_with: [department-of-health-and-social-care, nhs-england]
+    route: statutory data return (adult social care client level data)
+    personal_data: yes
+    people_at_risk: Older and disabled people who draw on care, and unpaid carers.
+    open: aggregate
+    source: https://www.gov.uk/government/collections/adult-social-care-client-level-data-england-quarterly-update
+    datagovuk_keywords: [adult social care, social care, carers, care homes, residential care]
+    service_keywords: [social care, carer, care home, needs assessment]
+  - id: LA09
+    name: Social housing lettings and sales
+    description: New social housing lettings and sales, recorded in the CORE system.
+    tiers: [single, lower]
+    nations: [England]
+    purposes: [P1, P5, P4]
+    shared_with: [ministry-of-housing-communities-local-government]
+    route: data return (CORE)
+    personal_data: yes
+    people_at_risk: Households on low incomes and people allocated social housing.
+    open: aggregate
+    source: https://www.gov.uk/government/publications/continuous-recording-of-social-housing-lettings-and-sales-system-core-guidance
+    datagovuk_keywords: [social housing, lettings, housing register, council housing, housing stock, affordable housing]
+    service_keywords: [council housing, housing register, social housing]
+  - id: LA10
+    name: Council tax base and billing
+    description: Properties, bands, discounts and exemptions used to set and bill council tax, sent as the council tax base and quarterly returns.
+    tiers: [single, lower]
+    nations: [England, Wales, Scotland]
+    purposes: [P1, P2, P5, P7]
+    shared_with: [ministry-of-housing-communities-local-government, hm-revenue-customs]
+    route: statutory data returns (council tax base; quarterly return of council taxes and non-domestic rates)
+    personal_data: yes
+    people_at_risk: Households in debt or entitled to discounts they have not claimed.
+    open: aggregate
+    source: https://www.gov.uk/government/collections/council-taxbase-statistics
+    datagovuk_keywords: [council tax]
+    service_keywords: [council tax]
+  - id: LA11
+    name: Council Tax Reduction
+    description: People getting help to pay council tax under the council's local scheme.
+    tiers: [single, lower]
+    nations: [England, Wales, Scotland]
+    purposes: [P1, P7, P5]
+    shared_with: [ministry-of-housing-communities-local-government, department-for-work-pensions]
+    route: data returns and data matching
+    personal_data: yes
+    people_at_risk: People on low incomes, disabled people and pensioners.
+    open: aggregate
+    source: https://www.gov.uk/apply-council-tax-reduction
+    datagovuk_keywords: [council tax reduction, council tax support]
+    service_keywords: [council tax reduction]
+  - id: LA12
+    name: Business rates
+    description: Non-domestic properties, reliefs and collection, sent as the NNDR returns.
+    tiers: [single, lower]
+    nations: [England, Wales, Scotland]
+    purposes: [P1, P2, P5, P7]
+    shared_with: [ministry-of-housing-communities-local-government, hm-revenue-customs]
+    route: statutory data returns (NNDR1 and NNDR3)
+    personal_data: partly
+    people_at_risk: ""
+    open: yes
+    source: https://www.gov.uk/government/publications/national-non-domestic-rates-return-nndr1
+    datagovuk_keywords: [business rates, non-domestic rates, nndr, rateable value]
+    service_keywords: [business rates]
+  - id: LA13
+    name: Housing Benefit
+    description: Housing Benefit claims the council administers for the Department for Work and Pensions, shared for subsidy and statistics.
+    tiers: [single, lower]
+    nations: [England, Wales, Scotland]
+    purposes: [P1, P7, P5]
+    shared_with: [department-for-work-pensions]
+    route: monthly data extract and subsidy claims
+    personal_data: yes
+    people_at_risk: People on low incomes, disabled people, pensioners and people in supported housing.
+    open: aggregate
+    source: https://www.gov.uk/housing-benefit
+    datagovuk_keywords: [housing benefit]
+    service_keywords: [housing benefit]
+  - id: LA14
+    name: Electoral register
+    description: People registered to vote. Councils' electoral registration officers keep it; in Northern Ireland the Electoral Office does.
+    tiers: [single, lower]
+    nations: [England, Wales, Scotland]
+    purposes: [P2, P1, P7]
+    shared_with: [cabinet-office]
+    route: identity checks with the Department for Work and Pensions through the Individual Electoral Registration service
+    personal_data: yes
+    people_at_risk: People less likely to be registered, such as young people, renters, people who move often and some ethnic minority groups.
+    open: no
+    source: https://www.gov.uk/electoral-register
+    datagovuk_keywords: [polling district, polling station, electoral, election results, electorate]
+    service_keywords: [electoral, register to vote]
+  - id: LA15
+    name: Registration of births, deaths and marriages
+    description: Local registration records sent to the General Register Office.
+    tiers: [single, upper, ni-district]
+    nations: [England, Wales, Scotland, Northern Ireland]
+    purposes: [P2, P1, P5]
+    shared_with: [hm-passport-office, office-for-national-statistics]
+    route: statutory registration
+    personal_data: yes
+    people_at_risk: Bereaved families and new parents.
+    open: no
+    source: https://www.gov.uk/register-birth
+    datagovuk_keywords: [births, deaths, marriages, register office, registration service]
+    service_keywords: [register a birth, register a death, marriage, citizenship ceremony]
+  - id: LA16
+    name: Pupil and school census records
+    description: Pupils and schools, collected through the school census and early years census.
+    tiers: [single, upper]
+    nations: [England]
+    purposes: [P1, P5, P4]
+    shared_with: [department-for-education]
+    route: statutory data returns (school census; early years census)
+    personal_data: yes
+    people_at_risk: Children eligible for free school meals, children with special educational needs and children missing education.
+    open: aggregate
+    source: https://www.gov.uk/guidance/complete-the-school-census
+    datagovuk_keywords: [school census, pupils, pupil, school places, early years, childcare]
+    service_keywords: [school census]
+  - id: LA17
+    name: School admissions
+    description: Applications and offers of school places the council coordinates.
+    tiers: [single, upper]
+    nations: [England]
+    purposes: [P1, P2]
+    shared_with: [department-for-education]
+    route: admissions data returns
+    personal_data: yes
+    people_at_risk: Children in care, children with EHC plans and families who move often.
+    open: aggregate
+    source: https://www.gov.uk/government/publications/school-admissions-code--2
+    datagovuk_keywords: [admissions, school admission, school places]
+    service_keywords: [school place, school admission, apply for primary, apply for secondary]
+  - id: LA18
+    name: Free school meals eligibility
+    description: Children checked as eligible for free school meals.
+    tiers: [single, upper]
+    nations: [England]
+    purposes: [P1, P7]
+    shared_with: [department-for-education, department-for-work-pensions]
+    route: Eligibility Checking System
+    personal_data: yes
+    people_at_risk: Children in low-income families.
+    open: aggregate
+    source: https://www.gov.uk/apply-free-school-meals
+    datagovuk_keywords: [free school meals]
+    service_keywords: [free school meals]
+  - id: LA19
+    name: Public health and joint strategic needs assessment
+    description: The joint strategic needs assessment and public health data councils hold for their area.
+    tiers: [single, upper]
+    nations: [England]
+    purposes: [P4, P1, P3]
+    shared_with: [department-of-health-and-social-care, uk-health-security-agency]
+    route: statutory duty; public health outcomes framework
+    personal_data: aggregate
+    people_at_risk: People facing health inequalities.
+    open: yes
+    source: https://www.gov.uk/government/publications/joint-strategic-needs-assessment-and-joint-health-and-wellbeing-strategies-explained
+    datagovuk_keywords: [jsna, needs assessment, public health, health and wellbeing]
+  - id: LA20
+    name: Domestic abuse safe accommodation
+    description: Support given in safe accommodation, sent each year to the Ministry of Housing, Communities and Local Government.
+    tiers: [single, upper]
+    nations: [England]
+    purposes: [P1, P5, P4]
+    shared_with: [ministry-of-housing-communities-local-government]
+    route: annual data return
+    personal_data: yes
+    people_at_risk: Victims and survivors of domestic abuse and their children.
+    open: aggregate
+    source: https://www.gov.uk/government/collections/support-in-domestic-abuse-safe-accommodation
+    datagovuk_keywords: [domestic abuse, domestic violence, refuge]
+    service_keywords: [domestic abuse]
+  - id: LA21
+    name: Revenue and capital spending returns
+    description: Budgets and outturn sent as revenue account, revenue outturn and capital returns.
+    tiers: [single, lower, upper, strategic]
+    nations: [England]
+    purposes: [P5, P4, P6, P2]
+    shared_with: [ministry-of-housing-communities-local-government]
+    route: statutory data returns (RA, RO, capital outturn)
+    personal_data: no
+    people_at_risk: ""
+    open: yes
+    source: https://www.gov.uk/government/collections/local-authority-revenue-expenditure-and-financing
+    datagovuk_keywords: [budget, revenue outturn, statement of accounts, capital programme, capital expenditure]
+  - id: LA22
+    name: Address gazetteer (UPRN)
+    description: The council's local land and property gazetteer, which gives every address its unique property reference number (UPRN).
+    tiers: [single, lower]
+    nations: [England, Wales, Scotland]
+    purposes: [P1, P2, P3]
+    shared_with: [ordnance-survey]
+    route: national address gazetteer; UPRN is a government open standard
+    personal_data: no
+    people_at_risk: People in places with no standard address, such as Gypsy and Traveller sites, boats and some supported housing.
+    open: partly
+    source: https://www.gov.uk/government/publications/open-standards-for-government/identifying-property-and-street-information
+    datagovuk_keywords: [gazetteer, llpg, uprn, street naming, addresses]
+    service_keywords: [street naming, address]
+  - id: LA23
+    name: Street gazetteer and street works (USRN)
+    description: Streets and their unique street reference numbers (USRN), and permits for works on the highway.
+    tiers: [single, upper]
+    nations: [England, Wales, Scotland]
+    purposes: [P1, P2, P3]
+    shared_with: [department-for-transport, ordnance-survey]
+    route: national street gazetteer; USRN is a government open standard
+    personal_data: no
+    people_at_risk: ""
+    open: partly
+    source: https://www.gov.uk/government/publications/open-standards-for-government/identifying-property-and-street-information
+    datagovuk_keywords: [usrn, street gazetteer, street works, roadworks, road works]
+    service_keywords: [roadworks, street works, dropped kerb, skip permit, scaffolding]
+  - id: LA24
+    name: Highway condition and assets
+    description: The condition of local roads and highway assets such as street lights, sent to the Department for Transport.
+    tiers: [single, upper]
+    nations: [England]
+    purposes: [P1, P5, P3]
+    shared_with: [department-for-transport]
+    route: road condition data returns
+    personal_data: no
+    people_at_risk: Disabled people and people who walk, wheel or cycle, who are most affected by poor pavements and roads.
+    open: yes
+    source: https://www.gov.uk/government/statistics/road-conditions-in-england-to-march-2026
+    datagovuk_keywords: [road condition, highway, highways, street lighting, gritting, potholes]
+    service_keywords: [pothole, street light, road]
+  - id: LA25
+    name: Household waste
+    description: Waste collected and disposed of, sent each quarter through WasteDataFlow.
+    tiers: [single, lower, upper, ni-district]
+    nations: [England, Wales, Northern Ireland]
+    purposes: [P1, P5, P2]
+    shared_with: [department-for-environment-food-rural-affairs]
+    route: data return (WasteDataFlow)
+    personal_data: no
+    people_at_risk: People who need assisted bin collections.
+    open: yes
+    source: https://www.gov.uk/government/statistics/local-authority-collected-waste-management-annual-results
+    datagovuk_keywords: [waste, recycling, bin collection, refuse, fly-tipping, fly tipping]
+    service_keywords: [bin, waste, recycling, fly-tipping]
+  - id: LA26
+    name: Food hygiene inspections
+    description: Food business inspections and ratings, shared with the Food Standards Agency.
+    tiers: [single, lower, ni-district]
+    nations: [England, Wales, Scotland, Northern Ireland]
+    purposes: [P1, P2, P6]
+    shared_with: [food-standards-agency]
+    route: food hygiene rating scheme
+    personal_data: partly
+    people_at_risk: ""
+    open: yes
+    source: https://www.gov.uk/food-hygiene-ratings
+    datagovuk_keywords: [food hygiene, food premises, food safety, food businesses]
+    service_keywords: [food business, food hygiene, food premises]
+  - id: LA27
+    name: Premises licences
+    description: The register of premises licensed to sell alcohol and provide entertainment or late-night food.
+    tiers: [single, lower]
+    nations: [England, Wales]
+    purposes: [P2, P1, P6]
+    shared_with: [home-office]
+    route: statutory register (Licensing Act 2003)
+    personal_data: partly
+    people_at_risk: ""
+    open: yes
+    source: https://www.gov.uk/government/publications/premises-licence-application-forms
+    datagovuk_keywords: [premises licence, premises licences, licensed premises, alcohol licen, licensing register]
+    service_keywords: [premises licence, alcohol, entertainment licence]
+  - id: LA28
+    name: Houses in multiple occupation licences
+    description: The public register of licensed houses in multiple occupation.
+    tiers: [single, lower, ni-district]
+    nations: [England, Wales, Scotland, Northern Ireland]
+    purposes: [P2, P1]
+    shared_with: [ministry-of-housing-communities-local-government]
+    route: statutory public register (Housing Act 2004 in England and Wales)
+    personal_data: partly
+    people_at_risk: Tenants in shared housing, often on low incomes.
+    open: yes
+    source: https://www.gov.uk/find-licences/house-in-multiple-occupation-licence
+    datagovuk_keywords: [hmo, house in multiple occupation, houses in multiple occupation, houses of multiple occupation]
+    service_keywords: [house in multiple occupation, hmo]
+  - id: LA29
+    name: Local air quality
+    description: Air quality monitoring and air quality management areas under local air quality management.
+    tiers: [single, lower, ni-district]
+    nations: [England, Wales, Scotland, Northern Ireland]
+    purposes: [P2, P6, P3]
+    shared_with: [department-for-environment-food-rural-affairs]
+    route: statutory annual status reports
+    personal_data: no
+    people_at_risk: Children, older people and people with lung or heart conditions living near busy roads.
+    open: yes
+    source: https://www.gov.uk/guidance/local-air-quality-management
+    datagovuk_keywords: [air quality, diffusion tube, nitrogen dioxide, no2, pm10, pm2.5]
+    service_keywords: [air pollution, smoke]
+  - id: LA30
+    name: Blue Badges
+    description: Disabled parking badges the council issues.
+    tiers: [single, upper]
+    nations: [England, Wales, Scotland]
+    purposes: [P1, P7, P5]
+    shared_with: [department-for-transport]
+    route: national Blue Badge service
+    personal_data: yes
+    people_at_risk: Disabled people.
+    open: aggregate
+    source: https://www.gov.uk/apply-blue-badge
+    datagovuk_keywords: [blue badge, disabled parking]
+    service_keywords: [blue badge]
+  - id: LA31
+    name: Concessionary bus travel
+    description: Older and disabled people's bus passes and the journeys made with them.
+    tiers: [single, upper, strategic]
+    nations: [England]
+    purposes: [P1, P7, P5]
+    shared_with: [department-for-transport]
+    route: concessionary travel data returns
+    personal_data: yes
+    people_at_risk: Older and disabled people.
+    open: aggregate
+    source: https://www.gov.uk/apply-for-elderly-person-bus-pass
+    datagovuk_keywords: [concessionary, bus pass, bus passes]
+    service_keywords: [bus pass]
+  - id: LA32
+    name: Emergency planning and local risk
+    description: Plans and risk assessments councils hold as Category 1 responders, shared through local resilience forums.
+    tiers: [single, lower, upper, ni-district, strategic]
+    nations: [England, Wales, Scotland, Northern Ireland]
+    purposes: [P3, P1]
+    shared_with: [cabinet-office]
+    route: local resilience forums (Civil Contingencies Act 2004)
+    personal_data: partly
+    people_at_risk: People who need extra help in an emergency, such as disabled people, people who rely on powered medical equipment and people who do not speak English.
+    open: partly
+    source: https://www.gov.uk/guidance/local-resilience-forums-contact-details
+    datagovuk_keywords: [emergency, resilience, flood risk, flooding, rest centre]
+    service_keywords: [emergency, flood]

@@ -1,0 +1,80 @@
+# Critical data asset catalogue
+#
+# What this does, in plain English:
+#   1. Every Sunday night (or when someone presses "Run workflow"), GitHub starts a fresh computer.
+#   2. It checks the kit still works (runs the tests).
+#   3. It downloads every organisation on GOV.UK and every publisher and dataset on data.gov.uk (public APIs,
+#      no key, no contact details) and rebuilds catalogue/data (catalogue/harvest.py, catalogue/build_catalogue.py).
+#   4. If what was found really changed, it saves it back into this repository. The Monday mirror to Microsoft
+#      Fabric OneLake then picks it up.
+#
+# See catalogue/README.md.
+name: Critical data asset catalogue
+
+on:
+  schedule:
+    # Every Sunday at 22:37 UTC (an odd minute, so we avoid the busy top of the hour).
+    - cron: "37 22 * * 0"
+  workflow_dispatch:
+
+# Read-only by default; the job asks for exactly what it needs (GDS Way: least privilege).
+permissions:
+  contents: read
+
+concurrency:
+  group: cda-catalogue
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Rebuild the catalogue
+    runs-on: ubuntu-latest
+    # Never on forks: only this repository saves results.
+    if: github.repository == 'cyberdudeuk/dq-commons'
+    permissions:
+      contents: write   # to save the rebuilt catalogue
+    steps:
+      - name: Get the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+
+      - name: Install the kit's libraries
+        run: pip install -r requirements.txt
+
+      # If the kit is broken, stop here rather than save a wrong catalogue.
+      - name: Check the kit works (tests)
+        run: python -m unittest discover -s tests
+
+      - name: Download the sources
+        run: python catalogue/harvest.py
+
+      - name: Rebuild the catalogue
+        run: |
+          python catalogue/build_catalogue.py | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # summary.json carries a fingerprint of what was found (not when the job ran), so a re-run that finds
+      # nothing new does not create a commit.
+      - name: Check whether the catalogue changed
+        id: changed
+        run: |
+          NEW=$(python -c "import json;print(json.load(open('catalogue/data/summary.json'))['fingerprint'])")
+          OLD=$(git show HEAD:catalogue/data/summary.json 2>/dev/null | python -c "import json,sys;print(json.load(sys.stdin).get('fingerprint'))" 2>/dev/null || echo none)
+          echo "Fingerprint before: $OLD, after: $NEW"
+          if [ "$NEW" = "$OLD" ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Save the catalogue to the repository
+        if: steps.changed.outputs.changed == 'true'
+        run: |
+          git config user.name "dq-pipeline"
+          git config user.email "dq-pipeline@users.noreply.github.com"
+          git add catalogue/data
+          if git diff --cached --quiet; then
+            echo "Nothing to save."
+          else
+            git commit -m "Critical data asset catalogue as of $(date -u +%F) (automated run)"
+            git push
+          fi

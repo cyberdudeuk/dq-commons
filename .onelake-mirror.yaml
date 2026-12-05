@@ -16,5 +16,7 @@ include:
   - analytics/powerbi/evidence
   - docs/conformance
   - portfolio.ndl.yaml
+  - catalogue/data
+  - catalogue/reference
 exclude: []
 licence: "Content and data CC BY 4.0 (docs/CONTENT-LICENCE.md); code MIT (LICENSE)"

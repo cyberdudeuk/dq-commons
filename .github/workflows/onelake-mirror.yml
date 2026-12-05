@@ -34,6 +34,8 @@ on:
       - "analytics/powerbi/evidence/**"
       - "docs/conformance/**"
       - "portfolio.ndl.yaml"
+      - "catalogue/data/**"
+      - "catalogue/reference/**"
       - "integrations/fabric/**"
       - ".onelake-mirror.yaml"
   schedule:

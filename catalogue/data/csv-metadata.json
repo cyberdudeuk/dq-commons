@@ -1,0 +1,941 @@
+{
+ "@context": [
+  "http://www.w3.org/ns/csvw",
+  {
+   "@language": "en"
+  }
+ ],
+ "dc:title": "Candidate critical data assets of the UK public sector",
+ "dc:source": "https://www.gov.uk/government/publications/identify-and-record-critical-data-assets/identifying-and-recording-critical-data-assets",
+ "tables": [
+  {
+   "url": "organisations.csv",
+   "dc:title": "Organisations in scope",
+   "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "org_id",
+      "titles": "org_id",
+      "dc:description": "Identifier: govuk:<GOV.UK slug>, gss:<ONS code> for councils, or datagovuk:<publisher> for publishers found only on data.gov.uk",
+      "datatype": "string",
+      "propertyUrl": "http://purl.org/dc/terms/identifier"
+     },
+     {
+      "name": "name",
+      "titles": "name",
+      "dc:description": "Name",
+      "datatype": "string",
+      "propertyUrl": "http://www.w3.org/2004/02/skos/core#prefLabel"
+     },
+     {
+      "name": "abbreviation",
+      "titles": "abbreviation",
+      "dc:description": "Abbreviation",
+      "datatype": "string"
+     },
+     {
+      "name": "organisation_type",
+      "titles": "organisation_type",
+      "dc:description": "Type, as GOV.UK, ONS or data.gov.uk records it",
+      "datatype": "string",
+      "propertyUrl": "http://www.w3.org/ns/org#classification"
+     },
+     {
+      "name": "status",
+      "titles": "status",
+      "dc:description": "Status on GOV.UK: live, exempt (not on GOV.UK), joining or closed",
+      "datatype": "string"
+     },
+     {
+      "name": "nation",
+      "titles": "nation",
+      "dc:description": "Nation, for councils",
+      "datatype": "string"
+     },
+     {
+      "name": "tier",
+      "titles": "tier",
+      "dc:description": "Council tier: single, lower, upper, ni-district or strategic",
+      "datatype": "string"
+     },
+     {
+      "name": "cda_applicability",
+      "titles": "cda_applicability",
+      "dc:description": "What the critical data asset guidance asks of it: mandatory, optional, own approach (devolved) or not required",
+      "datatype": "string"
+     },
+     {
+      "name": "in_scope_because",
+      "titles": "in_scope_because",
+      "dc:description": "Why it is in scope",
+      "datatype": "string"
+     },
+     {
+      "name": "top_75_services",
+      "titles": "top_75_services",
+      "dc:description": "Numbers of its top 75 services",
+      "datatype": "string"
+     },
+     {
+      "name": "journeys",
+      "titles": "journeys",
+      "dc:description": "Number of GOV.UK step-by-step journeys it is part of",
+      "datatype": "string"
+     },
+     {
+      "name": "govuk_services",
+      "titles": "govuk_services",
+      "dc:description": "Number of GOV.UK service start pages tagged to it",
+      "datatype": "string"
+     },
+     {
+      "name": "datagovuk_publisher",
+      "titles": "datagovuk_publisher",
+      "dc:description": "Its publisher name(s) on data.gov.uk; (former council) marks an abolished council's publisher",
+      "datatype": "string"
+     },
+     {
+      "name": "datagovuk_category",
+      "titles": "datagovuk_category",
+      "dc:description": "Its category on data.gov.uk",
+      "datatype": "string"
+     },
+     {
+      "name": "datagovuk_datasets",
+      "titles": "datagovuk_datasets",
+      "dc:description": "Datasets it has on data.gov.uk",
+      "datatype": "string"
+     },
+     {
+      "name": "datagovuk_former_council_datasets",
+      "titles": "datagovuk_former_council_datasets",
+      "dc:description": "Of those, datasets still listed under an abolished council",
+      "datatype": "string"
+     },
+     {
+      "name": "datagovuk_no_licence_pct",
+      "titles": "datagovuk_no_licence_pct",
+      "dc:description": "Percentage of its datasets with no licence recorded",
+      "datatype": "string"
+     },
+     {
+      "name": "datagovuk_current_pct",
+      "titles": "datagovuk_current_pct",
+      "dc:description": "Percentage of its datasets created, or covering a period, in the last 2 years",
+      "datatype": "string"
+     },
+     {
+      "name": "candidate_assets",
+      "titles": "candidate_assets",
+      "dc:description": "Candidate critical data assets it owns in this catalogue",
+      "datatype": "string"
+     },
+     {
+      "name": "govuk_slug",
+      "titles": "govuk_slug",
+      "dc:description": "GOV.UK organisation slug",
+      "datatype": "string"
+     },
+     {
+      "name": "govuk_url",
+      "titles": "govuk_url",
+      "dc:description": "GOV.UK page",
+      "datatype": "string",
+      "propertyUrl": "http://xmlns.com/foaf/0.1/homepage"
+     },
+     {
+      "name": "gss_code",
+      "titles": "gss_code",
+      "dc:description": "ONS (GSS) code, for councils",
+      "datatype": "string"
+     },
+     {
+      "name": "register_id",
+      "titles": "register_id",
+      "dc:description": "Key in the opengovernment-uk register of public bodies (joins to its tables)",
+      "datatype": "string"
+     },
+     {
+      "name": "org_id_scheme_id",
+      "titles": "org_id_scheme_id",
+      "dc:description": "Org-ID identifier (org-id.guide), where known",
+      "datatype": "string",
+      "propertyUrl": "http://www.w3.org/ns/adms#identifier"
+     },
+     {
+      "name": "wikidata",
+      "titles": "wikidata",
+      "dc:description": "Wikidata item",
+      "datatype": "string",
+      "propertyUrl": "https://schema.org/sameAs"
+     },
+     {
+      "name": "parents",
+      "titles": "parents",
+      "dc:description": "Parent organisations (org_id)",
+      "datatype": "string",
+      "propertyUrl": "http://www.w3.org/ns/org#subOrganizationOf"
+     },
+     {
+      "name": "superseded_by",
+      "titles": "superseded_by",
+      "dc:description": "Organisations that replaced it (org_id)",
+      "datatype": "string"
+     }
+    ]
+   }
+  },
+  {
+   "url": "candidate-critical-data-assets.csv",
+   "dc:title": "Candidate critical data assets",
+   "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "asset_id",
+      "titles": "asset_id",
+      "dc:description": "Identifier: T75- top 75 service, SVC- GOV.UK service, LA- council asset type, DGU- data.gov.uk dataset or series",
+      "datatype": "string",
+      "propertyUrl": "http://purl.org/dc/terms/identifier"
+     },
+     {
+      "name": "title",
+      "titles": "title",
+      "dc:description": "Title",
+      "datatype": "string",
+      "propertyUrl": "http://purl.org/dc/terms/title"
+     },
+     {
+      "name": "owner",
+      "titles": "owner",
+      "dc:description": "Owner organisation (as the source names it)",
+      "datatype": "string",
+      "propertyUrl": "https://schema.org/creator"
+     },
+     {
+      "name": "owner_org_id",
+      "titles": "owner_org_id",
+      "dc:description": "Owner, as org_id in organisations.csv",
+      "datatype": "string",
+      "propertyUrl": "http://purl.org/dc/terms/publisher"
+     },
+     {
+      "name": "source",
+      "titles": "source",
+      "dc:description": "Where the evidence comes from",
+      "datatype": "string"
+     },
+     {
+      "name": "priority",
+      "titles": "priority",
+      "dc:description": "Why it is prioritised",
+      "datatype": "string"
+     },
+     {
+      "name": "level",
+      "titles": "level",
+      "dc:description": "strong candidate or candidate",
+      "datatype": "string"
+     },
+     {
+      "name": "purposes",
+      "titles": "purposes",
+      "dc:description": "Purposes P1 to P7 (see purposes.skos.jsonld)",
+      "datatype": "string",
+      "propertyUrl": "http://www.w3.org/ns/dcat#theme"
+     },
+     {
+      "name": "score",
+      "titles": "score",
+      "dc:description": "Points from the signals (data.gov.uk only)",
+      "datatype": "string"
+     },
+     {
+      "name": "signals",
+      "titles": "signals",
+      "dc:description": "The evidence that scored",
+      "datatype": "string"
+     },
+     {
+      "name": "shared_evidence",
+      "titles": "shared_evidence",
+      "dc:description": "Evidence that it is shared between organisations, as the definition requires",
+      "datatype": "string"
+     },
+     {
+      "name": "personal_data",
+      "titles": "personal_data",
+      "dc:description": "Whether it is likely to hold personal data",
+      "datatype": "string"
+     },
+     {
+      "name": "people_at_risk",
+      "titles": "people_at_risk",
+      "dc:description": "People who could be missed or harmed if it is wrong (inclusion lens)",
+      "datatype": "string"
+     },
+     {
+      "name": "linked_services",
+      "titles": "linked_services",
+      "dc:description": "GOV.UK services it supports",
+      "datatype": "string"
+     },
+     {
+      "name": "linked_journeys",
+      "titles": "linked_journeys",
+      "dc:description": "GOV.UK step-by-step journeys",
+      "datatype": "string"
+     },
+     {
+      "name": "life_events",
+      "titles": "life_events",
+      "dc:description": "Life events and organisation stages (C01 to C20, O01 to O09)",
+      "datatype": "string"
+     },
+     {
+      "name": "evidence_url",
+      "titles": "evidence_url",
+      "dc:description": "A public page that is the evidence",
+      "datatype": "string",
+      "propertyUrl": "http://www.w3.org/ns/dcat#landingPage"
+     },
+     {
+      "name": "licence",
+      "titles": "licence",
+      "dc:description": "Licence, where recorded",
+      "datatype": "string",
+      "propertyUrl": "http://purl.org/dc/terms/license"
+     },
+     {
+      "name": "releases",
+      "titles": "releases",
+      "dc:description": "Releases in the data.gov.uk series",
+      "datatype": "string"
+     },
+     {
+      "name": "last_updated",
+      "titles": "last_updated",
+      "dc:description": "Last updated, as the source says",
+      "datatype": "string",
+      "propertyUrl": "http://purl.org/dc/terms/modified"
+     },
+     {
+      "name": "uk_cda_metadata_known",
+      "titles": "uk_cda_metadata_known",
+      "dc:description": "How many of the 11 properties the GOV.UK critical data asset metadata guidance requires are known from public evidence (Weaver uk-cda check)",
+      "datatype": "string"
+     },
+     {
+      "name": "owner_to_supply",
+      "titles": "owner_to_supply",
+      "dc:description": "Required properties only the owner can supply",
+      "datatype": "string"
+     },
+     {
+      "name": "note",
+      "titles": "note",
+      "dc:description": "Notes",
+      "datatype": "string"
+     },
+     {
+      "name": "status",
+      "titles": "status",
+      "dc:description": "Always a candidate: only the owner can designate a critical data asset",
+      "datatype": "string",
+      "propertyUrl": "http://www.w3.org/ns/adms#status"
+     }
+    ]
+   }
+  },
+  {
+   "url": "datagovuk-datasets.csv",
+   "dc:title": "Every dataset on data.gov.uk",
+   "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "dataset",
+      "titles": "dataset",
+      "dc:description": "data.gov.uk name; the page is https://www.data.gov.uk/dataset/<name>",
+      "datatype": "string",
+      "propertyUrl": "http://purl.org/dc/terms/identifier"
+     },
+     {
+      "name": "title",
+      "titles": "title",
+      "dc:description": "Title",
+      "datatype": "string",
+      "propertyUrl": "http://purl.org/dc/terms/title"
+     },
+     {
+      "name": "publisher",
+      "titles": "publisher",
+      "dc:description": "data.gov.uk publisher",
+      "datatype": "string"
+     },
+     {
+      "name": "org_id",
+      "titles": "org_id",
+      "dc:description": "Owner, as org_id",
+      "datatype": "string",
+      "propertyUrl": "http://purl.org/dc/terms/publisher"
+     },
+     {
+      "name": "owner_status",
+      "titles": "owner_status",
+      "dc:description": "Says when the publisher is an abolished council",
+      "datatype": "string"
+     },
+     {
+      "name": "licence",
+      "titles": "licence",
+      "dc:description": "Licence as recorded, or not recorded",
+      "datatype": "string",
+      "propertyUrl": "http://purl.org/dc/terms/license"
+     },
+     {
+      "name": "open_licence",
+      "titles": "open_licence",
+      "dc:description": "yes, no or unknown (no licence recorded)",
+      "datatype": "string"
+     },
+     {
+      "name": "created",
+      "titles": "created",
+      "dc:description": "Date first published",
+      "datatype": "string",
+      "propertyUrl": "http://purl.org/dc/terms/issued"
+     },
+     {
+      "name": "modified",
+      "titles": "modified",
+      "dc:description": "Date the record last changed (data.gov.uk refreshes these in bulk)",
+      "datatype": "string",
+      "propertyUrl": "http://purl.org/dc/terms/modified"
+     },
+     {
+      "name": "covers_to",
+      "titles": "covers_to",
+      "dc:description": "End of the period the data covers, where recorded",
+      "datatype": "string"
+     },
+     {
+      "name": "current",
+      "titles": "current",
+      "dc:description": "yes if created, or covering a period, in the last 2 years",
+      "datatype": "string"
+     },
+     {
+      "name": "resources",
+      "titles": "resources",
+      "dc:description": "Number of files or links",
+      "datatype": "string"
+     },
+     {
+      "name": "formats",
+      "titles": "formats",
+      "dc:description": "Formats",
+      "datatype": "string",
+      "propertyUrl": "http://purl.org/dc/terms/format"
+     },
+     {
+      "name": "spatial_metadata",
+      "titles": "spatial_metadata",
+      "dc:description": "yes if harvested as UK GEMINI geospatial metadata",
+      "datatype": "string"
+     },
+     {
+      "name": "purposes",
+      "titles": "purposes",
+      "dc:description": "Purposes it may support, from its title and tags",
+      "datatype": "string",
+      "propertyUrl": "http://www.w3.org/ns/dcat#theme"
+     },
+     {
+      "name": "reference_data",
+      "titles": "reference_data",
+      "dc:description": "yes if it looks like reference data",
+      "datatype": "string"
+     },
+     {
+      "name": "national",
+      "titles": "national",
+      "dc:description": "yes if national in coverage",
+      "datatype": "string"
+     },
+     {
+      "name": "candidate",
+      "titles": "candidate",
+      "dc:description": "strong candidate, candidate, not flagged or no (no purpose found)",
+      "datatype": "string"
+     }
+    ]
+   }
+  },
+  {
+   "url": "local-authorities.csv",
+   "dc:title": "Every council in the UK and what data.gov.uk shows of its critical data",
+   "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "gss_code",
+      "titles": "gss_code",
+      "dc:description": "ONS (GSS) code",
+      "datatype": "string",
+      "propertyUrl": "http://purl.org/dc/terms/identifier"
+     },
+     {
+      "name": "authority",
+      "titles": "authority",
+      "dc:description": "Name",
+      "datatype": "string",
+      "propertyUrl": "http://www.w3.org/2004/02/skos/core#prefLabel"
+     },
+     {
+      "name": "council_type",
+      "titles": "council_type",
+      "dc:description": "Type",
+      "datatype": "string"
+     },
+     {
+      "name": "tier",
+      "titles": "tier",
+      "dc:description": "Tier",
+      "datatype": "string"
+     },
+     {
+      "name": "nation",
+      "titles": "nation",
+      "dc:description": "Nation",
+      "datatype": "string"
+     },
+     {
+      "name": "register_id",
+      "titles": "register_id",
+      "dc:description": "opengovernment-uk register key",
+      "datatype": "string"
+     },
+     {
+      "name": "datagovuk_publisher",
+      "titles": "datagovuk_publisher",
+      "dc:description": "data.gov.uk publisher(s)",
+      "datatype": "string"
+     },
+     {
+      "name": "datagovuk_datasets",
+      "titles": "datagovuk_datasets",
+      "dc:description": "Datasets on data.gov.uk",
+      "datatype": "string"
+     },
+     {
+      "name": "asset_types_expected",
+      "titles": "asset_types_expected",
+      "dc:description": "Critical data asset types a council of this kind holds",
+      "datatype": "string"
+     },
+     {
+      "name": "asset_types_found",
+      "titles": "asset_types_found",
+      "dc:description": "Of those, types with a matching dataset on data.gov.uk",
+      "datatype": "string"
+     },
+     {
+      "name": "asset_types_missing",
+      "titles": "asset_types_missing",
+      "dc:description": "Types with no match",
+      "datatype": "string"
+     },
+     {
+      "name": "coverage_pct",
+      "titles": "coverage_pct",
+      "dc:description": "Found as a percentage of expected",
+      "datatype": "string"
+     },
+     {
+      "name": "missing",
+      "titles": "missing",
+      "dc:description": "Missing type ids (see reference/local-authority-asset-types.yaml)",
+      "datatype": "string"
+     }
+    ]
+   }
+  },
+  {
+   "url": "local-authority-asset-gaps.csv",
+   "dc:title": "Each council and each critical data asset type it holds",
+   "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "gss_code",
+      "titles": "gss_code",
+      "dc:description": "Council ONS code",
+      "datatype": "string"
+     },
+     {
+      "name": "authority",
+      "titles": "authority",
+      "dc:description": "Council",
+      "datatype": "string"
+     },
+     {
+      "name": "council_type",
+      "titles": "council_type",
+      "dc:description": "Type",
+      "datatype": "string"
+     },
+     {
+      "name": "nation",
+      "titles": "nation",
+      "dc:description": "Nation",
+      "datatype": "string"
+     },
+     {
+      "name": "asset_type_id",
+      "titles": "asset_type_id",
+      "dc:description": "Asset type id",
+      "datatype": "string"
+     },
+     {
+      "name": "asset_type",
+      "titles": "asset_type",
+      "dc:description": "Asset type",
+      "datatype": "string",
+      "propertyUrl": "http://purl.org/dc/terms/title"
+     },
+     {
+      "name": "purposes",
+      "titles": "purposes",
+      "dc:description": "Purposes",
+      "datatype": "string",
+      "propertyUrl": "http://www.w3.org/ns/dcat#theme"
+     },
+     {
+      "name": "shared_with",
+      "titles": "shared_with",
+      "dc:description": "Receiving organisations (org_id)",
+      "datatype": "string"
+     },
+     {
+      "name": "route",
+      "titles": "route",
+      "dc:description": "How it is shared",
+      "datatype": "string"
+     },
+     {
+      "name": "personal_data",
+      "titles": "personal_data",
+      "dc:description": "Holds personal data: yes, no, partly or aggregate",
+      "datatype": "string"
+     },
+     {
+      "name": "people_at_risk",
+      "titles": "people_at_risk",
+      "dc:description": "People who could be missed or harmed (inclusion lens)",
+      "datatype": "string"
+     },
+     {
+      "name": "open_expected",
+      "titles": "open_expected",
+      "dc:description": "yes, aggregate (statistics only), partly or no (never open)",
+      "datatype": "string"
+     },
+     {
+      "name": "datagovuk_matches",
+      "titles": "datagovuk_matches",
+      "dc:description": "Matching datasets of this council on data.gov.uk",
+      "datatype": "string"
+     },
+     {
+      "name": "example",
+      "titles": "example",
+      "dc:description": "One matching dataset",
+      "datatype": "string"
+     },
+     {
+      "name": "status",
+      "titles": "status",
+      "dc:description": "Found, or the kind of gap",
+      "datatype": "string"
+     },
+     {
+      "name": "source",
+      "titles": "source",
+      "dc:description": "GOV.UK page about it",
+      "datatype": "string",
+      "propertyUrl": "http://purl.org/dc/terms/source"
+     }
+    ]
+   }
+  },
+  {
+   "url": "cda-return-starter.csv",
+   "dc:title": "A head start on the annual critical data asset return, for strong candidates",
+   "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "cda_identifier",
+      "titles": "cda_identifier",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "cda_title",
+      "titles": "cda_title",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "owner_organisation",
+      "titles": "owner_organisation",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_dqapstatus",
+      "titles": "gds_dqapstatus",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_dqapurl",
+      "titles": "gds_dqapurl",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_dqbaselinedate",
+      "titles": "gds_dqbaselinedate",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_dq_completeness",
+      "titles": "gds_dq_completeness",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_dq_uniqueness",
+      "titles": "gds_dq_uniqueness",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_dq_consistency",
+      "titles": "gds_dq_consistency",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_dq_timeliness",
+      "titles": "gds_dq_timeliness",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_dq_validity",
+      "titles": "gds_dq_validity",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_dq_accuracy",
+      "titles": "gds_dq_accuracy",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_dqrulesmet",
+      "titles": "gds_dqrulesmet",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_dqrulestotal",
+      "titles": "gds_dqrulestotal",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_dqissues_critical",
+      "titles": "gds_dqissues_critical",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_dqissues_high",
+      "titles": "gds_dqissues_high",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_dqissues_medium",
+      "titles": "gds_dqissues_medium",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_dqissues_low",
+      "titles": "gds_dqissues_low",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_dqinclusionassessed",
+      "titles": "gds_dqinclusionassessed",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_dqtrustlevel",
+      "titles": "gds_dqtrustlevel",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_dqroute",
+      "titles": "gds_dqroute",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_accessroute",
+      "titles": "gds_accessroute",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_conformsto",
+      "titles": "gds_conformsto",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_licence",
+      "titles": "gds_licence",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_provenance",
+      "titles": "gds_provenance",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_qfair_quality",
+      "titles": "gds_qfair_quality",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_qfair_findable",
+      "titles": "gds_qfair_findable",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_qfair_accessible",
+      "titles": "gds_qfair_accessible",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_qfair_interoperable",
+      "titles": "gds_qfair_interoperable",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_qfair_reusable",
+      "titles": "gds_qfair_reusable",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_qfair_overall",
+      "titles": "gds_qfair_overall",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_baselineconfidence",
+      "titles": "gds_baselineconfidence",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_purposes",
+      "titles": "gds_purposes",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_dataowner",
+      "titles": "gds_dataowner",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_datasteward",
+      "titles": "gds_datasteward",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_iao",
+      "titles": "gds_iao",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_providedto",
+      "titles": "gds_providedto",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_sourcedataset",
+      "titles": "gds_sourcedataset",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_dqmeasurementfrequency",
+      "titles": "gds_dqmeasurementfrequency",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_metadatalastreview",
+      "titles": "gds_metadatalastreview",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     },
+     {
+      "name": "gds_metadatanextreview",
+      "titles": "gds_metadatanextreview",
+      "dc:description": "See dqkit/cdareturn.py",
+      "datatype": "string"
+     }
+    ]
+   }
+  }
+ ]
+}

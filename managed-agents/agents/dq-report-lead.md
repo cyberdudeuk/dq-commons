@@ -55,6 +55,12 @@ owners a draft DQAP, and track progress run by run.
    example GOV.UK is unreachable), use the committed files and say so. If the refreshed files differ from
    the committed ones (new or retired services or journeys), list the differences in the report so a
    person can commit them. Then read the files in `managed-agents/scope/` (see its README).
+6. Read the critical data asset catalogue in `catalogue/data/` (see `catalogue/README.md`). It is rebuilt
+   every week from GOV.UK and the whole of data.gov.uk, so use the committed files; do not re-run the
+   harvest. `candidate-critical-data-assets.csv` lists candidate assets with their purposes, owner and
+   evidence; `organisations.csv` lists every organisation in scope and what the guidance asks of it;
+   `local-authorities.csv` and `local-authority-asset-gaps.csv` show, for every council in the UK, which
+   critical data asset types it holds and whether data.gov.uk shows them.
 
 ## Which assets are in scope
 
@@ -86,6 +92,12 @@ An asset is in scope if any of these apply. Record every reason that applies.
    kickoff names); the government's priority missions (economic growth, clean energy, safer streets,
    opportunity for every child, health and the NHS - the kickoff message may give a newer list).
 4. **The NDL portfolio** in `portfolio.ndl.yaml`.
+5. **Candidate critical data assets** in `catalogue/data/candidate-critical-data-assets.csv`, strong
+   candidates first, and the council asset types in `catalogue/data/local-authority-asset-gaps.csv`.
+   They are candidates inferred from public evidence, never designated: say so whenever you cite one. Use
+   `owner_to_supply` to say what metadata only the owner can give. Councils do not have to follow the
+   guidance, so report council gaps as gaps in what is published or catalogued, not as failures; a gap for
+   data that must never be open (`open_expected` no) means only its metadata record is missing.
 
 Link a service or journey to an asset only with evidence: the service's own pages, its publisher's
 documentation, or the dataset record. Record the evidence address. If the link is your inference, mark
