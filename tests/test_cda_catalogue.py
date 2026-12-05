@@ -55,7 +55,8 @@ class Outputs(unittest.TestCase):
         for c in cands:
             self.assertTrue(c["status"].startswith("candidate (inferred): not designated"), c["asset_id"])
             self.assertIn(c["level"], {"strong candidate", "candidate"})
-            self.assertTrue(set(c["purposes"].split(";")) <= PURPOSES and c["purposes"], c["asset_id"])
+            self.assertTrue(c["purposes"], c["asset_id"])
+            self.assertLessEqual(set(c["purposes"].split(";")), PURPOSES, c["asset_id"])
             self.assertRegex(c["asset_id"], r"^(T75|SVC|LA|DGU)-")
             self.assertRegex(c["uk_cda_metadata_known"], r"^\d+ of 11$")
 
@@ -90,7 +91,7 @@ class Outputs(unittest.TestCase):
     def test_linked_data_parses_and_uses_the_purposes(self):
         doc = json.loads((DATA / "catalogue.jsonld").read_text(encoding="utf-8"))
         types = {t for n in doc["@graph"] for t in ([n["@type"]] if isinstance(n["@type"], str) else n["@type"])}
-        self.assertTrue({"dcat:Catalog", "dcat:Dataset", "org:Organization"} <= types)
+        self.assertLessEqual({"dcat:Catalog", "dcat:Dataset", "org:Organization"}, types)
         scheme = json.loads((DATA / "purposes.skos.jsonld").read_text(encoding="utf-8"))
         self.assertEqual({c["skos:notation"] for c in scheme["skos:hasTopConcept"]}, PURPOSES)
 
@@ -114,9 +115,9 @@ class Reference(unittest.TestCase):
             for key in ("name", "description", "tiers", "nations", "purposes", "shared_with", "route", "source",
                         "datagovuk_keywords"):
                 self.assertTrue(t.get(key), f"{t['id']} needs {key}")
-            self.assertTrue(set(t["tiers"]) <= {"single", "lower", "upper", "ni-district", "strategic"}, t["id"])
-            self.assertTrue(set(t["nations"]) <= {"England", "Wales", "Scotland", "Northern Ireland"}, t["id"])
-            self.assertTrue(set(t["purposes"]) <= PURPOSES, t["id"])
+            self.assertLessEqual(set(t["tiers"]), {"single", "lower", "upper", "ni-district", "strategic"}, t["id"])
+            self.assertLessEqual(set(t["nations"]), {"England", "Wales", "Scotland", "Northern Ireland"}, t["id"])
+            self.assertLessEqual(set(t["purposes"]), PURPOSES, t["id"])
             self.assertIn(t["open"], {"yes", "no", "aggregate", "partly"}, t["id"])
             self.assertIn(t["personal_data"], {"yes", "no", "partly", "aggregate"}, t["id"])
             self.assertTrue(t["source"].startswith("https://www.gov.uk/"), t["id"])

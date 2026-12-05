@@ -73,8 +73,8 @@ def main() -> None:
     for p in features(src / "cauth_names.json"):
         rows[p["CAUTH25CD"]] = (p["CAUTH25NM"], "", manifest["cauth_names"]["service"])
 
-    reg = [r for r in csv.DictReader(open(a.register / "docs/data/register.csv", encoding="utf-8"))
-           if r["family"] == "Local authority" and r["status"] == "open"]
+    with open(a.register / "docs/data/register.csv", encoding="utf-8") as f:
+        reg = [r for r in csv.DictReader(f) if r["family"] == "Local authority" and r["status"] == "open"]
     by_norm: dict[str, list[dict]] = {}
     for r in reg:
         by_norm.setdefault(norm(r["name"]), []).append(r)

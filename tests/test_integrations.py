@@ -151,6 +151,8 @@ class OneLakeMirror(unittest.TestCase):
         try:
             from deltalake import DeltaTable
         except ImportError:
+            DeltaTable = None
+        if DeltaTable is None:
             self.skipTest("deltalake not installed (integrations/fabric/requirements.txt)")
         import tempfile
         with tempfile.TemporaryDirectory() as d:
