@@ -67,7 +67,7 @@ class Outputs(unittest.TestCase):
     def test_no_personal_data_or_contact_details(self):
         email = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
         phone = re.compile(r"\b0\d{3,4}[ -]?\d{3}[ -]?\d{3,4}\b")
-        for p in list(DATA.glob("*")) + list(REF.glob("*")):
+        for p in [p for p in list(DATA.glob("*")) + list(REF.glob("*")) if p.is_file()]:
             text = p.read_text(encoding="utf-8")
             self.assertIsNone(email.search(text), f"email address in {p.name}")
             self.assertIsNone(phone.search(text), f"phone number in {p.name}")
