@@ -1,0 +1,76 @@
+# Mirror to Microsoft Fabric (OneLake)
+#
+# What this does, in plain English:
+#   1. When data in this repository changes on main, every Monday, or when someone presses "Run workflow",
+#      GitHub starts a fresh computer.
+#   2. It signs in to Microsoft Entra ID with GitHub's own identity token (a federated credential: no
+#      password or secret is stored anywhere).
+#   3. It copies every data file to a Fabric lakehouse and turns everything shaped like a table into a
+#      Delta table, so it shows in the OneLake catalog (integrations/fabric/onelake_mirror.py).
+#
+# It does nothing until the four repository variables below are set. See integrations/fabric/README.md.
+#   AZURE_TENANT_ID   the Microsoft Entra tenant (directory) id
+#   AZURE_CLIENT_ID   the app registration's application (client) id
+#   FABRIC_WORKSPACE  the Fabric workspace name or id
+#   FABRIC_LAKEHOUSE  the lakehouse name or id
+name: Mirror to Fabric OneLake
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "assessments/**"
+      - "knowledge/**"
+      - "rules/**"
+      - "packs/**"
+      - "vocab/**"
+      - "model/**"
+      - "models/**"
+      - "examples/**"
+      - "managed-agents/scope/**"
+      - "analytics/powerbi/datagovuk/checks.json"
+      - "analytics/powerbi/evidence/**"
+      - "docs/conformance/**"
+      - "portfolio.ndl.yaml"
+      - "integrations/fabric/**"
+  schedule:
+    # Every Monday at 07:43 UTC, after the data quality pipeline has saved its results.
+    - cron: "43 7 * * 1"
+  workflow_dispatch:
+
+# Read-only by default (GDS Way: least privilege).
+permissions:
+  contents: read
+
+concurrency:
+  group: onelake-mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    name: Mirror data to OneLake
+    runs-on: ubuntu-latest
+    # Skip quietly until the Fabric connection is set up, and never run on forks.
+    if: vars.FABRIC_WORKSPACE != '' && vars.FABRIC_LAKEHOUSE != '' && vars.AZURE_CLIENT_ID != '' && github.repository == 'cyberdudeuk/dq-commons'
+    permissions:
+      contents: read
+      id-token: write   # lets the job ask GitHub for an identity token to swap for an Entra ID token
+    steps:
+      - name: Get the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+
+      - name: Install the mirror's libraries
+        run: pip install -r integrations/fabric/requirements.txt
+
+      - name: Mirror to OneLake
+        env:
+          AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+          FABRIC_WORKSPACE: ${{ vars.FABRIC_WORKSPACE }}
+          FABRIC_LAKEHOUSE: ${{ vars.FABRIC_LAKEHOUSE }}
+        run: python integrations/fabric/onelake_mirror.py | tee -a "$GITHUB_STEP_SUMMARY"
