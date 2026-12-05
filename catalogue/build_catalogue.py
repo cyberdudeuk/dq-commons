@@ -734,6 +734,18 @@ COLUMNS = {
         ("datagovuk_matches", "Matching datasets of this council on data.gov.uk", ""),
         ("example", "One matching dataset", ""), ("status", "Found, or the kind of gap", ""), ("source", "GOV.UK page about it", "dct:source")]),
     "cda-return-starter.csv": ("A head start on the annual critical data asset return, for strong candidates", None),
+    "standards-conformance.csv": ("Each candidate checked against DCAT-AP-UK and the Metadata Exchange Model (catalogue/check_standards.py)", [
+        ("asset_id", "Candidate, as in candidate-critical-data-assets.csv", "dct:identifier"),
+        ("dcat_ap_uk_level", "DCAT-AP-UK conformance level the record reaches, from the profile's own validator", ""),
+        ("dcat_ap_uk_quality", "The validator's UK quality reading, out of 7.5", ""),
+        ("dcat_ap_uk_missing", "Mandatory DCAT-AP-UK properties the record still lacks", ""),
+        ("dcat_ap_uk_if_designated_also", "Properties also mandatory if the owner designates it a critical data asset", ""),
+        ("mem_missing", "Required Metadata Exchange Model slots the record still lacks", ""),
+        ("mem_publisher_listed", "yes if the owner is in the model's list of organisations; no for councils and others it does not list", ""),
+        ("owner_to_supply", "Of the gaps, those only the owner can fill", ""),
+        ("gap_from_public_evidence", "Of the gaps, those public evidence could fill but does not yet", ""),
+        ("gap_in_standard", "Gaps the standard itself causes, such as an owner its list of organisations leaves out", ""),
+]),
 }
 
 
@@ -758,6 +770,16 @@ PREFIXES = {"dct": "http://purl.org/dc/terms/", "dcat": "http://www.w3.org/ns/dc
             "foaf": "http://xmlns.com/foaf/0.1/"}
 
 
+def org_iri(oid: str) -> str:
+    """The web identifier of an organisation: its GOV.UK page, its ONS statistical geography, or one in this catalogue."""
+    kind, key = oid.split(":", 1)
+    if kind == "govuk":
+        return f"https://www.gov.uk/government/organisations/{key}"
+    if kind == "gss":
+        return f"http://statistics.data.gov.uk/id/statistical-geography/{key}"
+    return f"{BASE_IRI}organisation/{key}"
+
+
 def write_linked_data(org_rows: list[dict], cands: list[dict], summary: dict) -> None:
     """DCAT 3 / DCAT-AP and W3C ORG JSON-LD, the SKOS purposes, and CSV on the Web metadata."""
     ctx = {
@@ -777,14 +799,6 @@ def write_linked_data(org_rows: list[dict], cands: list[dict], summary: dict) ->
         } for p, (label, text) in PURPOSES.items()],
     }
     (OUT / "purposes.skos.jsonld").write_text(json.dumps(purposes, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-
-    def org_iri(oid: str) -> str:
-        kind, key = oid.split(":", 1)
-        if kind == "govuk":
-            return f"https://www.gov.uk/government/organisations/{key}"
-        if kind == "gss":
-            return f"http://statistics.data.gov.uk/id/statistical-geography/{key}"
-        return f"{BASE_IRI}organisation/{key}"
 
     graph = [{
         "@id": f"{BASE_IRI}", "@type": "dcat:Catalog",

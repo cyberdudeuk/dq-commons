@@ -9,7 +9,9 @@ import csv
 import importlib.util
 import json
 import re
+import shutil
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -194,6 +196,92 @@ class Rules(unittest.TestCase):
         h = load("harvest")
         for f in h.DATASET_FIELDS + h.PUBLISHER_FIELDS:
             self.assertNotRegex(f, r"email|contact|maintainer|author|phone|foi")
+
+
+class Standards(unittest.TestCase):
+    """The DCAT-AP-UK and Metadata Exchange Model records (catalogue/check_standards.py)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.s = load("check_standards")
+        cls.cands = rows(DATA / "candidate-critical-data-assets.csv")
+        cls.dcat = json.loads((DATA / "candidates.dcat-ap-uk.json").read_text(encoding="utf-8"))
+        cls.mem = json.loads((DATA / "candidates.mem.json").read_text(encoding="utf-8"))
+        cls.conf = rows(DATA / "standards-conformance.csv")
+        cls.lists = json.loads(cls.s.MEM_FILE.read_text(encoding="utf-8"))
+
+    def test_one_record_per_candidate_in_each_standard(self):
+        ids = [c["asset_id"] for c in self.cands]
+        self.assertEqual([r["identifier"] for r in self.dcat], ids)
+        self.assertEqual([r["identifier"].rsplit("/", 1)[1] for r in self.mem], ids)
+        self.assertEqual([r["asset_id"] for r in self.conf], ids)
+
+    def test_nothing_only_the_owner_knows_is_invented(self):
+        for r in self.dcat:
+            self.assertNotIn("criticalDataAsset", r, "candidates are never marked as designated")
+            for p in ("contactPoint", "securityClassification", "accrualPeriodicity", "version"):
+                self.assertNotIn(p, r)
+        for r in self.mem:
+            for p in ("contactPoint", "securityClassification", "updateFrequency", "version"):
+                self.assertNotIn(p, r)
+        for r in self.conf:
+            self.assertIn("contactPoint", r["owner_to_supply"].split(";"))
+
+    def test_missing_values_never_stand_in_for_mandatory_properties(self):
+        profile = json.loads((CAT / "vendor/dcat-ap-uk/profile.json").read_text(encoding="utf-8"))
+        mandatory = {x["p"] for x in profile["classes"]["Dataset"]["props"] if x["ob"] == "M"}
+        for r in self.dcat:
+            for mv in r.get("missingValue", []):
+                self.assertNotIn(mv["missingProperty"], mandatory, r["id"])
+                self.assertNotIn(mv["missingProperty"], r, r["id"])
+
+    def test_mem_values_come_from_the_models_lists(self):
+        orgs = set(self.lists["organisations"])
+        for r in self.mem:
+            if "publisher" in r:
+                self.assertIn(r["publisher"], orgs)
+                self.assertLessEqual(set(r["creator"]), orgs)
+            if "accessRights" in r:
+                self.assertIn(r["accessRights"], self.lists["enums"]["AccessRightsValues"])
+        self.assertIn("contactPoint", self.lists["required"])
+        self.assertTrue(self.lists["commit"])
+
+    def test_mappings_are_cautious(self):
+        base = {k: "" for k in self.cands[0]}
+        c = dict(base, asset_id="DGU-x", title="t", source="data.gov.uk", licence="uk-ogl", personal_data="likely",
+                 owner_org_id="gss:E06000001", last_updated="2026-01-02T10:00:00")
+        r = self.s.dcat_record(c)
+        self.assertEqual(r["personalData"], "ukcl:personal-data/unknown", "likely is not confirmed")
+        self.assertEqual(r["accessRights"], "ukcl:access-rights/open")
+        self.assertEqual(r["licence"], "ukcl:licences/ogl-3")
+        self.assertEqual(r["modified"], "2026-01-02")
+        self.assertIn("Not designated", r["description"])
+        m = self.s.mem_record(c, self.lists)
+        self.assertNotIn("publisher", m, "councils are not in the model's list, so none is given")
+        svc = dict(c, source="GOV.UK service", licence="")
+        self.assertNotIn("accessRights", self.s.dcat_record(svc), "access to service records is for the owner to say")
+
+    def test_council_gap_in_the_model_is_reported(self):
+        gss = {c["asset_id"] for c in self.cands if c["owner_org_id"].startswith("gss:")}
+        self.assertTrue(gss)
+        for r in self.conf:
+            if r["asset_id"] in gss:
+                self.assertEqual(r["mem_publisher_listed"], "no")
+                self.assertIn("councils are not in its list", r["gap_in_standard"])
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is needed to run the DCAT-AP-UK validator")
+    def test_committed_results_match_the_validator(self):
+        sample = self.dcat[:: max(1, len(self.dcat) // 25)]
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "sample.json"
+            path.write_text(json.dumps(sample), encoding="utf-8")
+            got = self.s.run_dcat(path)
+        conf = {r["asset_id"]: r for r in self.conf}
+        for rec, res in zip(sample, got, strict=True):
+            row = conf[rec["identifier"]]
+            self.assertEqual(res["level"], row["dcat_ap_uk_level"])
+            self.assertEqual(";".join(res["missing"]), row["dcat_ap_uk_missing"])
+            self.assertEqual(";".join(res["if_designated_also"]), row["dcat_ap_uk_if_designated_also"])
 
 
 class Wiring(unittest.TestCase):

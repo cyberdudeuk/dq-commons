@@ -56,6 +56,12 @@ jobs:
         run: |
           python catalogue/build_catalogue.py | tee -a "$GITHUB_STEP_SUMMARY"
 
+      # Writes every candidate as DCAT-AP-UK and Metadata Exchange Model records and checks them with each standard's
+      # own rules (the DCAT-AP-UK validator runs on Node.js, which the runner already has). No network.
+      - name: Check the catalogue against the metadata standards
+        run: |
+          python catalogue/check_standards.py | tee -a "$GITHUB_STEP_SUMMARY"
+
       # summary.json carries a fingerprint of what was found (not when the job ran), so a re-run that finds
       # nothing new does not create a commit.
       - name: Check whether the catalogue changed

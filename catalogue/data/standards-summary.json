@@ -1,0 +1,45 @@
+{
+ "candidates": 2611,
+ "dcat_ap_uk_levels": {
+  "Does not conform": 2611
+ },
+ "dcat_ap_uk_missing": {
+  "contactPoint": 2611,
+  "securityClassification": 2611,
+  "accrualPeriodicity": 2611,
+  "accessRights": 1666,
+  "licence": 1666,
+  "publisher": 33
+ },
+ "dcat_ap_uk_if_designated_also": {
+  "created": 2611,
+  "conformsTo": 2611,
+  "temporal": 2611,
+  "creator": 33
+ },
+ "mem_conforming": 0,
+ "mem_publisher_not_listed": 355,
+ "owner_to_supply": {
+  "accrualPeriodicity": 2611,
+  "conformsTo": 2611,
+  "contactPoint": 2611,
+  "created": 2611,
+  "securityClassification": 2611,
+  "temporal": 2611,
+  "updateFrequency": 2611,
+  "version": 2611,
+  "accessRights": 1666,
+  "licence": 1666
+ },
+ "gap_from_public_evidence": {
+  "creator": 33,
+  "publisher": 33
+ },
+ "gap_in_standard": {
+  "MEM publisher: GOV.UK organisation not in its list (dated 2023-05-03)": 165,
+  "MEM publisher: organisations not on GOV.UK are not in its list": 86,
+  "MEM publisher: councils are not in its list of organisations": 71
+ },
+ "dcat_ap_uk": "1.3.0-rc.1",
+ "mem_commit": "4437a27"
+}

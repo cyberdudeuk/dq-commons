@@ -39,6 +39,13 @@ Figures are from the build of 5 December 2026. `data/summary.json` always has th
     whether data is current. Only 14,365 datasets were created, or cover a period, in the last 2 years.
   - 865 datasets are still listed under councils abolished in the 2019 to 2023 reorganisations.
   - The update frequency field is empty for every dataset through the API.
+- **Measured against the UK metadata standards, every candidate falls short only on what its owner must
+  say** (`check_standards.py`). No record reaches DCAT-AP-UK level 1 or meets the Metadata Exchange Model,
+  because a contact point, a security classification and an update frequency can only come from the owner;
+  1,666 also need a licence and access rights. Public evidence fills everything else except the owner of 33.
+  The Metadata Exchange Model itself cannot record the owner of 322 candidates: its list of organisations
+  leaves out councils (71) and bodies not on GOV.UK (86), and dates from May 2023, so it misses 165 newer
+  GOV.UK organisations. Without a fix there, councils' critical data cannot be exchanged in the model at all.
 - **Leaving care has no GOV.UK journey** (life event C04), so the looked-after children and care leavers
   return (council asset type LA05) is the main place their needs show in data. It is found on data.gov.uk
   for 6 of the 153 councils that hold it.
@@ -56,6 +63,10 @@ All in `data/` (built) and `reference/` (kept by hand). Every column is describe
 | `data/local-authorities.csv` | Every council: how many critical data asset types it holds, and how many data.gov.uk shows |
 | `data/local-authority-asset-gaps.csv` | Every council and every asset type it holds: who it is shared with, whether it holds personal data, who is at risk, and found or gap |
 | `data/cda-return-starter.csv` | A head start on the annual critical data asset return for the 246 strong candidates, in the layout of `dqkit/cdareturn.py`. Only what public evidence says is filled in |
+| `data/candidates.dcat-ap-uk.json` | Every candidate as a [DCAT-AP-UK](https://github.com/cyberdudeuk/dcat-ap-uk) record (one per line). Never marked as a critical data asset: only owners designate |
+| `data/candidates.mem.json` | Every candidate as a [Metadata Exchange Model](https://github.com/co-cddo/ukgov-metadata-exchange-model) Dataset record, as far as public evidence goes |
+| `data/standards-conformance.csv` | Each candidate checked against both: what is missing, what only the owner can supply, what public evidence could fill, and the gaps the standards themselves cause |
+| `data/standards-summary.json` | Counts of the same |
 | `data/catalogue.jsonld` | Organisations and candidate assets as linked data (DCAT 3 and W3C ORG) |
 | `data/purposes.skos.jsonld` | The guidance's seven purposes as a SKOS concept scheme |
 | `data/summary.json` | Counts, sources, metadata quality findings and a fingerprint |
@@ -108,7 +119,15 @@ rest.
 ```bash
 python catalogue/harvest.py           # downloads the sources to catalogue/.cache/ (about 3 minutes, no key)
 python catalogue/build_catalogue.py   # rebuilds catalogue/data/ (a few seconds)
+python catalogue/check_standards.py   # checks it against DCAT-AP-UK and the Metadata Exchange Model (needs Node.js)
 ```
+
+The standards check uses each standard's own rules, copied into `vendor/` so it needs no network:
+DCAT-AP-UK's validator and profile (MIT, `vendor/dcat-ap-uk/`) and the Metadata Exchange Model's Dataset
+slots, value lists and organisations (Open Government Licence, `vendor/ukgov-metadata-exchange-model/`).
+To pick up a newer model, run `python catalogue/check_standards.py --refresh-mem PATH` with a checkout of
+co-cddo/ukgov-metadata-exchange-model. To pick up a newer profile, copy `site_src/validator.js` and the
+built `site/downloads/profile.json` from dcat-ap-uk.
 
 The workflow `.github/workflows/cda-catalogue.yml` does this every Sunday night and saves the result only
 when something changed. The Monday mirror then copies it to Microsoft Fabric OneLake
@@ -162,3 +181,8 @@ The catalogue is published under [CC BY 4.0](../docs/CONTENT-LICENCE.md), and th
 [MIT licence](../LICENSE). It is built from GOV.UK and data.gov.uk data (Open Government Licence v3.0), and
 council codes from the Office for National Statistics (Open Government Licence v3.0; contains OS data
 © Crown copyright and database right 2026).
+
+`vendor/dcat-ap-uk/` is copied unchanged from [dcat-ap-uk](https://github.com/cyberdudeuk/dcat-ap-uk) (MIT,
+licence alongside). `vendor/ukgov-metadata-exchange-model/mem-dataset.json` holds lists from the
+[UK Cross-Government Metadata Exchange Model](https://github.com/co-cddo/ukgov-metadata-exchange-model) and
+contains public sector information licensed under the Open Government Licence v3.0.
