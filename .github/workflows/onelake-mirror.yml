@@ -59,10 +59,13 @@ jobs:
     if: vars.FABRIC_WORKSPACE != '' && vars.FABRIC_LAKEHOUSE != '' && vars.AZURE_CLIENT_ID != '' && github.repository == 'cyberdudeuk/dq-commons'
     permissions:
       contents: read
-      id-token: write   # lets the job ask GitHub for an identity token to swap for an Entra ID token
+      # write needed: id-token, so the job can ask GitHub for an identity token to swap for an Entra ID token
+      id-token: write
     steps:
       - name: Get the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
