@@ -1,0 +1,139 @@
+{
+ "@context": {
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "dct": "http://purl.org/dc/terms/",
+  "org": "http://www.w3.org/ns/org#",
+  "skos": "http://www.w3.org/2004/02/skos/core#",
+  "schema": "https://schema.org/",
+  "adms": "http://www.w3.org/ns/adms#",
+  "foaf": "http://xmlns.com/foaf/0.1/",
+  "xsd": "http://www.w3.org/2001/XMLSchema#",
+  "dqc": "https://cyberdudeuk.github.io/dq-commons/catalogue/vocab#"
+ },
+ "@id": "https://cyberdudeuk.github.io/dq-commons/catalogue/purposes",
+ "@type": "skos:ConceptScheme",
+ "skos:prefLabel": {
+  "@value": "Purposes that critical data assets support",
+  "@language": "en"
+ },
+ "dct:source": {
+  "@id": "https://www.gov.uk/government/publications/identify-and-record-critical-data-assets/identifying-and-recording-critical-data-assets"
+ },
+ "dct:publisher": {
+  "@id": "https://www.gov.uk/government/organisations/government-digital-service"
+ },
+ "skos:hasTopConcept": [
+  {
+   "@id": "https://cyberdudeuk.github.io/dq-commons/catalogue/purposes/P1",
+   "@type": "skos:Concept",
+   "skos:notation": "P1",
+   "skos:prefLabel": {
+    "@value": "Public service delivery",
+    "@language": "en"
+   },
+   "skos:definition": {
+    "@value": "Data that supports an important public-facing service for an individual, household or business: education, training and skills; taxation; working age, disability or health welfare benefits; state pensions; justice; environment; business and industry; transport; ownership of land and property.",
+    "@language": "en"
+   },
+   "skos:inScheme": {
+    "@id": "https://cyberdudeuk.github.io/dq-commons/catalogue/purposes"
+   }
+  },
+  {
+   "@id": "https://cyberdudeuk.github.io/dq-commons/catalogue/purposes/P2",
+   "@type": "skos:Concept",
+   "skos:notation": "P2",
+   "skos:prefLabel": {
+    "@value": "Legislative, legal or contractual requirement",
+    "@language": "en"
+   },
+   "skos:definition": {
+    "@value": "Data that fulfils the conditions of specific legislation or a contract.",
+    "@language": "en"
+   },
+   "skos:inScheme": {
+    "@id": "https://cyberdudeuk.github.io/dq-commons/catalogue/purposes"
+   }
+  },
+  {
+   "@id": "https://cyberdudeuk.github.io/dq-commons/catalogue/purposes/P3",
+   "@type": "skos:Concept",
+   "skos:notation": "P3",
+   "skos:prefLabel": {
+    "@value": "Defence, national security and resilience",
+    "@language": "en"
+   },
+   "skos:definition": {
+    "@value": "Data that supports the delivery of a security, defence or intelligence purpose or process.",
+    "@language": "en"
+   },
+   "skos:inScheme": {
+    "@id": "https://cyberdudeuk.github.io/dq-commons/catalogue/purposes"
+   }
+  },
+  {
+   "@id": "https://cyberdudeuk.github.io/dq-commons/catalogue/purposes/P4",
+   "@type": "skos:Concept",
+   "skos:notation": "P4",
+   "skos:prefLabel": {
+    "@value": "Policy development and evaluation",
+    "@language": "en"
+   },
+   "skos:definition": {
+    "@value": "Data required for forming policies, evaluating policies and research.",
+    "@language": "en"
+   },
+   "skos:inScheme": {
+    "@id": "https://cyberdudeuk.github.io/dq-commons/catalogue/purposes"
+   }
+  },
+  {
+   "@id": "https://cyberdudeuk.github.io/dq-commons/catalogue/purposes/P5",
+   "@type": "skos:Concept",
+   "skos:notation": "P5",
+   "skos:prefLabel": {
+    "@value": "Official statistics",
+    "@language": "en"
+   },
+   "skos:definition": {
+    "@value": "Data required to produce official statistics. Designate the administrative data, surveys, censuses and other sources, not the statistics themselves.",
+    "@language": "en"
+   },
+   "skos:inScheme": {
+    "@id": "https://cyberdudeuk.github.io/dq-commons/catalogue/purposes"
+   }
+  },
+  {
+   "@id": "https://cyberdudeuk.github.io/dq-commons/catalogue/purposes/P6",
+   "@type": "skos:Concept",
+   "skos:notation": "P6",
+   "skos:prefLabel": {
+    "@value": "Public interest",
+    "@language": "en"
+   },
+   "skos:definition": {
+    "@value": "Data of public interest, for example for transparency and public accountability.",
+    "@language": "en"
+   },
+   "skos:inScheme": {
+    "@id": "https://cyberdudeuk.github.io/dq-commons/catalogue/purposes"
+   }
+  },
+  {
+   "@id": "https://cyberdudeuk.github.io/dq-commons/catalogue/purposes/P7",
+   "@type": "skos:Concept",
+   "skos:notation": "P7",
+   "skos:prefLabel": {
+    "@value": "Fraud and error",
+    "@language": "en"
+   },
+   "skos:definition": {
+    "@value": "Data that supports the detection of fraud and error.",
+    "@language": "en"
+   },
+   "skos:inScheme": {
+    "@id": "https://cyberdudeuk.github.io/dq-commons/catalogue/purposes"
+   }
+  }
+ ]
+}

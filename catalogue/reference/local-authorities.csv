@@ -1,0 +1,399 @@
+gss_code,area_name,area_name_welsh,council_name,council_type,tier,nation,register_id,wikidata,website,ons_source
+E06000001,Hartlepool,,Hartlepool Borough Council,Unitary authority,single,England,local-authority:HPL,Q16993720,https://www.hartlepool.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000002,Middlesbrough,,Middlesbrough Borough Council,Unitary authority,single,England,local-authority:MDB,Q6841843,https://www.middlesbrough.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000003,Redcar and Cleveland,,Redcar and Cleveland Borough Council,Unitary authority,single,England,local-authority:RCC,Q17019415,https://www.redcar-cleveland.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000004,Stockton-on-Tees,,Stockton-on-Tees Borough Council,Unitary authority,single,England,local-authority:STT,Q17022493,https://www.stockton.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000005,Darlington,,Darlington Borough Council,Unitary authority,single,England,local-authority:DAL,Q16948698,https://www.darlington.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000006,Halton,,Halton Borough Council,Unitary authority,single,England,local-authority:HAL,Q16983144,https://www.halton.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000007,Warrington,,Warrington Borough Council,Unitary authority,single,England,local-authority:WRT,Q17033474,https://www.warrington.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000008,Blackburn with Darwen,,Blackburn with Darwen Borough Council,Unitary authority,single,England,local-authority:BBD,Q16984481,https://www.blackburn.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000009,Blackpool,,Blackpool Borough Council,Unitary authority,single,England,local-authority:BPL,Q16984489,https://www.blackpool.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000010,"Kingston upon Hull, City of",,Hull City Council,Unitary authority,single,England,local-authority:KHL,Q5935834,https://www.hullcc.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000011,East Riding of Yorkshire,,East Riding of Yorkshire Council,Unitary authority,single,England,local-authority:ERY,Q16989282,https://www.eastriding.gov.uk/,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000012,North East Lincolnshire,,North East Lincolnshire Council,Unitary authority,single,England,local-authority:NEL,Q17016820,https://www.nelincs.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000013,North Lincolnshire,,North Lincolnshire Council,Unitary authority,single,England,local-authority:NLN,Q17016863,https://www.northlincs.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000014,York,,City of York Council,Unitary authority,single,England,local-authority:YOR,Q17059453,https://www.york.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000015,Derby,,Derby City Council,Unitary authority,single,England,local-authority:DER,Q5261430,https://www.derby.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000016,Leicester,,Leicester City Council,Unitary authority,single,England,local-authority:LCE,Q6519163,https://www.leicester.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000017,Rutland,,Rutland County Council,Unitary authority,single,England,local-authority:RUT,Q7383481,https://www.rutland.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000018,Nottingham,,Nottingham City Council,Unitary authority,single,England,local-authority:NGM,Q7063612,https://www.nottinghamcity.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000019,"Herefordshire, County of",,Herefordshire Council,Unitary authority,single,England,local-authority:HEF,Q5738061,https://www.herefordshire.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000020,Telford and Wrekin,,Telford & Wrekin Council,Unitary authority,single,England,local-authority:TFW,Q17059334,https://www.telford.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000021,Stoke-on-Trent,,Stoke-on-Trent City Council,Unitary authority,single,England,local-authority:STE,Q17022507,https://www.stoke.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000022,Bath and North East Somerset,,Bath and North East Somerset Council,Unitary authority,single,England,local-authority:BAS,Q16966588,https://www.bathnes.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000023,"Bristol, City of",,Bristol City Council,Unitary authority,single,England,local-authority:BST,Q16953796,https://www.bristol.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000024,North Somerset,,North Somerset Council,Unitary authority,single,England,local-authority:NSM,Q17016922,https://www.n-somerset.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000025,South Gloucestershire,,South Gloucestershire Council,Unitary authority,single,England,local-authority:SGC,Q17020724,https://www.southglos.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000026,Plymouth,,Plymouth City Council,Unitary authority,single,England,local-authority:PLY,Q7205775,https://www.plymouth.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000027,Torbay,,Torbay Council,Unitary authority,single,England,local-authority:TOB,Q17034697,https://www.torbay.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000030,Swindon,,Swindon Borough Council,Unitary authority,single,England,local-authority:SWD,Q17040033,https://www.swindon.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000031,Peterborough,,Peterborough City Council,Unitary authority,single,England,local-authority:PTE,Q6664413,https://www.peterborough.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000032,Luton,,Luton Borough Council,Unitary authority,single,England,local-authority:LUT,Q16997109,https://www.luton.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000033,Southend-on-Sea,,Southend-on-Sea Borough Council,Unitary authority,single,England,local-authority:SOS,Q7569516,https://www.southend.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000034,Thurrock,,Thurrock Council,Unitary authority,single,England,local-authority:THR,Q1646552,https://www.thurrock.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000035,Medway,,Medway Council,Unitary authority,single,England,local-authority:MDW,Q16997526,https://www.medway.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000036,Bracknell Forest,,Bracknell Forest Council,Unitary authority,single,England,local-authority:BRC,Q16985082,https://www.bracknell-forest.gov.uk/,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000037,West Berkshire,,West Berkshire Council,Unitary authority,single,England,local-authority:WBK,Q17041496,https://www.westberks.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000038,Reading,,Reading Borough Council,Unitary authority,single,England,local-authority:RDG,Q17018654,http://www.reading.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000039,Slough,,Slough Borough Council,Unitary authority,single,England,local-authority:SLG,Q7541466,https://www.slough.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000040,Windsor and Maidenhead,,Royal Borough of Windsor and Maidenhead,Unitary authority,single,England,local-authority:WNM,Q17038560,https://www.rbwm.gov.uk/,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000041,Wokingham,,Wokingham Borough Council,Unitary authority,single,England,local-authority:WOK,Q17039435,https://www.wokingham.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000042,Milton Keynes,,Milton Keynes City Council,Unitary authority,single,England,local-authority:MIK,Q16997843,https://www.milton-keynes.gov.uk/,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000043,Brighton and Hove,,Brighton and Hove City Council,Unitary authority,single,England,local-authority:BNH,Q16953725,https://www.brighton-hove.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000044,Portsmouth,,Portsmouth City Council,Unitary authority,single,England,local-authority:POR,Q17104656,https://www.portsmouth.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000045,Southampton,,Southampton City Council,Unitary authority,single,England,local-authority:STH,Q17021809,https://www.southampton.gov.uk/,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000046,Isle of Wight,,Isle of Wight Council,Unitary authority,single,England,local-authority:IOW,Q6084095,https://www.iow.gov.uk/,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000047,County Durham,,Durham County Council,Unitary authority,single,England,local-authority:DUR,Q5316492,https://www.durham.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000049,Cheshire East,,Cheshire East Council,Unitary authority,single,England,local-authority:CHE,Q16829355,https://www.cheshireeast.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000050,Cheshire West and Chester,,Cheshire West and Chester Council,Unitary authority,single,England,local-authority:CHW,Q16829360,https://www.cheshirewestandchester.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000051,Shropshire,,Shropshire Council,Unitary authority,single,England,local-authority:SHR,Q93612,https://www.shropshire.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000052,Cornwall,,Cornwall Council,Unitary authority,single,England,local-authority:CON,Q3774189,https://www.cornwall.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000053,Isles of Scilly,,Council of the Isles of Scilly,Unitary authority,single,England,local-authority:IOS,Q28195166,https://www.scilly.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000054,Wiltshire,,Wiltshire Council,Unitary authority,single,England,local-authority:WIL,Q1990879,https://wiltshire.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000055,Bedford,,Bedford Borough Council,Unitary authority,single,England,local-authority:BDF,Q16239012,https://www.bedford.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000056,Central Bedfordshire,,Central Bedfordshire Council,Unitary authority,single,England,local-authority:CBF,Q16986562,https://www.centralbedfordshire.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000057,Northumberland,,Northumberland County Council,Unitary authority,single,England,local-authority:NBL,Q6386521,https://www.northumberland.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000058,"Bournemouth, Christchurch and Poole",,"Bournemouth, Christchurch and Poole Council",Unitary authority,single,England,local-authority:BPC,Q54818205,https://www.bcpcouncil.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000059,Dorset,,Dorset Council,Unitary authority,single,England,local-authority:DST,Q55609905,https://www.dorsetcouncil.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000060,Buckinghamshire,,Buckinghamshire Council,Unitary authority,single,England,local-authority:BUC,Q65052846,https://www.buckinghamshire.gov.uk/,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000061,North Northamptonshire,,North Northamptonshire Council,Unitary authority,single,England,local-authority:NNUA,Q111232446,https://www.northnorthants.gov.uk/,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000062,West Northamptonshire,,West Northamptonshire Council,Unitary authority,single,England,local-authority:WNUA,Q111232469,https://www.westnorthants.gov.uk/,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000063,Cumberland,,Cumberland Council,Unitary authority,single,England,local-authority:CUA,Q112160997,https://www.cumberland.gov.uk/,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000064,Westmorland and Furness,,Westmorland and Furness Council,Unitary authority,single,England,local-authority:WFUA,Q111962803,https://www.westmorlandandfurness.gov.uk/,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000065,North Yorkshire,,North Yorkshire Council,Unitary authority,single,England,local-authority:NYUA,Q107980431,https://www.northyorks.gov.uk/,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E06000066,Somerset,,Somerset Council,Unitary authority,single,England,local-authority:SUA,Q110682463,https://www.somerset.gov.uk/,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000008,Cambridge,,Cambridge City Council,Non-metropolitan district,lower,England,local-authority:CAB,Q5025388,https://www.cambridge.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000009,East Cambridgeshire,,East Cambridgeshire District Council,Non-metropolitan district,lower,England,local-authority:ECA,Q65090031,https://www.eastcambs.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000010,Fenland,,Fenland District Council,Non-metropolitan district,lower,England,local-authority:FEN,Q73072625,https://www.fenland.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000011,Huntingdonshire,,Huntingdonshire District Council,Non-metropolitan district,lower,England,local-authority:HUN,Q73072657,https://www.huntingdonshire.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000012,South Cambridgeshire,,South Cambridgeshire District Council,Non-metropolitan district,lower,England,local-authority:SCA,Q7566485,https://www.scambs.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000032,Amber Valley,,Amber Valley Borough Council,Non-metropolitan district,lower,England,local-authority:AMB,Q72980961,https://www.ambervalley.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000033,Bolsover,,Bolsover District Council,Non-metropolitan district,lower,England,local-authority:BOS,Q73072533,https://www.bolsover.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000034,Chesterfield,,Chesterfield Borough Council,Non-metropolitan district,lower,England,local-authority:CHS,Q73072572,https://www.chesterfield.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000035,Derbyshire Dales,,Derbyshire Dales District Council,Non-metropolitan district,lower,England,local-authority:DEB,Q73072598,https://www.derbyshiredales.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000036,Erewash,,Erewash Borough Council,Non-metropolitan district,lower,England,local-authority:ERE,Q73072621,https://www.erewash.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000037,High Peak,,High Peak Borough Council,Non-metropolitan district,lower,England,local-authority:HIG,Q5756024,https://www.highpeak.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000038,North East Derbyshire,,North East Derbyshire District Council,Non-metropolitan district,lower,England,local-authority:NED,Q73072692,https://www.ne-derbyshire.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000039,South Derbyshire,,South Derbyshire District Council,Non-metropolitan district,lower,England,local-authority:SDE,Q73072741,https://www.southderbyshire.gov.uk/,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000040,East Devon,,East Devon District Council,Non-metropolitan district,lower,England,local-authority:EDE,Q69118038,https://eastdevon.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000041,Exeter,,Exeter City Council,Non-metropolitan district,lower,England,local-authority:EXE,Q5420103,https://www.exeter.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000042,Mid Devon,,Mid Devon District Council,Non-metropolitan district,lower,England,local-authority:MDE,Q73072676,https://www.middevon.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000043,North Devon,,North Devon District Council,Non-metropolitan district,lower,England,local-authority:NDE,Q7055115,https://www.northdevon.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000044,South Hams,,South Hams District Council,Non-metropolitan district,lower,England,local-authority:SHA,Q23461861,https://www.southhams.gov.uk/,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000045,Teignbridge,,Teignbridge District Council,Non-metropolitan district,lower,England,local-authority:TEI,Q73072792,https://www.teignbridge.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000046,Torridge,,Torridge District Council,Non-metropolitan district,lower,England,local-authority:TOR,Q73072804,https://www.torridge.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000047,West Devon,,West Devon Borough Council,Non-metropolitan district,lower,England,local-authority:WDE,Q73072823,https://www.westdevon.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000061,Eastbourne,,Eastbourne Borough Council,Non-metropolitan district,lower,England,local-authority:EAS,Q30588396,https://www.eastbourne.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000062,Hastings,,Hastings Borough Council,Non-metropolitan district,lower,England,local-authority:HAS,Q73072650,https://www.hastings.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000063,Lewes,,Lewes District Council,Non-metropolitan district,lower,England,local-authority:LEE,Q73072662,https://www.lewes-eastbourne.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000064,Rother,,Rother District Council,Non-metropolitan district,lower,England,local-authority:ROH,Q73072720,https://www.rother.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000065,Wealden,,Wealden District Council,Non-metropolitan district,lower,England,local-authority:WEA,Q73072817,https://www.wealden.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000066,Basildon,,Basildon Borough Council,Non-metropolitan district,lower,England,local-authority:BAI,Q4867303,https://www.basildon.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000067,Braintree,,Braintree District Council,Non-metropolitan district,lower,England,local-authority:BRA,Q73072540,https://www.braintree.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000068,Brentwood,,Brentwood Borough Council,Non-metropolitan district,lower,England,local-authority:BRW,Q73072544,https://www.brentwood.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000069,Castle Point,,Castle Point Borough Council,Non-metropolitan district,lower,England,local-authority:CAS,Q73072562,https://www.castlepoint.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000070,Chelmsford,,Chelmsford City Council,Non-metropolitan district,lower,England,local-authority:CHL,Q73072566,https://www.chelmsford.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000071,Colchester,,Colchester City Council,Non-metropolitan district,lower,England,local-authority:COL,Q73072586,https://www.colchester.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000072,Epping Forest,,Epping Forest District Council,Non-metropolitan district,lower,England,local-authority:EPP,Q73072617,https://www.eppingforestdc.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000073,Harlow,,Harlow District Council,Non-metropolitan district,lower,England,local-authority:HAR,Q73072645,https://www.harlow.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000074,Maldon,,Maldon District Council,Non-metropolitan district,lower,England,local-authority:MAL,Q73072663,https://www.maldon.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000075,Rochford,,Rochford District Council,Non-metropolitan district,lower,England,local-authority:ROC,Q73072717,https://www.rochford.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000076,Tendring,,Tendring District Council,Non-metropolitan district,lower,England,local-authority:TEN,Q73072799,https://www.tendringdc.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000077,Uttlesford,,Uttlesford District Council,Non-metropolitan district,lower,England,local-authority:UTT,Q73072805,https://www.uttlesford.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000078,Cheltenham,,Cheltenham Borough Council,Non-metropolitan district,lower,England,local-authority:CHT,Q28401301,https://www.cheltenham.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000079,Cotswold,,Cotswold District Council,Non-metropolitan district,lower,England,local-authority:COT,Q5175478,https://www.cotswold.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000080,Forest of Dean,,Forest of Dean District Council,Non-metropolitan district,lower,England,local-authority:FOE,Q28401332,https://www.fdean.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000081,Gloucester,,Gloucester City Council,Non-metropolitan district,lower,England,local-authority:GLO,Q28401303,https://www.gloucester.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000082,Stroud,,Stroud District Council,Non-metropolitan district,lower,England,local-authority:STO,Q28401169,https://www.stroud.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000083,Tewkesbury,,Tewkesbury Borough Council,Non-metropolitan district,lower,England,local-authority:TEW,Q27183368,https://tewkesbury.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000084,Basingstoke and Deane,,Basingstoke and Deane Borough Council,Non-metropolitan district,lower,England,local-authority:BAN,Q73072528,https://www.basingstoke.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000085,East Hampshire,,East Hampshire District Council,Non-metropolitan district,lower,England,local-authority:EHA,Q73072602,https://www.easthants.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000086,Eastleigh,,Eastleigh Borough Council,Non-metropolitan district,lower,England,local-authority:EAT,Q73072609,https://www.eastleigh.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000087,Fareham,,Fareham Borough Council,Non-metropolitan district,lower,England,local-authority:FAR,Q73072624,https://www.fareham.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000088,Gosport,,Gosport Borough Council,Non-metropolitan district,lower,England,local-authority:GOS,Q73072634,https://www.gosport.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000089,Hart,,Hart District Council,Non-metropolitan district,lower,England,local-authority:HAT,Q73072649,https://www.hart.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000090,Havant,,Havant Borough Council,Non-metropolitan district,lower,England,local-authority:HAA,Q73072652,https://www.havant.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000091,New Forest,,New Forest District Council,Non-metropolitan district,lower,England,local-authority:NEW,Q73072682,https://www.newforestdc.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000092,Rushmoor,,Rushmoor Borough Council,Non-metropolitan district,lower,England,local-authority:RUH,Q73072730,https://www.rushmoor.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000093,Test Valley,,Test Valley Borough Council,Non-metropolitan district,lower,England,local-authority:TES,Q73072801,https://www.testvalley.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000094,Winchester,,Winchester City Council,Non-metropolitan district,lower,England,local-authority:WIN,Q73072843,https://www.winchester.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000095,Broxbourne,,Broxbourne Borough Council,Non-metropolitan district,lower,England,local-authority:BRX,Q4976877,https://www.broxbourne.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000096,Dacorum,,Dacorum Borough Council,Non-metropolitan district,lower,England,local-authority:DAC,Q5207723,https://www.dacorum.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000098,Hertsmere,,Hertsmere Borough Council,Non-metropolitan district,lower,England,local-authority:HER,Q15223753,https://www.hertsmere.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000099,North Hertfordshire,,North Hertfordshire District Council,Non-metropolitan district,lower,England,local-authority:NHE,Q7055592,https://www.north-herts.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000102,Three Rivers,,Three Rivers District Council,Non-metropolitan district,lower,England,local-authority:THE,Q7797746,https://www.threerivers.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000103,Watford,,Watford Borough Council,Non-metropolitan district,lower,England,local-authority:WAT,Q7974596,https://www.watford.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000105,Ashford,,Ashford Borough Council,Non-metropolitan district,lower,England,local-authority:ASF,Q55098926,https://www.ashford.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000106,Canterbury,,Canterbury City Council,Non-metropolitan district,lower,England,local-authority:CAT,Q55098924,https://www.canterbury.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000107,Dartford,,Dartford Borough Council,Non-metropolitan district,lower,England,local-authority:DAR,Q55098919,https://www.dartford.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000108,Dover,,Dover District Council,Non-metropolitan district,lower,England,local-authority:DOV,Q55098918,https://www.dover.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000109,Gravesham,,Gravesham Borough Council,Non-metropolitan district,lower,England,local-authority:GRA,Q55098935,https://www.gravesham.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000110,Maidstone,,Maidstone Borough Council,Non-metropolitan district,lower,England,local-authority:MAI,Q16997208,https://www.maidstone.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000111,Sevenoaks,,Sevenoaks District Council,Non-metropolitan district,lower,England,local-authority:SEV,Q55098936,https://www.sevenoaks.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000112,Folkestone and Hythe,,Folkestone and Hythe Council,Non-metropolitan district,lower,England,local-authority:SHE,Q55099243,https://www.folkestone-hythe.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000113,Swale,,Swale Borough Council,Non-metropolitan district,lower,England,local-authority:SWL,Q55098937,https://www.swale.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000114,Thanet,,Thanet District Council,Non-metropolitan district,lower,England,local-authority:THA,Q7710261,https://thanet.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000115,Tonbridge and Malling,,Tonbridge and Malling Borough Council,Non-metropolitan district,lower,England,local-authority:TON,Q16901812,https://www.tmbc.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000116,Tunbridge Wells,,Tunbridge Wells Borough Council,Non-metropolitan district,lower,England,local-authority:TUN,Q55098930,https://www.tunbridgewells.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000117,Burnley,,Burnley Borough Council,Non-metropolitan district,lower,England,local-authority:BUN,Q73072554,https://www.burnley.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000118,Chorley,,Chorley Borough Council,Non-metropolitan district,lower,England,local-authority:CHO,Q73072578,https://www.chorley.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000119,Fylde,,Fylde Borough Council,Non-metropolitan district,lower,England,local-authority:FYL,Q73072630,https://www.fylde.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000120,Hyndburn,,Hyndburn Borough Council,Non-metropolitan district,lower,England,local-authority:HYN,Q65089006,https://www.hyndburnbc.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000121,Lancaster,,Lancaster City Council,Non-metropolitan district,lower,England,local-authority:LAC,Q73072658,https://www.lancaster.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000122,Pendle,,Pendle Borough Council,Non-metropolitan district,lower,England,local-authority:PEN,Q7162423,https://www.pendle.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000123,Preston,,Preston City Council,Non-metropolitan district,lower,England,local-authority:PRE,Q65089357,https://www.preston.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000124,Ribble Valley,,Ribble Valley Borough Council,Non-metropolitan district,lower,England,local-authority:RIB,Q73072712,https://www.ribblevalley.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000125,Rossendale,,Rossendale Borough Council,Non-metropolitan district,lower,England,local-authority:ROS,Q7369771,https://www.rossendale.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000126,South Ribble,,South Ribble Borough Council,Non-metropolitan district,lower,England,local-authority:SRI,Q73072755,https://www.southribble.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000127,West Lancashire,,West Lancashire Borough Council,Non-metropolitan district,lower,England,local-authority:WLA,Q73072828,https://www.westlancs.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000128,Wyre,,Wyre Borough Council,Non-metropolitan district,lower,England,local-authority:WYR,Q73072856,https://www.wyre.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000129,Blaby,,Blaby District Council,Non-metropolitan district,lower,England,local-authority:BLA,Q73072529,https://www.blaby.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000130,Charnwood,,Charnwood Borough Council,Non-metropolitan district,lower,England,local-authority:CHA,Q73072564,https://www.charnwood.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000131,Harborough,,Harborough District Council,Non-metropolitan district,lower,England,local-authority:HAO,Q73072642,https://www.harborough.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000132,Hinckley and Bosworth,,Hinckley and Bosworth Borough Council,Non-metropolitan district,lower,England,local-authority:HIN,Q73072654,https://www.hinckley-bosworth.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000133,Melton,,Melton Borough Council,Non-metropolitan district,lower,England,local-authority:MEL,Q73072672,https://www.melton.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000134,North West Leicestershire,,North West Leicestershire District Council,Non-metropolitan district,lower,England,local-authority:NWL,Q73072699,https://www.nwleics.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000135,Oadby and Wigston,,Oadby and Wigston Borough Council,Non-metropolitan district,lower,England,local-authority:OAD,Q73072704,https://oadby-wigston.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000136,Boston,,Boston Borough Council,Non-metropolitan district,lower,England,local-authority:BOT,Q73072538,https://www.boston.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000137,East Lindsey,,East Lindsey District Council,Non-metropolitan district,lower,England,local-authority:ELI,Q73072603,https://www.e-lindsey.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000138,Lincoln,,City of Lincoln Council,Non-metropolitan district,lower,England,local-authority:LIC,Q73072583,https://www.lincoln.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000139,North Kesteven,,North Kesteven District Council,Non-metropolitan district,lower,England,local-authority:NKE,Q28401189,https://www.n-kesteven.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000140,South Holland,,South Holland District Council,Non-metropolitan district,lower,England,local-authority:SHO,Q73072743,https://www.sholland.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000141,South Kesteven,,South Kesteven District Council,Non-metropolitan district,lower,England,local-authority:SKE,Q73072747,https://www.southkesteven.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000142,West Lindsey,,West Lindsey District Council,Non-metropolitan district,lower,England,local-authority:WLI,Q73072831,https://www.west-lindsey.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000143,Breckland,,Breckland District Council,Non-metropolitan district,lower,England,local-authority:BRE,Q73072542,https://www.breckland.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000144,Broadland,,Broadland District Council,Non-metropolitan district,lower,England,local-authority:BRO,Q73072548,https://www.broadland.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000145,Great Yarmouth,,Great Yarmouth Borough Council,Non-metropolitan district,lower,England,local-authority:GRY,Q73072635,https://www.great-yarmouth.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000146,King's Lynn and West Norfolk,,Borough Council of King's Lynn and West Norfolk,Non-metropolitan district,lower,England,local-authority:KIN,Q73072537,https://www.west-norfolk.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000147,North Norfolk,,North Norfolk District Council,Non-metropolitan district,lower,England,local-authority:NNO,Q73072695,https://www.northnorfolk.org/,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000148,Norwich,,Norwich City Council,Non-metropolitan district,lower,England,local-authority:NOW,Q17012769,https://www.norwich.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000149,South Norfolk,,South Norfolk District Council,Non-metropolitan district,lower,England,local-authority:SNO,Q73072752,https://www.south-norfolk.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000170,Ashfield,,Ashfield District Council,Non-metropolitan district,lower,England,local-authority:ASH,Q73038329,https://www.ashfield.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000171,Bassetlaw,,Bassetlaw District Council,Non-metropolitan district,lower,England,local-authority:BAE,Q73045241,https://www.bassetlaw.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000172,Broxtowe,,Broxtowe Borough Council,Non-metropolitan district,lower,England,local-authority:BRT,Q73072553,https://www.broxtowe.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000173,Gedling,,Gedling Borough Council,Non-metropolitan district,lower,England,local-authority:GED,Q73072632,https://www.gedling.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000174,Mansfield,,Mansfield District Council,Non-metropolitan district,lower,England,local-authority:MAS,Q73072669,https://www.mansfield.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000175,Newark and Sherwood,,Newark and Sherwood District Council,Non-metropolitan district,lower,England,local-authority:NEA,Q73072684,https://www.newark-sherwooddc.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000176,Rushcliffe,,Rushcliffe Borough Council,Non-metropolitan district,lower,England,local-authority:RUS,Q73072729,https://www.rushcliffe.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000177,Cherwell,,Cherwell District Council,Non-metropolitan district,lower,England,local-authority:CHR,Q73072569,https://www.cherwell-dc.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000178,Oxford,,Oxford City Council,Non-metropolitan district,lower,England,local-authority:OXO,Q7115277,https://www.oxford.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000179,South Oxfordshire,,South Oxfordshire District Council,Non-metropolitan district,lower,England,local-authority:SOX,Q65089301,https://www.southoxon.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000180,Vale of White Horse,,Vale of White Horse District Council,Non-metropolitan district,lower,England,local-authority:VAL,Q65090041,https://www.whitehorsedc.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000181,West Oxfordshire,,West Oxfordshire District Council,Non-metropolitan district,lower,England,local-authority:WOX,Q73072833,https://www.westoxon.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000192,Cannock Chase,,Cannock Chase District Council,Non-metropolitan district,lower,England,local-authority:CAN,Q73072556,https://www.cannockchasedc.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000193,East Staffordshire,,East Staffordshire Borough Council,Non-metropolitan district,lower,England,local-authority:EST,Q73072606,https://www.eaststaffsbc.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000194,Lichfield,,Lichfield District Council,Non-metropolitan district,lower,England,local-authority:LIF,Q6543271,https://www.lichfielddc.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000195,Newcastle-under-Lyme,,Newcastle-under-Lyme Borough Council,Non-metropolitan district,lower,England,local-authority:NEC,Q73072687,https://www.newcastle-staffs.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000196,South Staffordshire,,South Staffordshire Council,Non-metropolitan district,lower,England,local-authority:SST,Q73072759,https://www.sstaffs.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000197,Stafford,,Stafford Borough Council,Non-metropolitan district,lower,England,local-authority:STA,Q73072778,https://www.staffordbc.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000198,Staffordshire Moorlands,,Staffordshire Moorlands District Council,Non-metropolitan district,lower,England,local-authority:STF,Q73072779,https://www.staffsmoorlands.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000199,Tamworth,,Tamworth Borough Council,Non-metropolitan district,lower,England,local-authority:TAW,Q73072788,https://www.tamworth.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000200,Babergh,,Babergh District Council,Non-metropolitan district,lower,England,local-authority:BAB,Q73039037,https://www.babergh.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000202,Ipswich,,Ipswich Borough Council,Non-metropolitan district,lower,England,local-authority:IPS,Q16191496,https://www.ipswich.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000203,Mid Suffolk,,Mid Suffolk District Council,Non-metropolitan district,lower,England,local-authority:MSU,Q73072678,https://www.midsuffolk.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000207,Elmbridge,,Elmbridge Borough Council,Non-metropolitan district,lower,England,local-authority:ELM,Q73072615,https://www.elmbridge.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000208,Epsom and Ewell,,Epsom and Ewell Borough Council,Non-metropolitan district,lower,England,local-authority:EPS,Q73072619,https://www.epsom-ewell.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000209,Guildford,,Guildford Borough Council,Non-metropolitan district,lower,England,local-authority:GRT,Q73072637,https://www.guildford.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000210,Mole Valley,,Mole Valley District Council,Non-metropolitan district,lower,England,local-authority:MOL,Q73072681,https://www.molevalley.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000211,Reigate and Banstead,,Reigate and Banstead Borough Council,Non-metropolitan district,lower,England,local-authority:REI,Q73072709,https://www.reigate-banstead.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000212,Runnymede,,Runnymede Borough Council,Non-metropolitan district,lower,England,local-authority:RUN,Q73072726,https://www.runnymede.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000213,Spelthorne,,Spelthorne Borough Council,Non-metropolitan district,lower,England,local-authority:SPE,Q73072774,https://www.spelthorne.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000214,Surrey Heath,,Surrey Heath Borough Council,Non-metropolitan district,lower,England,local-authority:SUR,Q73072785,https://www.surreyheath.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000215,Tandridge,,Tandridge District Council,Non-metropolitan district,lower,England,local-authority:TAN,Q73072790,https://www.tandridge.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000216,Waverley,,Waverley Borough Council,Non-metropolitan district,lower,England,local-authority:WAE,Q73072816,https://www.waverley.gov.uk/,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000217,Woking,,Woking Borough Council,Non-metropolitan district,lower,England,local-authority:WOI,Q73072846,https://www.woking.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000218,North Warwickshire,,North Warwickshire Borough Council,Non-metropolitan district,lower,England,local-authority:NWA,Q73072698,https://www.northwarks.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000219,Nuneaton and Bedworth,,Nuneaton and Bedworth Borough Council,Non-metropolitan district,lower,England,local-authority:NUN,Q73072703,https://www.nuneatonandbedworth.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000220,Rugby,,Rugby Borough Council,Non-metropolitan district,lower,England,local-authority:RUG,Q73072725,https://www.rugby.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000221,Stratford-on-Avon,,Stratford-on-Avon District Council,Non-metropolitan district,lower,England,local-authority:STR,Q73072781,https://www.stratford.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000222,Warwick,,Warwick District Council,Non-metropolitan district,lower,England,local-authority:WAW,Q73072810,https://www.warwickdc.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000223,Adur,,Adur District Council,Non-metropolitan district,lower,England,local-authority:ADU,Q72980889,https://www.adur-worthing.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000224,Arun,,Arun District Council,Non-metropolitan district,lower,England,local-authority:ARU,Q72980967,https://www.arun.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000225,Chichester,,Chichester District Council,Non-metropolitan district,lower,England,local-authority:CHI,Q73072573,https://www.chichester.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000226,Crawley,,Crawley Borough Council,Non-metropolitan district,lower,England,local-authority:CRW,Q30255982,https://www.crawley.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000227,Horsham,,Horsham District Council,Non-metropolitan district,lower,England,local-authority:HOR,Q73072656,https://www.horsham.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000228,Mid Sussex,,Mid Sussex District Council,Non-metropolitan district,lower,England,local-authority:MSS,Q73072679,https://www.midsussex.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000229,Worthing,,Worthing Borough Council,Non-metropolitan district,lower,England,local-authority:WOT,Q55098923,https://www.adur-worthing.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000234,Bromsgrove,,Bromsgrove District Council,Non-metropolitan district,lower,England,local-authority:BRM,Q73072550,https://www.bromsgrove.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000235,Malvern Hills,,Malvern Hills District Council,Non-metropolitan district,lower,England,local-authority:MAV,Q73072667,https://www.malvernhills.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000236,Redditch,,Redditch Borough Council,Non-metropolitan district,lower,England,local-authority:RED,Q14978996,https://www.redditchbc.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000237,Worcester,,Worcester City Council,Non-metropolitan district,lower,England,local-authority:WOC,Q73072848,https://www.worcester.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000238,Wychavon,,Wychavon District Council,Non-metropolitan district,lower,England,local-authority:WYC,Q73072850,https://www.wychavon.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000239,Wyre Forest,,Wyre Forest District Council,Non-metropolitan district,lower,England,local-authority:WYE,Q73072859,https://www.wyreforestdc.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000240,St Albans,,St Albans City and District Council,Non-metropolitan district,lower,England,local-authority:SAL,Q7592257,https://www.stalbans.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000241,Welwyn Hatfield,,Welwyn Hatfield Borough Council,Non-metropolitan district,lower,England,local-authority:WEW,Q7982137,https://www.welhat.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000242,East Hertfordshire,,East Hertfordshire District Council,Non-metropolitan district,lower,England,local-authority:EHE,Q5328577,https://www.eastherts.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000243,Stevenage,,Stevenage Borough Council,Non-metropolitan district,lower,England,local-authority:STV,Q7615422,https://www.stevenage.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000244,East Suffolk,,East Suffolk Council,Non-metropolitan district,lower,England,local-authority:ESK,Q59536023,https://www.eastsuffolk.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E07000245,West Suffolk,,West Suffolk Council,Non-metropolitan district,lower,England,local-authority:WSK,Q73072837,https://www.westsuffolk.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000001,Bolton,,Bolton Metropolitan Borough Council,Metropolitan district,single,England,local-authority:BOL,Q16952682,https://www.bolton.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000002,Bury,,Bury Metropolitan Borough Council,Metropolitan district,single,England,local-authority:BUR,Q16954633,https://www.bury.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000003,Manchester,,Manchester City Council,Metropolitan district,single,England,local-authority:MAN,Q2302252,https://www.manchester.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000004,Oldham,,Oldham Metropolitan Borough Council,Metropolitan district,single,England,local-authority:OLD,Q17017730,https://www.oldham.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000005,Rochdale,,Rochdale Metropolitan Borough Council,Metropolitan district,single,England,local-authority:RCH,Q17019804,https://www.rochdale.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000006,Salford,,Salford City Council,Metropolitan district,single,England,local-authority:SLF,Q17020402,https://www.salford.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000007,Stockport,,Stockport Metropolitan Borough Council,Metropolitan district,single,England,local-authority:SKP,Q7618164,https://www.stockport.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000008,Tameside,,Tameside Metropolitan Borough Council,Metropolitan district,single,England,local-authority:TAM,Q17041259,https://www.tameside.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000009,Trafford,,Trafford Metropolitan Borough Council,Metropolitan district,single,England,local-authority:TRF,Q17034839,https://www.trafford.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000010,Wigan,,Wigan Metropolitan Borough Council,Metropolitan district,single,England,local-authority:WGN,Q7999507,https://www.wigan.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000011,Knowsley,,Knowsley Metropolitan Borough Council,Metropolitan district,single,England,local-authority:KWL,Q16995750,https://www.knowsley.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000012,Liverpool,,Liverpool City Council,Metropolitan district,single,England,local-authority:LIV,Q6658351,https://www.liverpool.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000013,St. Helens,,St Helens Council,Metropolitan district,single,England,local-authority:SHN,Q17022094,https://www.sthelens.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000014,Sefton,,Sefton Metropolitan Borough Council,Metropolitan district,single,England,local-authority:SFT,Q7446119,https://www.sefton.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000015,Wirral,,Wirral Borough Council,Metropolitan district,single,England,local-authority:WRL,Q17038877,https://www.wirral.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000017,Doncaster,,Doncaster Metropolitan Borough Council,Metropolitan district,single,England,local-authority:DNC,Q16988947,https://www.doncaster.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000018,Rotherham,,Rotherham Metropolitan Borough Council,Metropolitan district,single,England,local-authority:ROT,Q17020059,https://www.rotherham.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000021,Newcastle upon Tyne,,Newcastle City Council,Metropolitan district,single,England,local-authority:NET,Q16998823,https://www.newcastle.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000022,North Tyneside,,North Tyneside Council,Metropolitan district,single,England,local-authority:NTY,Q17017005,https://www.northtyneside.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000023,South Tyneside,,South Tyneside Council,Metropolitan district,single,England,local-authority:STY,Q23463529,https://www.southtyneside.info,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000024,Sunderland,,Sunderland City Council,Metropolitan district,single,England,local-authority:SND,Q17022675,https://www.sunderland.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000025,Birmingham,,Birmingham City Council,Metropolitan district,single,England,local-authority:BIR,Q4916650,https://www.birmingham.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000026,Coventry,,Coventry City Council,Metropolitan district,single,England,local-authority:COV,Q5179058,https://www.coventry.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000027,Dudley,,Dudley Metropolitan Borough Council,Metropolitan district,single,England,local-authority:DUD,Q16991635,https://www.dudley.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000028,Sandwell,,Sandwell Metropolitan Borough Council,Metropolitan district,single,England,local-authority:SAW,Q7417057,https://www.sandwell.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000029,Solihull,,Solihull Metropolitan Borough Council,Metropolitan district,single,England,local-authority:SOL,Q17021590,https://www.solihull.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000030,Walsall,,Walsall Metropolitan Borough Council,Metropolitan district,single,England,local-authority:WLL,Q7963789,https://www.walsall.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000031,Wolverhampton,,City of Wolverhampton Council,Metropolitan district,single,England,local-authority:WLV,Q8030462,https://www.wolverhampton.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000032,Bradford,,City of Bradford Metropolitan District Council,Metropolitan district,single,England,local-authority:BRD,Q16953331,https://www.bradford.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000033,Calderdale,,Calderdale Metropolitan Borough Council,Metropolitan district,single,England,local-authority:CLD,Q16985873,https://www.calderdale.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000034,Kirklees,,Kirklees Council,Metropolitan district,single,England,local-authority:KIR,Q16995709,https://www.kirklees.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000035,Leeds,,Leeds City Council,Metropolitan district,single,England,local-authority:LDS,Q6515870,https://www.leeds.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000036,Wakefield,,Wakefield Metropolitan District Council,Metropolitan district,single,England,local-authority:WKF,Q7961061,https://www.wakefield.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000037,Gateshead,,Gateshead Metropolitan Borough Council,Metropolitan district,single,England,local-authority:GAT,Q54666929,https://www.gateshead.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000038,Barnsley,,Barnsley Metropolitan Borough Council,Metropolitan district,single,England,local-authority:BNS,Q16950416,https://www.barnsley.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E08000039,Sheffield,,Sheffield City Council,Metropolitan district,single,England,local-authority:SHF,Q7492609,https://www.sheffield.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000001,City of London,,City of London Corporation,London borough,single,England,local-authority:LND,Q1094147,https://www.cityoflondon.gov.uk/,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000002,Barking and Dagenham,,London Borough of Barking and Dagenham,London borough,single,England,local-authority:BDG,Q4861056,https://www.lbbd.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000003,Barnet,,London Borough of Barnet,London borough,single,England,local-authority:BNE,Q4861611,https://www.barnet.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000004,Bexley,,London Borough of Bexley,London borough,single,England,local-authority:BEX,Q4899799,https://www.bexley.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000005,Brent,,London Borough of Brent,London borough,single,England,local-authority:BEN,Q4961461,https://www.brent.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000006,Bromley,,London Borough of Bromley,London borough,single,England,local-authority:BRY,Q4973687,https://www.bromley.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000007,Camden,,London Borough of Camden,London borough,single,England,local-authority:CMD,Q5025790,https://www.camden.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000008,Croydon,,London Borough of Croydon,London borough,single,England,local-authority:CRY,Q5189676,https://www.croydon.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000009,Ealing,,London Borough of Ealing,London borough,single,England,local-authority:EAL,Q5325486,https://www.ealing.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000010,Enfield,,London Borough of Enfield,London borough,single,England,local-authority:ENF,Q5377310,https://www.enfield.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000011,Greenwich,,Royal Borough of Greenwich,London borough,single,England,local-authority:GRE,Q5604860,https://www.royalgreenwich.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000012,Hackney,,London Borough of Hackney,London borough,single,England,local-authority:HCK,Q5637369,https://www.hackney.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000013,Hammersmith and Fulham,,London Borough of Hammersmith & Fulham,London borough,single,England,local-authority:HMF,Q5645758,https://www.lbhf.gov.uk/,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000014,Haringey,,London Borough of Haringey,London borough,single,England,local-authority:HRY,Q5657624,https://www.haringey.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000015,Harrow,,London Borough of Harrow,London borough,single,England,local-authority:HRW,Q5666565,https://www.harrow.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000016,Havering,,London Borough of Havering,London borough,single,England,local-authority:HAV,Q5683826,https://www.havering.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000017,Hillingdon,,London Borough of Hillingdon,London borough,single,England,local-authority:HIL,Q5763303,https://www.hillingdon.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000018,Hounslow,,London Borough of Hounslow,London borough,single,England,local-authority:HNS,Q5913301,https://www.hounslow.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000019,Islington,,London Borough of Islington,London borough,single,England,local-authority:ISL,Q6084379,https://www.islington.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000020,Kensington and Chelsea,,Royal Borough of Kensington and Chelsea,London borough,single,England,local-authority:KEC,Q6391507,https://www.rbkc.gov.uk/,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000021,Kingston upon Thames,,Royal Borough of Kingston upon Thames,London borough,single,England,local-authority:KTT,Q6413671,https://www.kingston.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000022,Lambeth,,London Borough of Lambeth,London borough,single,England,local-authority:LBH,Q6481450,https://www.lambeth.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000023,Lewisham,,London Borough of Lewisham,London borough,single,England,local-authority:LEW,Q6537320,https://www.lewisham.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000024,Merton,,London Borough of Merton,London borough,single,England,local-authority:MRT,Q6820723,https://www.merton.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000025,Newham,,London Borough of Newham,London borough,single,England,local-authority:NWM,Q7018141,https://www.newham.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000026,Redbridge,,London Borough of Redbridge,London borough,single,England,local-authority:RDB,Q7305508,https://www.redbridge.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000027,Richmond upon Thames,,London Borough of Richmond upon Thames,London borough,single,England,local-authority:RIC,Q7331065,https://www.richmond.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000028,Southwark,,London Borough of Southwark,London borough,single,England,local-authority:SWK,Q7571153,https://www.southwark.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000029,Sutton,,London Borough of Sutton,London borough,single,England,local-authority:STN,Q7650288,https://www.sutton.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000030,Tower Hamlets,,London Borough of Tower Hamlets,London borough,single,England,local-authority:TWH,Q7829677,https://www.towerhamlets.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000031,Waltham Forest,,London Borough of Waltham Forest,London borough,single,England,local-authority:WFT,Q7966606,https://www.walthamforest.gov.uk/,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000032,Wandsworth,,London Borough of Wandsworth,London borough,single,England,local-authority:WND,Q7967311,https://www.wandsworth.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E09000033,Westminster,,City of Westminster,London borough,single,England,local-authority:WSM,Q7989145,https://www.westminster.gov.uk,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+E10000003,Cambridgeshire,,Cambridgeshire County Council,County council,upper,England,local-authority:CAM,Q5025648,https://www.cambridgeshire.gov.uk,Counties_and_Unitary_Authorities_December_2025_Boundaries_UK_BUC
+E10000007,Derbyshire,,Derbyshire County Council,County council,upper,England,local-authority:DBY,Q5261561,https://www.derbyshire.gov.uk,Counties_and_Unitary_Authorities_December_2025_Boundaries_UK_BUC
+E10000008,Devon,,Devon County Council,County council,upper,England,local-authority:DEV,Q6385990,https://www.devon.gov.uk,Counties_and_Unitary_Authorities_December_2025_Boundaries_UK_BUC
+E10000011,East Sussex,,East Sussex County Council,County council,upper,England,local-authority:ESX,Q5329458,https://www.eastsussex.gov.uk,Counties_and_Unitary_Authorities_December_2025_Boundaries_UK_BUC
+E10000012,Essex,,Essex County Council,County council,upper,England,local-authority:ESS,Q5399679,https://www.essex.gov.uk/,Counties_and_Unitary_Authorities_December_2025_Boundaries_UK_BUC
+E10000013,Gloucestershire,,Gloucestershire County Council,County council,upper,England,local-authority:GLS,Q16839354,https://www.gloucestershire.gov.uk,Counties_and_Unitary_Authorities_December_2025_Boundaries_UK_BUC
+E10000014,Hampshire,,Hampshire County Council,County council,upper,England,local-authority:HAM,Q5646045,https://www.hants.gov.uk,Counties_and_Unitary_Authorities_December_2025_Boundaries_UK_BUC
+E10000015,Hertfordshire,,Hertfordshire County Council,County council,upper,England,local-authority:HRT,Q5744765,https://www.hertsdirect.org/,Counties_and_Unitary_Authorities_December_2025_Boundaries_UK_BUC
+E10000016,Kent,,Kent County Council,County council,upper,England,local-authority:KEN,Q6386127,https://www.kent.gov.uk,Counties_and_Unitary_Authorities_December_2025_Boundaries_UK_BUC
+E10000017,Lancashire,,Lancashire County Council,County council,upper,England,local-authority:LAN,Q6386149,https://www.lancashire.gov.uk,Counties_and_Unitary_Authorities_December_2025_Boundaries_UK_BUC
+E10000018,Leicestershire,,Leicestershire County Council,County council,upper,England,local-authority:LEC,Q6386198,https://www.leicestershire.gov.uk/,Counties_and_Unitary_Authorities_December_2025_Boundaries_UK_BUC
+E10000019,Lincolnshire,,Lincolnshire County Council,County council,upper,England,local-authority:LIN,Q16996347,https://www.lincolnshire.gov.uk,Counties_and_Unitary_Authorities_December_2025_Boundaries_UK_BUC
+E10000020,Norfolk,,Norfolk County Council,County council,upper,England,local-authority:NFK,Q6386227,https://www.norfolk.gov.uk,Counties_and_Unitary_Authorities_December_2025_Boundaries_UK_BUC
+E10000024,Nottinghamshire,,Nottinghamshire County Council,County council,upper,England,local-authority:NTT,Q16934215,https://www.nottinghamshire.gov.uk/council-and-democracy,Counties_and_Unitary_Authorities_December_2025_Boundaries_UK_BUC
+E10000025,Oxfordshire,,Oxfordshire County Council,County council,upper,England,local-authority:OXF,Q6386253,https://www.oxfordshire.gov.uk,Counties_and_Unitary_Authorities_December_2025_Boundaries_UK_BUC
+E10000028,Staffordshire,,Staffordshire County Council,County council,upper,England,local-authority:STS,Q6386295,https://www.staffordshire.gov.uk,Counties_and_Unitary_Authorities_December_2025_Boundaries_UK_BUC
+E10000029,Suffolk,,Suffolk County Council,County council,upper,England,local-authority:SFK,Q3305205,https://www.suffolk.gov.uk,Counties_and_Unitary_Authorities_December_2025_Boundaries_UK_BUC
+E10000030,Surrey,,Surrey County Council,County council,upper,England,local-authority:SRY,Q6386325,https://www.surreycc.gov.uk,Counties_and_Unitary_Authorities_December_2025_Boundaries_UK_BUC
+E10000031,Warwickshire,,Warwickshire County Council,County council,upper,England,local-authority:WAR,Q17066348,https://www.warwickshire.gov.uk,Counties_and_Unitary_Authorities_December_2025_Boundaries_UK_BUC
+E10000032,West Sussex,,West Sussex County Council,County council,upper,England,local-authority:WSX,Q6386353,https://www.westsussex.gov.uk,Counties_and_Unitary_Authorities_December_2025_Boundaries_UK_BUC
+E10000034,Worcestershire,,Worcestershire County Council,County council,upper,England,local-authority:WOR,Q8034245,https://www.worcestershire.gov.uk,Counties_and_Unitary_Authorities_December_2025_Boundaries_UK_BUC
+E47000001,Greater Manchester,,Greater Manchester Combined Authority,Combined authority,strategic,England,local-authority:GMCA,Q5600634,https://www.greatermanchester-ca.gov.uk,Combined_Authorities_December_2025_Boundaries_EN_BUC (names only)
+E47000002,South Yorkshire,,South Yorkshire Mayoral Combined Authority,Combined authority,strategic,England,local-authority:SYMCA,Q17020947,https://www.southyorkshire-ca.gov.uk/,Combined_Authorities_December_2025_Boundaries_EN_BUC (names only)
+E47000003,West Yorkshire,,West Yorkshire Combined Authority,Combined authority,strategic,England,local-authority:WYCA,Q17035952,https://www.westyorks-ca.gov.uk/,Combined_Authorities_December_2025_Boundaries_EN_BUC (names only)
+E47000004,Liverpool City Region,,Liverpool City Region,Combined authority,strategic,England,local-authority:LCR,Q16996746,https://www.liverpoolcityregion-ca.gov.uk,Combined_Authorities_December_2025_Boundaries_EN_BUC (names only)
+E47000006,Tees Valley,,Tees Valley Combined Authority,Combined authority,strategic,England,local-authority:TVCA,Q21061639,https://teesvalley-ca.gov.uk,Combined_Authorities_December_2025_Boundaries_EN_BUC (names only)
+E47000007,West Midlands,,West Midlands Combined Authority,Combined authority,strategic,England,local-authority:WMCA,Q21061625,https://www.wmca.org.uk,Combined_Authorities_December_2025_Boundaries_EN_BUC (names only)
+E47000008,Cambridgeshire and Peterborough,,Cambridgeshire and Peterborough Combined Authority,Combined authority,strategic,England,local-authority:CPCA,Q28451058,https://cambridgeshirepeterborough-ca.gov.uk,Combined_Authorities_December_2025_Boundaries_EN_BUC (names only)
+E47000009,West of England,,West of England Combined Authority,Combined authority,strategic,England,local-authority:WECA,Q24993670,https://www.westofengland-ca.gov.uk,Combined_Authorities_December_2025_Boundaries_EN_BUC (names only)
+E47000012,York and North Yorkshire,,York and North Yorkshire Combined Authority,Combined authority,strategic,England,local-authority:YNYCA,Q123082103,https://yorknorthyorks-ca.gov.uk/,Combined_Authorities_December_2025_Boundaries_EN_BUC (names only)
+E47000013,East Midlands,,East Midlands Combined County Authority,Combined authority,strategic,England,local-authority:EMCCA,Q121568187,https://www.eastmidlands-cca.gov.uk/,Combined_Authorities_December_2025_Boundaries_EN_BUC (names only)
+E47000014,North East,,North East Combined Authority,Combined authority,strategic,England,local-authority:NNECA,Q116179003,https://www.northeast-ca.gov.uk/,Combined_Authorities_December_2025_Boundaries_EN_BUC (names only)
+E47000015,Devon and Torbay,,,Combined authority,strategic,England,,,,Combined_Authorities_December_2025_Boundaries_EN_BUC (names only)
+E47000016,Hull and East Yorkshire,,,Combined authority,strategic,England,,,,Combined_Authorities_December_2025_Boundaries_EN_BUC (names only)
+E47000017,Greater Lincolnshire,,,Combined authority,strategic,England,,,,Combined_Authorities_December_2025_Boundaries_EN_BUC (names only)
+E47000018,Lancashire,,Lancashire County Council,Combined authority,strategic,England,local-authority:LAN,Q6386149,https://www.lancashire.gov.uk,Combined_Authorities_December_2025_Boundaries_EN_BUC (names only)
+E61000001,Greater London,,Greater London Authority,Strategic authority,strategic,England,local-authority:GLA,Q1135166,https://www.london.gov.uk,ONS Register of Geographic Codes (entity E61)
+N09000001,Antrim and Newtownabbey,,,Northern Ireland district council,ni-district,Northern Ireland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+N09000002,"Armagh City, Banbridge and Craigavon",,,Northern Ireland district council,ni-district,Northern Ireland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+N09000003,Belfast,,,Northern Ireland district council,ni-district,Northern Ireland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+N09000004,Causeway Coast and Glens,,,Northern Ireland district council,ni-district,Northern Ireland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+N09000005,Derry City and Strabane,,,Northern Ireland district council,ni-district,Northern Ireland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+N09000006,Fermanagh and Omagh,,,Northern Ireland district council,ni-district,Northern Ireland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+N09000007,Lisburn and Castlereagh,,,Northern Ireland district council,ni-district,Northern Ireland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+N09000008,Mid and East Antrim,,,Northern Ireland district council,ni-district,Northern Ireland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+N09000009,Mid Ulster,,,Northern Ireland district council,ni-district,Northern Ireland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+N09000010,"Newry, Mourne and Down",,,Northern Ireland district council,ni-district,Northern Ireland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+N09000011,Ards and North Down,,,Northern Ireland district council,ni-district,Northern Ireland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000005,Clackmannanshire,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000006,Dumfries and Galloway,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000008,East Ayrshire,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000010,East Lothian,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000011,East Renfrewshire,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000013,Na h-Eileanan Siar,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000014,Falkirk,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000017,Highland,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000018,Inverclyde,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000019,Midlothian,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000020,Moray,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000021,North Ayrshire,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000023,Orkney Islands,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000026,Scottish Borders,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000027,Shetland Islands,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000028,South Ayrshire,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000029,South Lanarkshire,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000030,Stirling,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000033,Aberdeen City,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000034,Aberdeenshire,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000035,Argyll and Bute,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000036,City of Edinburgh,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000038,Renfrewshire,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000039,West Dunbartonshire,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000040,West Lothian,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000041,Angus,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000042,Dundee City,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000045,East Dunbartonshire,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000047,Fife,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000048,Perth and Kinross,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000049,Glasgow City,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+S12000050,North Lanarkshire,,,Scottish council,single,Scotland,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+W06000001,Isle of Anglesey,Ynys Môn,,Welsh principal council,single,Wales,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+W06000002,Gwynedd,Gwynedd,,Welsh principal council,single,Wales,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+W06000003,Conwy,Conwy,,Welsh principal council,single,Wales,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+W06000004,Denbighshire,Sir Ddinbych,,Welsh principal council,single,Wales,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+W06000005,Flintshire,Sir y Fflint,,Welsh principal council,single,Wales,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+W06000006,Wrexham,Wrecsam,,Welsh principal council,single,Wales,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+W06000008,Ceredigion,Ceredigion,,Welsh principal council,single,Wales,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+W06000009,Pembrokeshire,Sir Benfro,,Welsh principal council,single,Wales,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+W06000010,Carmarthenshire,Sir Gaerfyrddin,,Welsh principal council,single,Wales,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+W06000011,Swansea,Abertawe,,Welsh principal council,single,Wales,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+W06000012,Neath Port Talbot,Castell-nedd Port Talbot,,Welsh principal council,single,Wales,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+W06000013,Bridgend,Pen-y-bont ar Ogwr,,Welsh principal council,single,Wales,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+W06000014,Vale of Glamorgan,Bro Morgannwg,,Welsh principal council,single,Wales,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+W06000015,Cardiff,Caerdydd,,Welsh principal council,single,Wales,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+W06000016,Rhondda Cynon Taf,Rhondda Cynon Taf,,Welsh principal council,single,Wales,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+W06000018,Caerphilly,Caerffili,,Welsh principal council,single,Wales,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+W06000019,Blaenau Gwent,Blaenau Gwent,,Welsh principal council,single,Wales,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+W06000020,Torfaen,Torfaen,,Welsh principal council,single,Wales,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+W06000021,Monmouthshire,Sir Fynwy,,Welsh principal council,single,Wales,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+W06000022,Newport,Casnewydd,,Welsh principal council,single,Wales,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+W06000023,Powys,Powys,,Welsh principal council,single,Wales,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC
+W06000024,Merthyr Tydfil,Merthyr Tudful,,Welsh principal council,single,Wales,,,,Local_Authority_Districts_May_2026_Boundaries_UK_BUC

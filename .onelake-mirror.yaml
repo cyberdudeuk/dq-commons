@@ -1,0 +1,22 @@
+# What integrations/fabric/onelake_mirror.py copies to the Fabric lakehouse (see integrations/fabric/README.md).
+# The repository's data only: code, web pages and documents are not mirrored.
+name: dq-commons            # its folder in the lakehouse: Files/dq-commons/...
+table_prefix: dq_commons    # starts every table name
+include:
+  - assessments
+  - knowledge
+  - rules
+  - packs
+  - vocab
+  - model
+  - models
+  - examples
+  - managed-agents/scope
+  - analytics/powerbi/datagovuk/checks.json
+  - analytics/powerbi/evidence
+  - docs/conformance
+  - portfolio.ndl.yaml
+  - catalogue/data
+  - catalogue/reference
+exclude: []
+licence: "Content and data CC BY 4.0 (docs/CONTENT-LICENCE.md); code MIT (LICENSE)"

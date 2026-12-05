@@ -1,0 +1,217 @@
+"""Tests for the critical data asset catalogue (catalogue/).
+
+The build needs downloads that are not kept in git, so these tests check the committed outputs, the reference
+files and the build's own rules, not a fresh harvest.
+"""
+from __future__ import annotations
+
+import csv
+import importlib.util
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+CAT = ROOT / "catalogue"
+DATA = CAT / "data"
+REF = CAT / "reference"
+PURPOSES = {f"P{i}" for i in range(1, 8)}
+
+
+def rows(path: Path) -> list[dict]:
+    with path.open(encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def load(name: str):
+    spec = importlib.util.spec_from_file_location(name, CAT / f"{name}.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+class Outputs(unittest.TestCase):
+    def test_every_csv_matches_its_csvw_description(self):
+        meta = json.loads((DATA / "csv-metadata.json").read_text(encoding="utf-8"))
+        names = {t["url"] for t in meta["tables"]}
+        self.assertEqual(names, {p.name for p in DATA.glob("*.csv")})
+        for t in meta["tables"]:
+            with (DATA / t["url"]).open(encoding="utf-8") as f:
+                header = next(csv.reader(f))
+            self.assertEqual(header, [c["name"] for c in t["tableSchema"]["columns"]], t["url"])
+            for c in t["tableSchema"]["columns"]:
+                self.assertTrue(c["dc:description"], f"{t['url']}:{c['name']} needs a description")
+
+    def test_every_candidate_is_marked_as_a_candidate(self):
+        cands = rows(DATA / "candidate-critical-data-assets.csv")
+        self.assertGreater(len(cands), 100)
+        ids = [c["asset_id"] for c in cands]
+        self.assertEqual(len(ids), len(set(ids)), "asset ids must be unique")
+        for c in cands:
+            self.assertTrue(c["status"].startswith("candidate (inferred): not designated"), c["asset_id"])
+            self.assertIn(c["level"], {"strong candidate", "candidate"})
+            self.assertTrue(c["purposes"], c["asset_id"])
+            self.assertLessEqual(set(c["purposes"].split(";")), PURPOSES, c["asset_id"])
+            self.assertRegex(c["asset_id"], r"^(T75|SVC|LA|DGU)-")
+            self.assertRegex(c["uk_cda_metadata_known"], r"^\d+ of 11$")
+
+    def test_all_top_75_services_are_candidates(self):
+        cands = {c["asset_id"] for c in rows(DATA / "candidate-critical-data-assets.csv")}
+        self.assertEqual({f"T75-{n:02d}" for n in range(1, 76)}, {c for c in cands if c.startswith("T75-")})
+
+    def test_no_personal_data_or_contact_details(self):
+        email = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+        phone = re.compile(r"\b0\d{3,4}[ -]?\d{3}[ -]?\d{3,4}\b")
+        for p in list(DATA.glob("*")) + list(REF.glob("*")):
+            text = p.read_text(encoding="utf-8")
+            self.assertIsNone(email.search(text), f"email address in {p.name}")
+            self.assertIsNone(phone.search(text), f"phone number in {p.name}")
+
+    def test_summary_agrees_with_the_files(self):
+        s = json.loads((DATA / "summary.json").read_text(encoding="utf-8"))
+        self.assertEqual(s["candidate_assets"]["total"], len(rows(DATA / "candidate-critical-data-assets.csv")))
+        self.assertEqual(s["datagovuk"]["datasets"], len(rows(DATA / "datagovuk-datasets.csv")))
+        self.assertEqual(s["local_authorities"]["authorities"], len(rows(DATA / "local-authorities.csv")))
+        self.assertEqual(s["local_authorities"]["expected_asset_records"], len(rows(DATA / "local-authority-asset-gaps.csv")))
+        self.assertEqual(s["organisations_in_scope"], len(rows(DATA / "organisations.csv")))
+        self.assertRegex(s["fingerprint"], r"^[0-9a-f]{16}$")
+
+    def test_every_council_is_covered(self):
+        la = rows(DATA / "local-authorities.csv")
+        self.assertEqual({r["gss_code"] for r in la}, {r["gss_code"] for r in rows(REF / "local-authorities.csv")})
+        self.assertEqual({r["nation"] for r in la}, {"England", "Wales", "Scotland", "Northern Ireland"})
+        for r in la:
+            self.assertGreater(int(r["asset_types_expected"]), 0, r["authority"])
+
+    def test_linked_data_parses_and_uses_the_purposes(self):
+        doc = json.loads((DATA / "catalogue.jsonld").read_text(encoding="utf-8"))
+        types = {t for n in doc["@graph"] for t in ([n["@type"]] if isinstance(n["@type"], str) else n["@type"])}
+        self.assertLessEqual({"dcat:Catalog", "dcat:Dataset", "org:Organization"}, types)
+        scheme = json.loads((DATA / "purposes.skos.jsonld").read_text(encoding="utf-8"))
+        self.assertEqual({c["skos:notation"] for c in scheme["skos:hasTopConcept"]}, PURPOSES)
+
+    def test_return_starter_uses_the_commons_layout_and_guesses_nothing(self):
+        sys.path.insert(0, str(ROOT))
+        from dqkit import cdareturn
+        starter = rows(DATA / "cda-return-starter.csv")
+        self.assertTrue(starter)
+        self.assertEqual(list(starter[0]), list(cdareturn.COLUMNS))
+        for r in starter:  # owners, stewards and quality results come from the owner, never from here
+            for col in ("gds_dataowner", "gds_datasteward", "gds_iao", "gds_dqapstatus", "gds_dq_completeness"):
+                self.assertEqual(r[col], "", col)
+
+
+class Reference(unittest.TestCase):
+    def test_council_asset_types(self):
+        mod = load("build_catalogue")
+        types = mod.load_types()
+        self.assertEqual(len({t["id"] for t in types}), len(types))
+        for t in types:
+            for key in ("name", "description", "tiers", "nations", "purposes", "shared_with", "route", "source",
+                        "datagovuk_keywords"):
+                self.assertTrue(t.get(key), f"{t['id']} needs {key}")
+            self.assertLessEqual(set(t["tiers"]), {"single", "lower", "upper", "ni-district", "strategic"}, t["id"])
+            self.assertLessEqual(set(t["nations"]), {"England", "Wales", "Scotland", "Northern Ireland"}, t["id"])
+            self.assertLessEqual(set(t["purposes"]), PURPOSES, t["id"])
+            self.assertIn(t["open"], {"yes", "no", "aggregate", "partly"}, t["id"])
+            self.assertIn(t["personal_data"], {"yes", "no", "partly", "aggregate"}, t["id"])
+            self.assertTrue(t["source"].startswith("https://www.gov.uk/"), t["id"])
+            if t["personal_data"] == "yes":
+                self.assertNotEqual(t["open"], "yes", f"{t['id']} holds personal data, so it cannot be open")
+
+    def test_receiving_organisations_are_on_gov_uk(self):
+        types = yaml.safe_load((REF / "local-authority-asset-types.yaml").read_text(encoding="utf-8"))["types"]
+        slugs = {r["govuk_slug"] for r in rows(DATA / "organisations.csv") if r["govuk_slug"]}
+        for t in types:
+            for s in t["shared_with"]:
+                self.assertIn(s, slugs, f"{t['id']}: {s} is not a GOV.UK organisation")
+
+    def test_local_authorities_reference(self):
+        la = rows(REF / "local-authorities.csv")
+        codes = [r["gss_code"] for r in la]
+        self.assertEqual(len(codes), len(set(codes)))
+        for r in la:
+            self.assertRegex(r["gss_code"], r"^[ENSW]\d{8}$")
+        self.assertEqual(sum(1 for r in la if r["nation"] == "Scotland"), 32)
+        self.assertEqual(sum(1 for r in la if r["nation"] == "Wales"), 22)
+        self.assertEqual(sum(1 for r in la if r["nation"] == "Northern Ireland"), 11)
+
+    def test_standards_applied_point_at_the_knowledge_base(self):
+        known = {s["id"] for s in yaml.safe_load((ROOT / "knowledge/standards-catalogue.yaml").read_text(encoding="utf-8"))["standards"]}
+        fw = yaml.safe_load((ROOT / "knowledge/frameworks.yaml").read_text(encoding="utf-8"))
+        fw = fw if isinstance(fw, list) else fw.get("frameworks", fw)
+        known |= {f"framework:{f['id']}" for f in fw}
+        std = rows(REF / "standards-applied.csv")
+        self.assertEqual({r["domain"] for r in std}, {"data", "digital", "tech", "cyber"})
+        for r in std:
+            if r["standard_id"]:
+                self.assertIn(r["standard_id"], known)
+            self.assertTrue(r["url"].startswith("https://"), r["standard"])
+            self.assertIn(r["status"], {"applied", "partly applied", "referenced", "not applicable"})
+
+    def test_related_repositories(self):
+        rel = rows(REF / "related-repositories.csv")
+        self.assertEqual({r["organisation"] for r in rel}, {"co-cddo", "gds-dtx", "alphagov", "cyberdudeuk"})
+        names = [r["repository"] for r in rel]
+        self.assertEqual(len(names), len(set(names)))
+        for r in rel:
+            self.assertEqual(r["repository"].split("/")[0], r["organisation"])
+            self.assertIn(r["priority"], {"core", "adjacent"})
+            if r["repository"] != "cyberdudeuk/dq-commons":
+                self.assertTrue(r["evidence"] and r["connection"], r["repository"])
+
+
+class Rules(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.b = load("build_catalogue")
+
+    def test_series_key_drops_dates(self):
+        k = self.b.series_key
+        self.assertEqual(k("UK Public Procurement Notices - April 2021"), k("UK Public Procurement Notices - May 2022"))
+        self.assertEqual(k("Spend over 500 Q1 2019"), k("Spend over 500 Q3 2020"))
+
+    def test_purpose_words(self):
+        p = self.b.purposes_for
+        self.assertIn("P7", p("national fraud initiative matches"))
+        self.assertIn("P5", p("official statistics on pupils"))
+        self.assertNotIn("P1", p("taxonomy of habitats"), "tax must be a whole word")
+
+    def test_metadata_check_counts_only_what_is_known(self):
+        known, missing = self.b.metadata_check(
+            {"title": "A", "asset_id": "X", "owner": "Org", "evidence_url": "", "purposes": "P1", "source": "data.gov.uk",
+             "note": "", "licence": "uk-ogl"}, issued="2026-01-01")
+        self.assertEqual(known, "5 of 11")  # title, owner, date issued, licence and access rights (open)
+        self.assertIn("security classification", missing)
+        self.assertIn("description", missing)
+
+    def test_harvest_never_asks_for_contact_fields(self):
+        h = load("harvest")
+        for f in h.DATASET_FIELDS + h.PUBLISHER_FIELDS:
+            self.assertNotRegex(f, r"email|contact|maintainer|author|phone|foi")
+
+
+class Wiring(unittest.TestCase):
+    def test_mirror_and_agent_read_the_catalogue(self):
+        cfg = yaml.safe_load((ROOT / ".onelake-mirror.yaml").read_text(encoding="utf-8"))
+        self.assertIn("catalogue/data", cfg["include"])
+        self.assertIn("catalogue/data/", (ROOT / "managed-agents/agents/dq-report-lead.md").read_text(encoding="utf-8"))
+
+    def test_weekly_workflow_is_least_privilege(self):
+        wf = yaml.safe_load((ROOT / ".github/workflows/cda-catalogue.yml").read_text(encoding="utf-8"))
+        self.assertEqual(wf["permissions"], {"contents": "read"})
+        job = wf["jobs"]["build"]
+        self.assertEqual(job["permissions"], {"contents": "write"})
+        self.assertIn("cyberdudeuk/dq-commons", job["if"])
+        for step in job["steps"]:
+            if "uses" in step:
+                self.assertRegex(step["uses"], r"@[0-9a-f]{40}", "actions must be pinned to a commit")
+
+
+if __name__ == "__main__":
+    unittest.main()

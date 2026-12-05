@@ -22,3 +22,6 @@ portal/dist/
 *.mpg
 *.mpeg
 .export/
+
+# Downloads made by catalogue/harvest.py (rebuilt on demand)
+catalogue/.cache/
