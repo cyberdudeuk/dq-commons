@@ -655,6 +655,7 @@ def build() -> dict:
         },
     }
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    record_history(summary)
     write_linked_data(org_rows, all_cands, summary)
     write_csvw()
     return summary
@@ -734,6 +735,18 @@ COLUMNS = {
         ("datagovuk_matches", "Matching datasets of this council on data.gov.uk", ""),
         ("example", "One matching dataset", ""), ("status", "Found, or the kind of gap", ""), ("source", "GOV.UK page about it", "dct:source")]),
     "cda-return-starter.csv": ("A head start on the annual critical data asset return, for strong candidates", None),
+    "history.csv": ("The data.gov.uk / National Data Library estate over time, one row per weekly build", [
+        ("built", "Date the catalogue was built", "dct:issued"),
+        ("datagovuk_datasets", "Datasets on data.gov.uk", ""),
+        ("datagovuk_publishers", "Publishers on data.gov.uk", ""),
+        ("no_licence_recorded", "Datasets with no licence recorded", ""),
+        ("current_last_2_years", "Datasets created or covering a period in the last 2 years", ""),
+        ("with_a_purpose", "Datasets matched to at least one critical data asset purpose", ""),
+        ("series", "Series of related datasets found", ""),
+        ("published_under_abolished_councils", "Datasets still published under councils that no longer exist", ""),
+        ("organisations_in_scope", "Organisations assessed for the critical data asset return", ""),
+        ("candidate_assets", "Candidate critical data assets found", ""),
+        ("fingerprint", "Fingerprint of what that build found (joins to summary.json)", "")]),
     "standards-conformance.csv": ("Each candidate checked against DCAT-AP-UK and the Metadata Exchange Model (catalogue/check_standards.py)", [
         ("asset_id", "Candidate, as in candidate-critical-data-assets.csv", "dct:identifier"),
         ("dcat_ap_uk_level", "DCAT-AP-UK conformance level the record reaches, from the profile's own validator", ""),
@@ -747,6 +760,48 @@ COLUMNS = {
         ("gap_in_standard", "Gaps the standard itself causes, such as an owner its list of organisations leaves out", ""),
 ]),
 }
+
+
+# One row per build, so the National Data Library estate can be followed over time without keeping every weekly
+# 15 MB snapshot. Rows only grow: a rebuild on the same day replaces that day's row, nothing else is ever rewritten.
+# Not part of the fingerprint, so a week that finds nothing new still saves nothing (the row is then not kept).
+HISTORY_FIELDS = [
+    ("built", ("summary", "built")),
+    ("datagovuk_datasets", ("datagovuk", "datasets")),
+    ("datagovuk_publishers", ("datagovuk", "publishers")),
+    ("no_licence_recorded", ("datagovuk", "no_licence_recorded")),
+    ("current_last_2_years", ("datagovuk", "current_created_or_covering_last_2_years")),
+    ("with_a_purpose", ("datagovuk", "with_a_purpose")),
+    ("series", ("datagovuk", "series")),
+    ("published_under_abolished_councils", ("datagovuk", "published_under_abolished_councils")),
+    ("organisations_in_scope", ("summary", "organisations_in_scope")),
+    ("candidate_assets", ("candidate_assets", "total")),
+    ("fingerprint", ("summary", "fingerprint")),
+]
+
+
+def history_row(summary: dict) -> dict:
+    """The history row for one build. Fails loudly if the summary lacks a field, rather than writing a blank."""
+    row = {}
+    for col, (section, key) in HISTORY_FIELDS:
+        src = summary if section == "summary" else summary.get(section) or {}
+        if key not in src or src[key] in (None, ""):
+            raise KeyError(f"history: summary has no {section}.{key} for column {col}")
+        row[col] = src[key]
+    return row
+
+
+def record_history(summary: dict, path: Path | None = None) -> list[dict]:
+    path = path or OUT / "history.csv"
+    rows = []
+    if path.exists():
+        with path.open(encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+    new = history_row(summary)
+    rows = [r for r in rows if r["built"] != str(new["built"])] + [new]
+    rows.sort(key=lambda r: str(r["built"]))
+    write_csv(path, rows, [c for c, _ in HISTORY_FIELDS])
+    return rows
 
 
 def write_csvw() -> None:

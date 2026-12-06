@@ -938,6 +938,84 @@
    }
   },
   {
+   "url": "history.csv",
+   "dc:title": "The data.gov.uk / National Data Library estate over time, one row per weekly build",
+   "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "built",
+      "titles": "built",
+      "dc:description": "Date the catalogue was built",
+      "datatype": "string",
+      "propertyUrl": "http://purl.org/dc/terms/issued"
+     },
+     {
+      "name": "datagovuk_datasets",
+      "titles": "datagovuk_datasets",
+      "dc:description": "Datasets on data.gov.uk",
+      "datatype": "string"
+     },
+     {
+      "name": "datagovuk_publishers",
+      "titles": "datagovuk_publishers",
+      "dc:description": "Publishers on data.gov.uk",
+      "datatype": "string"
+     },
+     {
+      "name": "no_licence_recorded",
+      "titles": "no_licence_recorded",
+      "dc:description": "Datasets with no licence recorded",
+      "datatype": "string"
+     },
+     {
+      "name": "current_last_2_years",
+      "titles": "current_last_2_years",
+      "dc:description": "Datasets created or covering a period in the last 2 years",
+      "datatype": "string"
+     },
+     {
+      "name": "with_a_purpose",
+      "titles": "with_a_purpose",
+      "dc:description": "Datasets matched to at least one critical data asset purpose",
+      "datatype": "string"
+     },
+     {
+      "name": "series",
+      "titles": "series",
+      "dc:description": "Series of related datasets found",
+      "datatype": "string"
+     },
+     {
+      "name": "published_under_abolished_councils",
+      "titles": "published_under_abolished_councils",
+      "dc:description": "Datasets still published under councils that no longer exist",
+      "datatype": "string"
+     },
+     {
+      "name": "organisations_in_scope",
+      "titles": "organisations_in_scope",
+      "dc:description": "Organisations assessed for the critical data asset return",
+      "datatype": "string"
+     },
+     {
+      "name": "candidate_assets",
+      "titles": "candidate_assets",
+      "dc:description": "Candidate critical data assets found",
+      "datatype": "string"
+     },
+     {
+      "name": "fingerprint",
+      "titles": "fingerprint",
+      "dc:description": "Fingerprint of what that build found (joins to summary.json)",
+      "datatype": "string"
+     }
+    ]
+   }
+  },
+  {
    "url": "standards-conformance.csv",
    "dc:title": "Each candidate checked against DCAT-AP-UK and the Metadata Exchange Model (catalogue/check_standards.py)",
    "dc:license": {
