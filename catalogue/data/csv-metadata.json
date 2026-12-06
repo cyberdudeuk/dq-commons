@@ -452,6 +452,12 @@
       "propertyUrl": "http://purl.org/dc/terms/accrualPeriodicity"
      },
      {
+      "name": "bounding_box",
+      "titles": "bounding_box",
+      "dc:description": "yes if a bounding box is recorded (bbox-west-long), part of the DQ-1 check",
+      "datatype": "string"
+     },
+     {
       "name": "description_100_plus",
       "titles": "description_100_plus",
       "dc:description": "yes if the description is 100 characters or more (the DGU-2 check)",

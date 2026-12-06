@@ -4,6 +4,10 @@ Releases and version numbers come from `knowledge/releases.yaml`, which also fee
 
 ## Unreleased
 
+### Changed (catalogue harvest matched to the Power BI model's checks, 6 December 2026)
+
+- The harvest reads the licence, update frequency and bounding box extras, and decodes free-text licences, removing any email address or phone number they contain (D-CAT-03). Nine of the model's checks now agree with the CSV within 0.4 points, held by a test; CDA-3, DQ-1 and DGU-3 are recorded as known gaps. Open licences rise from 22,071 to 28,558 and "no licence recorded" falls from 38,789 to 27,391 because of the corrected definition. See docs/BUILD-LOG.md.
+
 ### Fixed (catalogue harvest read no extra fields, 6 December 2026)
 
 - `catalogue/harvest.py` now asks data.gov.uk for extra fields as `extras_<name>` and counts resources from `res_url`. Until now every dataset had 0 resources, no spatial metadata and no coverage dates (D-CAT-01). The catalogue CSV gains `covers_from`, `coverage_recorded`, `update_frequency` and `description_100_plus`, so it can drive 11 of the Power BI model's 12 assessable checks (all but the contact-route one). 5 new tests, including a whole-file plausibility check that fails on the old file. See docs/BUILD-LOG.md.
