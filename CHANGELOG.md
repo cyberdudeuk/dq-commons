@@ -4,6 +4,10 @@ Releases and version numbers come from `knowledge/releases.yaml`, which also fee
 
 ## Unreleased
 
+### Fixed (catalogue harvest read no extra fields, 6 December 2026)
+
+- `catalogue/harvest.py` now asks data.gov.uk for extra fields as `extras_<name>` and counts resources from `res_url`. Until now every dataset had 0 resources, no spatial metadata and no coverage dates (D-CAT-01). The catalogue CSV gains `covers_from`, `coverage_recorded`, `update_frequency` and `description_100_plus`, so it can drive 11 of the Power BI model's 12 assessable checks (all but the contact-route one). 5 new tests, including a whole-file plausibility check that fails on the old file. See docs/BUILD-LOG.md.
+
 ### Added (National Data Library estate over time, 6 December 2026)
 
 - `catalogue/data/history.csv`: one row per weekly catalogue build (datasets, publishers, datasets with no licence, current datasets, datasets with a purpose, series, datasets under abolished councils, organisations in scope, candidate assets, fingerprint), so the data.gov.uk / National Data Library estate can be followed over time without keeping every 15 MB snapshot. `build_catalogue.py` appends it after each build; a same-day rebuild replaces that day's row and earlier rows are never rewritten. It is described in the CSV on the Web metadata, left out of the fingerprint (a week that finds nothing new still saves nothing), and the OneLake mirror and Power BI's web connector can read it as it stands. Starts with the 5 December build. 5 new tests, including a negative test that a missing or blank figure stops the build rather than writing a blank (checked by removing the guard: the test then fails).

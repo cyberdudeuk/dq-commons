@@ -175,9 +175,45 @@ def purposes_for(text: str) -> list[str]:
     return [p for p, rx in PURPOSE_WORDS.items() if re.search(rx, text)]
 
 
-def months_since(iso: str, today: date) -> int:
+def coverage_values(value) -> list[str]:
+    """The non-blank values of a coverage field. Through the search index these arrive as text that may itself be
+    a JSON list ('[]', '["2013-12-31"]'); harvested records may also hold real lists or numbers (D-dgu-1).
+    '[]' is not recorded: counting it as filled in was this harvest's defect D-CAT-02."""
+    if value is None:
+        return []
+    if isinstance(value, str):
+        v = value.strip()
+        if v.startswith("["):
+            try:
+                value = json.loads(v)
+            except ValueError:
+                return [v]
+        else:
+            return [v] if v else []
+    if isinstance(value, list):
+        return [str(i).strip() for i in value if i is not None and str(i).strip()]
+    return [str(value)]
+
+
+def as_date(value) -> str:
+    """A catalogue date as YYYY-MM-DD, or "" when it is missing or not a full date (a bare year is not a date)."""
+    vals = coverage_values(value)
+    if not vals:
+        return ""
+    v = vals[0][:10]
     try:
-        d = datetime.fromisoformat((iso or "")[:10]).date()
+        datetime.fromisoformat(v)
+    except ValueError:
+        return ""
+    return v
+
+
+def months_since(iso, today: date) -> int:
+    v = as_date(iso)
+    if not v:
+        return 999
+    try:
+        d = datetime.fromisoformat(v).date()
     except ValueError:
         return 999
     return (today.year - d.year) * 12 + today.month - d.month
@@ -380,7 +416,12 @@ def build() -> dict:
             "dataset": d["name"], "title": d.get("title") or "", "publisher": d["organization"] or "", "org_id": oid,
             "licence": lic or "not recorded", "open_licence": "yes" if lic.lower() in OPEN_LICENCES else ("unknown" if not lic else "no"),
             "created": (d.get("metadata_created") or "")[:10], "modified": (d.get("metadata_modified") or "")[:10],
-            "covers_to": (d.get("temporal_coverage-to") or "")[:10], "current": "yes" if age <= 24 else "no",
+            "covers_from": as_date(d.get("temporal_coverage-from")),
+            "covers_to": as_date(d.get("temporal_coverage-to")), "current": "yes" if age <= 24 else "no",
+            "coverage_recorded": "yes" if any(coverage_values(d.get(f)) for f in
+                                              ("temporal_coverage-from", "temporal_coverage-to")) else "no",
+            "update_frequency": (d.get("frequency-of-update") or "").strip() if isinstance(d.get("frequency-of-update"), str) else "",
+            "description_100_plus": "yes" if len((d.get("notes") or "").strip()) >= 100 else "no",
             "resources": d.get("num_resources") or 0, "formats": ";".join(d.get("res_format") or []),
             "owner_status": "former council: owner abolished" if (d["organization"] or "") in SUCCESSORS else "",
             "spatial_metadata": "yes" if (d.get("UKLP") or "").lower() == "true" else "no",
@@ -596,7 +637,8 @@ def build() -> dict:
         c["uk_cda_metadata_known"], c["owner_to_supply"] = metadata_check(c, c.get("_issued", ""), c.get("_covers_to", ""))
     write_csv(OUT / "candidate-critical-data-assets.csv", all_cands, cand_fields)
     ds_fields = ["dataset", "title", "publisher", "org_id", "owner_status", "licence", "open_licence", "created", "modified",
-                 "covers_to", "current", "resources", "formats", "spatial_metadata", "purposes", "reference_data", "national", "candidate"]
+                 "covers_from", "covers_to", "coverage_recorded", "current", "update_frequency", "description_100_plus", "resources", "formats",
+                 "spatial_metadata", "purposes", "reference_data", "national", "candidate"]
     ds_rows.sort(key=lambda r: r["dataset"])
     write_csv(OUT / "datagovuk-datasets.csv", ds_rows, ds_fields)
     # A head start on the annual critical data asset return (dqkit/cdareturn.py layout) for strong candidates.
@@ -710,8 +752,12 @@ COLUMNS = {
         ("licence", "Licence as recorded, or not recorded", "dct:license"),
         ("open_licence", "yes, no or unknown (no licence recorded)", ""),
         ("created", "Date first published", "dct:issued"), ("modified", "Date the record last changed (data.gov.uk refreshes these in bulk)", "dct:modified"),
+        ("covers_from", "Start of the period the data covers, where recorded as a date (lists and numbers are left blank)", ""),
         ("covers_to", "End of the period the data covers, where recorded", ""),
+        ("coverage_recorded", "yes if either coverage field holds anything, in any form (the CDA-2 check's rule)", ""),
         ("current", "yes if created, or covering a period, in the last 2 years", ""),
+        ("update_frequency", "How often the publisher says it is updated (frequency-of-update), where recorded", "dct:accrualPeriodicity"),
+        ("description_100_plus", "yes if the description is 100 characters or more (the DGU-2 check)", ""),
         ("resources", "Number of files or links", ""), ("formats", "Formats", "dct:format"),
         ("spatial_metadata", "yes if harvested as UK GEMINI geospatial metadata", ""),
         ("purposes", "Purposes it may support, from its title and tags", "dcat:theme"),

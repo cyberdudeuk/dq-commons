@@ -39,6 +39,32 @@ DATASET_FIELDS = [
 PUBLISHER_FIELDS = ["name", "title", "category", "package_count", "created", "state", "approval_status"]
 NOTES_MAX = 400  # characters of each dataset's description kept, enough to classify it
 
+# CKAN's search index only returns its core fields by their own names. Extra fields must be asked for with an
+# "extras_" prefix (they come back without it), and num_resources is not returned at all, so resources are counted
+# from res_url, whose links are then dropped. Asking for an extra by its bare name returns nothing, silently: until
+# 6 December 2026 every dataset had 0 resources, no spatial metadata and no coverage dates (defect D-CAT-01).
+CORE_FIELDS = {"name", "title", "organization", "notes", "tags", "license_id", "metadata_created", "metadata_modified",
+               "res_format"}
+EXTRA_FIELDS = [f for f in DATASET_FIELDS if f not in CORE_FIELDS and f != "num_resources"]
+
+
+def request_fields() -> list[str]:
+    """The fl list sent to package_search: core fields as they are, extras prefixed, res_url to count resources."""
+    return [f for f in DATASET_FIELDS if f in CORE_FIELDS] + [f"extras_{f}" for f in EXTRA_FIELDS] + ["res_url"]
+
+
+def tidy_dataset(r: dict) -> dict:
+    """One search result cut down to DATASET_FIELDS: extras read back, resources counted, links dropped."""
+    for f in EXTRA_FIELDS:
+        if r.get(f) in (None, "") and r.get(f"extras_{f}") not in (None, ""):
+            r[f] = r[f"extras_{f}"]
+    r["num_resources"] = len(r.get("res_url") or [])
+    notes = (r.get("notes") or "").strip()
+    r["notes"] = notes[:NOTES_MAX]
+    fmts = r.get("res_format") or []
+    r["res_format"] = sorted({f.split(",")[0].strip().upper() for f in fmts if f})
+    return {k: r.get(k) for k in DATASET_FIELDS}
+
 
 def get_json(url: str, tries: int = 4) -> dict:
     for attempt in range(tries):
@@ -91,17 +117,13 @@ def datagovuk_publishers() -> list[dict]:
 
 
 def datagovuk_datasets() -> list[dict]:
-    fl = urllib.parse.quote(",".join(DATASET_FIELDS))
+    fl = urllib.parse.quote(",".join(request_fields()))
     first = get_json(f"{CKAN}/package_search?rows=0")
     total, out, start, rows = first["result"]["count"], [], 0, 1000
     while start < total:
         res = get_json(f"{CKAN}/package_search?rows={rows}&start={start}&sort=name%20asc&fl={fl}")["result"]
         for r in res["results"]:
-            notes = (r.get("notes") or "").strip()
-            r["notes"] = notes[:NOTES_MAX]
-            fmts = r.get("res_format") or []
-            r["res_format"] = sorted({f.split(",")[0].strip().upper() for f in fmts if f})
-            out.append({k: r.get(k) for k in DATASET_FIELDS})
+            out.append(tidy_dataset(r))
         print(f"  datasets {min(start + rows, total)}/{total}", file=sys.stderr)
         start += rows
         time.sleep(0.3)

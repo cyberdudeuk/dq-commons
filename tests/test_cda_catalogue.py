@@ -351,5 +351,64 @@ class History(unittest.TestCase):
         self.assertNotIn("history", block)
 
 
+class HarvestFields(unittest.TestCase):
+    """D-CAT-01: extras asked for by their bare names come back empty, silently. D-CAT-02: '[]' is not recorded."""
+
+    def setUp(self):
+        sys.path.insert(0, str(CAT))
+        self.addCleanup(sys.path.remove, str(CAT))
+        self.h = load("harvest")
+        self.bc = load("build_catalogue")
+
+    def test_extras_are_requested_with_their_prefix(self):
+        fl = self.h.request_fields()
+        for f in ("frequency-of-update", "UKLP", "temporal_coverage-from", "temporal_coverage-to"):
+            self.assertIn(f"extras_{f}", fl)
+            self.assertNotIn(f, fl, f"{f} asked for by its bare name returns nothing (D-CAT-01)")
+        self.assertIn("res_url", fl, "resources are counted from res_url; num_resources is never returned")
+
+    def test_no_contact_field_is_requested(self):
+        contact = ("email", "contact", "foi", "maintainer", "author", "phone")
+        for f in self.h.request_fields():
+            self.assertFalse(any(c in f.lower() for c in contact), f)
+
+    def test_tidy_counts_resources_and_drops_links(self):
+        r = self.h.tidy_dataset({"name": "x", "res_url": ["https://a", "https://b"], "extras_UKLP": "True",
+                                 "extras_frequency-of-update": "monthly", "notes": "n", "res_format": ["CSV"]})
+        self.assertEqual(r["num_resources"], 2)
+        self.assertEqual(r["UKLP"], "True")
+        self.assertEqual(r["frequency-of-update"], "monthly")
+        self.assertNotIn("res_url", r)
+
+    def test_coverage_values(self):
+        cv = self.bc.coverage_values
+        self.assertEqual(cv("[]"), [], "'[]' is not a recorded coverage (D-CAT-02)")
+        self.assertEqual(cv('["2013-12-31"]'), ["2013-12-31"])
+        self.assertEqual(cv(["", None]), [])
+        self.assertEqual(cv(1997), ["1997"])
+        self.assertEqual(self.bc.as_date('["2013-12-31"]'), "2013-12-31")
+        self.assertEqual(self.bc.as_date('["1997"]'), "", "a bare year is not a date")
+        self.assertEqual(self.bc.as_date([2001]), "")
+
+    def test_committed_catalogue_has_resources_and_coverage(self):
+        # Negative-tested: the 5 December file (every dataset 0 resources, no coverage) fails this check.
+        problems = dataset_field_problems(rows(DATA / "datagovuk-datasets.csv"))
+        self.assertEqual(problems, [])
+
+
+def dataset_field_problems(ds: list[dict]) -> list[str]:
+    """Fields that cannot plausibly be this empty across the whole catalogue (D-CAT-01, D-CAT-02)."""
+    n = len(ds)
+    share = {c: sum(1 for r in ds if r.get(c) not in (None, "", "0", "no")) / n
+             for c in ("resources", "spatial_metadata", "update_frequency", "coverage_recorded")}
+    out = [f"{c}: only {v:.1%} filled" for c, v in share.items() if v < 0.10]
+    # The Power BI model measured 37.42% independently (analytics/powerbi/datagovuk/evidence, 30 November 2026);
+    # counting '[]' as recorded gave 52.95% (D-CAT-02), so the band is 25% to 50%.
+    cov = share["coverage_recorded"]
+    if not 0.25 <= cov <= 0.50:
+        out.append(f"coverage_recorded: {cov:.1%} is outside 25% to 50% (is '[]' counted as recorded?)")
+    return out
+
+
 if __name__ == "__main__":
     unittest.main()

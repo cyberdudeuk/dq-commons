@@ -1,10 +1,10 @@
 {
-  "built": "2026-12-05",
-  "fingerprint": "051ee6e18ecd7fe9",
+  "built": "2026-12-06",
+  "fingerprint": "67b677d70baf6862",
   "sources": {
-    "govuk_organisations": "2026-12-05T00:55:57Z",
-    "datagovuk_publishers": "2026-12-05T00:55:57Z",
-    "datagovuk_datasets": "2026-12-05T00:55:57Z"
+    "govuk_organisations": "2026-12-06T10:47:58Z",
+    "datagovuk_publishers": "2026-12-06T10:47:58Z",
+    "datagovuk_datasets": "2026-12-06T10:47:58Z"
   },
   "organisations_in_scope": 1333,
   "organisations_by_applicability": {
@@ -21,13 +21,13 @@
     "not in scope (not a public body)": 13
   },
   "datagovuk": {
-    "datasets": 61164,
+    "datasets": 61205,
     "publishers": 1044,
-    "no_licence_recorded": 38789,
-    "current_created_or_covering_last_2_years": 14365,
+    "no_licence_recorded": 38830,
+    "current_created_or_covering_last_2_years": 15246,
     "bulk_refresh_days": {
-      "2026-07-08": 8866,
-      "2026-12-04": 4928,
+      "2026-07-08": 8865,
+      "2026-12-04": 4785,
       "2026-11-27": 3483,
       "2026-09-25": 2633,
       "2026-07-13": 2159,
@@ -37,31 +37,32 @@
       "2013-12-12": 1266,
       "2018-05-17": 1037
     },
-    "with_a_purpose": 36607,
+    "with_a_purpose": 36647,
     "series": 38254,
     "published_under_abolished_councils": 865
   },
   "candidate_assets": {
-    "total": 2611,
+    "total": 2727,
     "from_top_75": 75,
     "from_govuk_services": 225,
     "council_asset_types": 32,
-    "from_datagovuk": 2279,
-    "strong": 246,
+    "from_datagovuk": 2395,
+    "strong": 287,
     "uk_cda_metadata_known": {
       "1 of 11": 1,
       "2 of 11": 299,
       "3 of 11": 32,
-      "4 of 11": 1329,
-      "5 of 11": 950
+      "4 of 11": 570,
+      "5 of 11": 1740,
+      "6 of 11": 85
     },
     "by_purpose": {
-      "P1": 1889,
-      "P2": 289,
+      "P1": 2002,
+      "P2": 293,
       "P3": 358,
-      "P4": 805,
-      "P5": 950,
-      "P6": 244,
+      "P4": 823,
+      "P5": 967,
+      "P6": 245,
       "P7": 65
     }
   },
