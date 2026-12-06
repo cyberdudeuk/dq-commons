@@ -410,5 +410,88 @@ def dataset_field_problems(ds: list[dict]) -> list[str]:
     return out
 
 
+class HarvestParity(unittest.TestCase):
+    """The harvest CSV against the Power BI model's own measured check rates (its latest evidence file).
+
+    Nine checks must agree within 1.5 points (the two were measured days apart). CDA-3 and DQ-1 cannot match yet:
+    data.gov.uk's search index does not return every licence and spatial extra (KNOWN_GAPS), and DGU-3 reads
+    contact fields, which the harvest never downloads."""
+
+    MATCHED = ("DAM-1", "DAM-4", "NDL-1", "NDL-2", "CDA-2", "FAIR-1", "FAIR-2", "DGU-1", "DGU-2")
+    KNOWN_GAPS = ("CDA-3", "DQ-1", "DGU-3")
+
+    def setUp(self):
+        self.bc = load("build_catalogue")
+
+    def test_licence_text(self):
+        self.assertEqual(self.bc.licence_text('["Open Government Licence"]'), "Open Government Licence")
+        self.assertEqual(self.bc.licence_text("[]"), "")
+        self.assertTrue(self.bc.is_open_licence("Contains public sector information licensed under the Open Government Licence v3.0"))
+        self.assertTrue(self.bc.is_open_licence("uk-ogl"))
+        self.assertFalse(self.bc.is_open_licence("Personal Use; PSMA Sharing Constraint"))
+        self.assertFalse(self.bc.is_open_licence(""))
+
+    def test_licence_text_removes_contacts(self):
+        got = self.bc.licence_text('["Ask dovemarine@example.ac.uk or call 0191 208 6000 for terms"]')
+        self.assertNotIn("@", got)
+        self.assertNotIn("0191", got)
+        self.assertIn("[contact removed]", got)
+
+    def test_rates_match_the_model(self):
+        self.assertEqual(parity_problems(rows(DATA / "datagovuk-datasets.csv"), self.MATCHED), [])
+
+    def test_parity_check_fails_on_the_old_file(self):
+        import io
+        import subprocess
+        old = subprocess.run(["git", "show", "a5ad8fc:catalogue/data/datagovuk-datasets.csv"], cwd=ROOT,
+                             capture_output=True, text=True)
+        if old.returncode != 0:
+            self.skipTest("history not available in a shallow clone")
+        problems = parity_problems(list(csv.DictReader(io.StringIO(old.stdout))), ("DGU-1", "NDL-2", "CDA-2"))
+        self.assertEqual(len(problems), 3, problems)
+
+
+OPEN_FMT = {"CSV", "TSV", "JSON", "GEOJSON", "JSON-LD", "XML", "RDF", "TTL", "ODS", "GPKG", "KML", "GML", "PARQUET"}
+API_FMT = {"API", "WMS", "WFS", "WCS", "WMTS", "OGC WMS", "OGC WFS", "OGC API", "ESRI REST",
+           "ARCGIS GEOSERVICES REST API", "SPARQL"}
+
+
+def harvest_rates(ds: list[dict], built: str) -> dict:
+    from datetime import date
+    asof = date.fromisoformat(built)
+
+    def age(r):
+        try:
+            return (asof - date.fromisoformat(r["modified"])).days
+        except ValueError:
+            return None
+    n = len(ds)
+    tests = {
+        "DAM-1": lambda r: r["publisher"] != "",
+        "DAM-4": lambda r: age(r) is not None and age(r) <= 365,
+        "NDL-1": lambda r: age(r) is not None and age(r) <= 183,
+        "NDL-2": lambda r: r.get("update_frequency", "") != "",
+        "CDA-2": lambda r: r.get("coverage_recorded") == "yes",
+        "FAIR-1": lambda r: bool(OPEN_FMT & set(r["formats"].split(";"))),
+        "FAIR-2": lambda r: bool(API_FMT & set(r["formats"].split(";"))),
+        "DGU-1": lambda r: r["resources"] not in ("0", ""),
+        "DGU-2": lambda r: r.get("description_100_plus") == "yes",
+    }
+    return {k: sum(1 for r in ds if f(r)) / n for k, f in tests.items()}
+
+
+def parity_problems(ds: list[dict], checks) -> list[str]:
+    import glob
+    ev = json.loads(Path(sorted(glob.glob(str(ROOT / "analytics/powerbi/datagovuk/evidence/*-measures.json")))[-1]).read_text())
+    built = json.loads((DATA / "summary.json").read_text(encoding="utf-8"))["built"]
+    got = harvest_rates(ds, built)
+    out = []
+    for k in checks:
+        want = float(ev["checks"][k]["raw"])
+        if abs(got[k] - want) > 0.015:
+            out.append(f"{k}: harvest {got[k]:.4f}, model {want:.4f}")
+    return out
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -89,6 +89,29 @@ NATIONAL_WORDS = r"united kingdom|\buk\b|great britain|england|wales|scotland|no
 OPEN_LICENCES = {"uk-ogl", "ogl-uk-3.0", "ogl-uk-2.0", "cc-by", "cc-by-sa", "cc-zero", "odc-by", "odc-pddl",
                  "odc-odbl", "other-pd", "other-at", "other-open"}
 
+# Open licences named in free text, as harvested records state them ("Open Government Licence", "CC BY 4.0").
+OPEN_LICENCE_WORDS = re.compile(r"open government licen[cs]e|\bogl\b|creative commons attribution|\bcc[- ]by\b|"
+                                r"\bcc0\b|public domain|open data commons", re.I)
+LICENCE_MAX = 200  # characters of a free-text licence kept
+
+
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+PHONE = re.compile(r"(?:\+44\s?|\b0)\d{3,4}[ -]?\d{3}[ -]?\d{3,4}\b")
+
+
+def licence_text(value) -> str:
+    """The "licence" extra as plain text: a JSON list is decoded and joined, blanks and '[]' are not recorded.
+    Free-text licences sometimes name a contact; email addresses and phone numbers are removed on arrival
+    (D-CAT-03: caught by the catalogue's no-personal-data test)."""
+    text = "; ".join(coverage_values(value))
+    text = PHONE.sub("[contact removed]", EMAIL.sub("[contact removed]", text))
+    return text[:LICENCE_MAX].strip()
+
+
+def is_open_licence(lic: str) -> bool:
+    return lic.lower() in OPEN_LICENCES or bool(OPEN_LICENCE_WORDS.search(lic or ""))
+
+
 # GOV.UK organisation types and what the guidance asks of them.
 MANDATORY_DEPT = {"Ministerial department", "Non-ministerial department"}
 MANDATORY_ALB = {"Executive agency", "Executive non-departmental public body", "Advisory non-departmental public body",
@@ -397,7 +420,8 @@ def build() -> dict:
         purp = purposes_for(text)
         if "P5" not in purp and re.search(r"(national|official) statistics", notes):
             purp.append("P5")
-        lic = (d.get("license_id") or "").strip()
+        # Harvested records keep their licence in the "licence" extra, not license_id (the Power BI model's CDA-3 rule).
+        lic = (d.get("license_id") or "").strip() or licence_text(d.get("licence"))
         # data.gov.uk re-touches thousands of records on single days, so "last modified" does not show that the data
         # is current. Recency is judged by when the dataset was created or the latest period it covers.
         age = min(months_since(d.get("metadata_created"), today), months_since(d.get("temporal_coverage-to"), today))
@@ -409,18 +433,20 @@ def build() -> dict:
         st["datasets"] += 1
         st["former_owner"] += 1 if (d["organization"] or "") in SUCCESSORS else 0
         st["no_licence"] += 0 if lic else 1
-        st["open_licence"] += 1 if lic.lower() in OPEN_LICENCES else 0
+        st["open_licence"] += 1 if is_open_licence(lic) else 0
         st["updated_24m"] += 1 if age <= 24 else 0
         st["no_resources"] += 1 if not d.get("num_resources") else 0
         ds_rows.append({
             "dataset": d["name"], "title": d.get("title") or "", "publisher": d["organization"] or "", "org_id": oid,
-            "licence": lic or "not recorded", "open_licence": "yes" if lic.lower() in OPEN_LICENCES else ("unknown" if not lic else "no"),
+            "licence": lic or "not recorded", "open_licence": "yes" if is_open_licence(lic) else ("unknown" if not lic else "no"),
             "created": (d.get("metadata_created") or "")[:10], "modified": (d.get("metadata_modified") or "")[:10],
             "covers_from": as_date(d.get("temporal_coverage-from")),
             "covers_to": as_date(d.get("temporal_coverage-to")), "current": "yes" if age <= 24 else "no",
             "coverage_recorded": "yes" if any(coverage_values(d.get(f)) for f in
                                               ("temporal_coverage-from", "temporal_coverage-to")) else "no",
-            "update_frequency": (d.get("frequency-of-update") or "").strip() if isinstance(d.get("frequency-of-update"), str) else "",
+            "update_frequency": next((v.strip() for v in (d.get("frequency-of-update"), d.get("update_frequency"))
+                                      if isinstance(v, str) and v.strip()), ""),
+            "bounding_box": "yes" if str(d.get("bbox-west-long") or "").strip() not in ("", "[]") else "no",
             "description_100_plus": "yes" if len((d.get("notes") or "").strip()) >= 100 else "no",
             "resources": d.get("num_resources") or 0, "formats": ";".join(d.get("res_format") or []),
             "owner_status": "former council: owner abolished" if (d["organization"] or "") in SUCCESSORS else "",
@@ -637,7 +663,7 @@ def build() -> dict:
         c["uk_cda_metadata_known"], c["owner_to_supply"] = metadata_check(c, c.get("_issued", ""), c.get("_covers_to", ""))
     write_csv(OUT / "candidate-critical-data-assets.csv", all_cands, cand_fields)
     ds_fields = ["dataset", "title", "publisher", "org_id", "owner_status", "licence", "open_licence", "created", "modified",
-                 "covers_from", "covers_to", "coverage_recorded", "current", "update_frequency", "description_100_plus", "resources", "formats",
+                 "covers_from", "covers_to", "coverage_recorded", "current", "update_frequency", "bounding_box", "description_100_plus", "resources", "formats",
                  "spatial_metadata", "purposes", "reference_data", "national", "candidate"]
     ds_rows.sort(key=lambda r: r["dataset"])
     write_csv(OUT / "datagovuk-datasets.csv", ds_rows, ds_fields)
@@ -757,6 +783,7 @@ COLUMNS = {
         ("coverage_recorded", "yes if either coverage field holds anything, in any form (the CDA-2 check's rule)", ""),
         ("current", "yes if created, or covering a period, in the last 2 years", ""),
         ("update_frequency", "How often the publisher says it is updated (frequency-of-update), where recorded", "dct:accrualPeriodicity"),
+        ("bounding_box", "yes if a bounding box is recorded (bbox-west-long), part of the DQ-1 check", ""),
         ("description_100_plus", "yes if the description is 100 characters or more (the DGU-2 check)", ""),
         ("resources", "Number of files or links", ""), ("formats", "Formats", "dct:format"),
         ("spatial_metadata", "yes if harvested as UK GEMINI geospatial metadata", ""),

@@ -1,10 +1,10 @@
 {
   "built": "2026-12-06",
-  "fingerprint": "67b677d70baf6862",
+  "fingerprint": "c820aa7ec8157290",
   "sources": {
-    "govuk_organisations": "2026-12-06T10:47:58Z",
-    "datagovuk_publishers": "2026-12-06T10:47:58Z",
-    "datagovuk_datasets": "2026-12-06T10:47:58Z"
+    "govuk_organisations": "2026-12-06T11:09:54Z",
+    "datagovuk_publishers": "2026-12-06T11:09:54Z",
+    "datagovuk_datasets": "2026-12-06T11:09:54Z"
   },
   "organisations_in_scope": 1333,
   "organisations_by_applicability": {
@@ -23,7 +23,7 @@
   "datagovuk": {
     "datasets": 61205,
     "publishers": 1044,
-    "no_licence_recorded": 38830,
+    "no_licence_recorded": 27391,
     "current_created_or_covering_last_2_years": 15246,
     "bulk_refresh_days": {
       "2026-07-08": 8865,
@@ -52,9 +52,9 @@
       "1 of 11": 1,
       "2 of 11": 299,
       "3 of 11": 32,
-      "4 of 11": 570,
-      "5 of 11": 1740,
-      "6 of 11": 85
+      "4 of 11": 513,
+      "5 of 11": 991,
+      "6 of 11": 891
     },
     "by_purpose": {
       "P1": 2002,

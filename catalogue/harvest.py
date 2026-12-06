@@ -33,7 +33,7 @@ USER_AGENT = "dq-commons-catalogue/1.0 (+https://github.com/cyberdudeuk/dq-commo
 DATASET_FIELDS = [
     "name", "title", "organization", "notes", "tags", "license_id", "metadata_created", "metadata_modified",
     "num_resources", "res_format", "frequency-of-update", "theme-primary", "UKLP", "temporal_coverage-from",
-    "temporal_coverage-to",
+    "temporal_coverage-to", "licence", "update_frequency", "bbox-west-long",
 ]
 # The only publisher fields kept. Contact and FOI names, emails and phone numbers are dropped on arrival.
 PUBLISHER_FIELDS = ["name", "title", "category", "package_count", "created", "state", "approval_status"]
