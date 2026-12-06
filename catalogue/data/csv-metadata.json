@@ -421,15 +421,40 @@
       "propertyUrl": "http://purl.org/dc/terms/modified"
      },
      {
+      "name": "covers_from",
+      "titles": "covers_from",
+      "dc:description": "Start of the period the data covers, where recorded as a date (lists and numbers are left blank)",
+      "datatype": "string"
+     },
+     {
       "name": "covers_to",
       "titles": "covers_to",
       "dc:description": "End of the period the data covers, where recorded",
       "datatype": "string"
      },
      {
+      "name": "coverage_recorded",
+      "titles": "coverage_recorded",
+      "dc:description": "yes if either coverage field holds anything, in any form (the CDA-2 check's rule)",
+      "datatype": "string"
+     },
+     {
       "name": "current",
       "titles": "current",
       "dc:description": "yes if created, or covering a period, in the last 2 years",
+      "datatype": "string"
+     },
+     {
+      "name": "update_frequency",
+      "titles": "update_frequency",
+      "dc:description": "How often the publisher says it is updated (frequency-of-update), where recorded",
+      "datatype": "string",
+      "propertyUrl": "http://purl.org/dc/terms/accrualPeriodicity"
+     },
+     {
+      "name": "description_100_plus",
+      "titles": "description_100_plus",
+      "dc:description": "yes if the description is 100 characters or more (the DGU-2 check)",
       "datatype": "string"
      },
      {
