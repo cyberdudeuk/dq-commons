@@ -301,5 +301,55 @@ class Wiring(unittest.TestCase):
                 self.assertRegex(step["uses"], r"@[0-9a-f]{40}", "actions must be pinned to a commit")
 
 
+class History(unittest.TestCase):
+    """history.csv: the National Data Library estate over time, one row per weekly build."""
+
+    def setUp(self):
+        self.bc = load("build_catalogue")
+        self.summary = json.loads((DATA / "summary.json").read_text(encoding="utf-8"))
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp)
+
+    def test_latest_row_agrees_with_summary(self):
+        last = rows(DATA / "history.csv")[-1]
+        expected = {k: str(v) for k, v in self.bc.history_row(self.summary).items()}
+        self.assertEqual(last, expected)
+
+    def test_dates_are_unique_and_in_order(self):
+        built = [r["built"] for r in rows(DATA / "history.csv")]
+        self.assertEqual(built, sorted(set(built)))
+
+    def test_same_day_rebuild_replaces_and_new_day_appends(self):
+        path = self.tmp / "history.csv"
+        self.bc.record_history(self.summary, path)
+        self.bc.record_history(self.summary, path)
+        self.assertEqual(len(rows(path)), 1, "a same-day rebuild must not add a second row")
+        later = json.loads(json.dumps(self.summary))
+        later["built"] = "2099-01-01"
+        later["datagovuk"]["datasets"] += 1
+        out = self.bc.record_history(later, path)
+        self.assertEqual([r["built"] for r in out], [self.summary["built"], "2099-01-01"])
+        self.assertEqual(len(rows(path)), 2, "earlier rows must be kept")
+
+    def test_missing_field_fails_instead_of_writing_a_blank(self):
+        # Negative test: proves the guard fails when it should.
+        path = self.tmp / "history.csv"
+        for blank in ("delete", None, ""):
+            broken = json.loads(json.dumps(self.summary))
+            if blank == "delete":
+                del broken["datagovuk"]["datasets"]
+            else:
+                broken["datagovuk"]["datasets"] = blank
+            with self.subTest(value=blank), self.assertRaises(KeyError):
+                self.bc.record_history(broken, path)
+            self.assertFalse(path.exists(), "nothing may be written when a field is missing or blank")
+
+    def test_history_is_not_in_the_fingerprint(self):
+        # A week that finds nothing new must still save nothing, so the history file cannot change the fingerprint.
+        src = (CAT / "build_catalogue.py").read_text(encoding="utf-8")
+        block = src[src.index("h = hashlib.sha256()"):src.index("summary = {")]
+        self.assertNotIn("history", block)
+
+
 if __name__ == "__main__":
     unittest.main()

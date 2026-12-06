@@ -4,6 +4,10 @@ Releases and version numbers come from `knowledge/releases.yaml`, which also fee
 
 ## Unreleased
 
+### Added (National Data Library estate over time, 6 December 2026)
+
+- `catalogue/data/history.csv`: one row per weekly catalogue build (datasets, publishers, datasets with no licence, current datasets, datasets with a purpose, series, datasets under abolished councils, organisations in scope, candidate assets, fingerprint), so the data.gov.uk / National Data Library estate can be followed over time without keeping every 15 MB snapshot. `build_catalogue.py` appends it after each build; a same-day rebuild replaces that day's row and earlier rows are never rewritten. It is described in the CSV on the Web metadata, left out of the fingerprint (a week that finds nothing new still saves nothing), and the OneLake mirror and Power BI's web connector can read it as it stands. Starts with the 5 December build. 5 new tests, including a negative test that a missing or blank figure stops the build rather than writing a blank (checked by removing the guard: the test then fails).
+
 ### Added (catalogue checked against the UK metadata standards, 5 December 2026)
 
 - `catalogue/check_standards.py`: writes all 2,611 candidate critical data assets as [DCAT-AP-UK](https://github.com/cyberdudeuk/dcat-ap-uk) records and as [Metadata Exchange Model](https://github.com/co-cddo/ukgov-metadata-exchange-model) Dataset records, checks them with each standard's own rules (copied into `catalogue/vendor/`, so no network is needed), and records in `standards-conformance.csv` what each still needs and from whom. Candidates are never marked as designated, and nothing only the owner knows is invented. Result: every gap except the owner of 33 candidates is something only the owner can supply (contact point, security classification, update frequency; and licence and access rights for 1,666). The model's organisation list cannot record the owner of 322 candidates: it leaves out councils and bodies not on GOV.UK, and dates from May 2023. Runs after each weekly rebuild. 7 new tests.
