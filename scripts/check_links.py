@@ -29,7 +29,8 @@ URL = re.compile(r"https://[^\s\"'<>)\]]+")
 SKIP = ("https://fonts.googleapis.com", "https://fonts.gstatic.com", "https://cdnjs.cloudflare.com", "https://example.", "https://github.com/x/")
 # Identifiers, not links: xAPI extension keys name a field in a learning record and are never fetched
 # (dq-commons#71 reported them as broken 404s).
-IDENTIFIERS = ("https://github.com/cyberdudeuk/dq-commons/xapi/",)
+# The vocabulary namespace is a persistent identifier (prefix dqc:), not a page.
+IDENTIFIERS = ("https://github.com/cyberdudeuk/dq-commons/xapi/", "https://cyberdudeuk.github.io/ndl-dq-assurance/vocab#")
 # A rate limit or a busy server says nothing about whether the page exists: report it for a person to check.
 BY_HAND = (401, 403, 429, 503)
 

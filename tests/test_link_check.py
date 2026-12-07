@@ -30,6 +30,13 @@ class LinkCheck(unittest.TestCase):
         with mock.patch.object(cl, "IDENTIFIERS", ("https://never.invalid/",)):
             self.assertTrue([u for u in cl.collect() if "/dq-commons/xapi/" in u])
 
+    def test_vocabulary_namespace_is_not_collected(self):
+        # The dqc: namespace in knowledge/ontology.yaml is an identifier, reported as a 404 in #71
+        ns = "https://cyberdudeuk.github.io/ndl-dq-assurance/vocab#"
+        self.assertNotIn(ns, cl.collect())
+        with mock.patch.object(cl, "IDENTIFIERS", ("https://never.invalid/",)):
+            self.assertIn(ns, cl.collect())
+
     def test_rate_limit_and_busy_server_are_checked_by_hand(self):
         for code in (429, 503):
             with mock.patch.object(cl.urllib.request, "urlopen", answering(code)):

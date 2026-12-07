@@ -3,7 +3,7 @@
 This runbook is for the people who look after the pipeline day to day. You do not need to be a
 developer. Where you need to type a command, it is shown in full, ready to copy and paste.
 
-> **Status (checked 30 November 2026):** the repository is on GitHub and its everyday workflows run
+> **Status (checked 7 December 2026):** the repository is on GitHub and its everyday workflows run
 > there: tests, accessibility, content health, CodeQL and `publish portal`, which publishes the portal
 > to GitHub Pages. The weekly data quality pipeline (`.github/workflows/dq-pipeline.yml`) had its
 > first scheduled run on Monday 9 November 2026. It succeeded and committed "Data quality results as
@@ -11,7 +11,7 @@ developer. Where you need to type a command, it is shown in full, ready to copy 
 > made no commit, as designed. The third, on 23 November, failed before measuring anything: its
 > test step found the offline documentation bundle out of date, because a documentation change that
 > morning had not rebuilt it. That was fixed the same evening (pull requests #63 and #64) and `main`
-> has been green since. It is set for 06:17 UTC every Monday, but GitHub often starts scheduled runs hours
+> has been green since. The fourth, on 30 November, succeeded. It is set for 06:17 UTC every Monday, but GitHub often starts scheduled runs hours
 > late (the first one started at 16:11 UTC).
 
 ## 1. What the pipeline does

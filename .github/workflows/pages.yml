@@ -8,7 +8,11 @@ on:
   schedule: [{cron: "37 5 * * *"}]
   workflow_dispatch:
 permissions: {contents: read, issues: read, pages: write, id-token: write}
-concurrency: {group: pages, cancel-in-progress: true}
+# Only runs that publish share the "pages" group. Any other issue label event gets a group of its own, so it
+# can no longer cancel a publish that is under way (on 7 December a contribution's labels cancelled the publish of #84).
+concurrency:
+  group: ${{ (github.event_name != 'issues' || github.event.label.name == 'published' || github.event.label.name == 'withdrawn') && 'pages' || format('pages-skip-{0}', github.run_id) }}
+  cancel-in-progress: true
 jobs:
   build:
     # On issue events, only when a moderator publishes or withdraws something
