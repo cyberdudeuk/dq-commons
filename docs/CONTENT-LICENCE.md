@@ -9,7 +9,7 @@ results and reports) are licensed under the
 [Creative Commons Attribution 4.0 International licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 You may share and adapt them for any purpose, including commercially, as long as you give
 appropriate credit, link to the licence and say if you made changes. Credit: "Public Sector Data
-Quality Commons, Emanuel Silva and contributors, CC BY 4.0".
+Quality Commons, cyberdudeuk and contributors, CC BY 4.0".
 
 The owner's decision is recorded as D-LIC-01 in [`DECISIONS.md`](DECISIONS.md) (15 November 2026).
 

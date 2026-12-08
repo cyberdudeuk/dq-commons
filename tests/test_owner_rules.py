@@ -181,8 +181,9 @@ def privacy_problems(page, name, screening):
     out = []
     if "will be named here" in sec:
         out.append("controller still a placeholder")
-    if not re.search(r"Data controller:</b>\s*" + re.escape(name), sec):
-        out.append(f"controller is not {name}")
+    # The controller is a named individual (UK GDPR Art. 13); it need not match the pseudonymous citation holder.
+    if not re.search(r"Data controller:</b>\s*" + (re.escape(name) if name else r"[A-Z]\w+ \w+"), sec):
+        out.append(f"controller is not named{' as ' + name if name else ''}")
     if 'href="build.html#contact"' not in sec or "issues/new/choose" not in sec:
         out.append("contact route is not the contact form and GitHub issue form")
     if EMAIL.search(sec):
@@ -197,7 +198,7 @@ def privacy_problems(page, name, screening):
 class Privacy(unittest.TestCase):
     def test_controller_named_and_dpia_status_from_screening(self):
         self.assertEqual(privacy_problems(read("portal/src/pages/accessibility.html"),
-                                          holder(yaml.safe_load(read("CITATION.cff"))),
+                                          None,
                                           read("docs/EQUALITY-AND-DATA-PROTECTION-SCREENING.md")), [])
 
 

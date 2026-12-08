@@ -230,7 +230,7 @@ Third-party data keeps its source's licence: the files copied from other publish
 
 ## Ownership
 
-- **Copyright holder:** Emanuel Silva, as named in [`CITATION.cff`](CITATION.cff), and the contributors.
-- **GitHub account:** the [cyberdudeuk](https://github.com/cyberdudeuk) account that holds this repository is Emanuel Silva's.
+- **Copyright holder:** cyberdudeuk, as named in [`CITATION.cff`](CITATION.cff), and the contributors.
+- **GitHub account:** the [cyberdudeuk](https://github.com/cyberdudeuk) account holds this repository.
 - **Status:** this is a personal project. No public body owns or endorses it, and it is not an official government product or standard.
 - **Contact:** by the [contact form](https://cyberdudeuk.github.io/dq-commons/build.html#contact) or a [GitHub issue form](https://github.com/cyberdudeuk/dq-commons/issues/new/choose) only.
