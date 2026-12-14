@@ -2,7 +2,7 @@
 
 1. DCAT-AP-UK (https://github.com/cyberdudeuk/dcat-ap-uk), the UK application profile of DCAT. Checked with the
    profile's own validator, copied unchanged into catalogue/vendor/dcat-ap-uk (needs Node.js, no network).
-2. The UK cross-government Metadata Exchange Model (MEM, https://github.com/co-cddo/ukgov-metadata-exchange-model).
+2. The UK cross-government Metadata Exchange Model (MEM, https://github.com/gds-dtx/ukgov-metadata-exchange-model).
    Checked here against the required slots and value lists of its Dataset class, copied into
    catalogue/vendor/ukgov-metadata-exchange-model/mem-dataset.json.
 
@@ -70,7 +70,7 @@ def refresh_mem(repo: Path) -> None:
     ds = slots("Dataset")
     commit = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     doc = {
-        "source": "https://github.com/co-cddo/ukgov-metadata-exchange-model", "commit": commit,
+        "source": "https://github.com/gds-dtx/ukgov-metadata-exchange-model", "commit": commit,
         "licence": OGL, "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
         "dataset_slots": ds,
         "required": [s for s in ds if model["slots"].get(s, {}).get("required")],
@@ -231,7 +231,7 @@ def main() -> dict:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--refresh-mem", type=Path, help="checkout of co-cddo/ukgov-metadata-exchange-model to copy the lists from")
+    ap.add_argument("--refresh-mem", type=Path, help="checkout of gds-dtx/ukgov-metadata-exchange-model to copy the lists from")
     a = ap.parse_args()
     if a.refresh_mem:
         refresh_mem(a.refresh_mem)

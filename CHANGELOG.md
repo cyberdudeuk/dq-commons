@@ -4,6 +4,10 @@ Releases and version numbers come from `knowledge/releases.yaml`, which also fee
 
 ## Unreleased
 
+### Fixed (metadata exchange model links, 14 December 2026)
+
+- The UK Cross-Government Metadata Exchange Model moved from co-cddo to gds-dtx. GitHub does not redirect Pages sites after a move, so links to co-cddo.github.io/ukgov-metadata-exchange-model returned 404. The standards catalogue, standards-applied list, related repositories, tooling page, research note, LinkML model header and `check_standards.py` now point at gds-dtx; the documentation bundle is regenerated. Vendored copies keep the co-cddo address they were taken from, as a record of their source.
+
 ### Changed (catalogue harvest matched to the Power BI model's checks, 6 December 2026)
 
 - The harvest reads the licence, update frequency and bounding box extras, and decodes free-text licences, removing any email address or phone number they contain (D-CAT-03). Nine of the model's checks now agree with the CSV within 0.4 points, held by a test; CDA-3, DQ-1 and DGU-3 are recorded as known gaps. Open licences rise from 22,071 to 28,558 and "no licence recorded" falls from 38,789 to 27,391 because of the corrected definition. See docs/BUILD-LOG.md.
