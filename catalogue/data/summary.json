@@ -1,10 +1,10 @@
 {
-  "built": "2026-12-07",
-  "fingerprint": "f676fbb3e96e1e99",
+  "built": "2026-12-14",
+  "fingerprint": "e94abecd7eca2473",
   "sources": {
-    "govuk_organisations": "2026-12-07T03:49:37Z",
-    "datagovuk_publishers": "2026-12-07T03:49:37Z",
-    "datagovuk_datasets": "2026-12-07T03:49:37Z"
+    "govuk_organisations": "2026-12-14T10:15:31Z",
+    "datagovuk_publishers": "2026-12-14T10:15:31Z",
+    "datagovuk_datasets": "2026-12-14T10:15:31Z"
   },
   "organisations_in_scope": 1333,
   "organisations_by_applicability": {
@@ -21,47 +21,47 @@
     "not in scope (not a public body)": 13
   },
   "datagovuk": {
-    "datasets": 61248,
+    "datasets": 61564,
     "publishers": 1044,
-    "no_licence_recorded": 27434,
-    "current_created_or_covering_last_2_years": 15289,
+    "no_licence_recorded": 27779,
+    "current_created_or_covering_last_2_years": 15638,
     "bulk_refresh_days": {
-      "2026-07-08": 8865,
-      "2026-12-04": 4784,
-      "2026-11-27": 3483,
+      "2026-07-08": 8857,
+      "2026-12-11": 4533,
+      "2026-11-27": 3396,
       "2026-09-25": 2633,
       "2026-07-13": 2159,
       "2025-08-26": 1398,
       "2016-02-10": 1395,
-      "2026-11-06": 1360,
+      "2026-11-06": 1356,
       "2013-12-12": 1266,
       "2018-05-17": 1037
     },
-    "with_a_purpose": 36687,
-    "series": 38254,
+    "with_a_purpose": 36974,
+    "series": 38258,
     "published_under_abolished_councils": 865
   },
   "candidate_assets": {
-    "total": 2727,
+    "total": 2724,
     "from_top_75": 75,
     "from_govuk_services": 225,
     "council_asset_types": 32,
-    "from_datagovuk": 2395,
-    "strong": 287,
+    "from_datagovuk": 2392,
+    "strong": 288,
     "uk_cda_metadata_known": {
       "1 of 11": 1,
       "2 of 11": 299,
       "3 of 11": 32,
-      "4 of 11": 513,
-      "5 of 11": 991,
-      "6 of 11": 891
+      "4 of 11": 509,
+      "5 of 11": 990,
+      "6 of 11": 893
     },
     "by_purpose": {
-      "P1": 2002,
+      "P1": 2003,
       "P2": 293,
       "P3": 358,
-      "P4": 823,
-      "P5": 967,
+      "P4": 820,
+      "P5": 963,
       "P6": 245,
       "P7": 65
     }
