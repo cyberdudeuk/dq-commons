@@ -112,7 +112,7 @@ github:
 - {group: "This project", name: "Discussions", url: "https://github.com/cyberdudeuk/dq-commons/discussions", what: "Questions, ideas and co-design, in the open."}
 - {group: "UK government", name: "alphagov", url: "https://github.com/alphagov", what: "Government Digital Service: GOV.UK, the design system and more."}
 - {group: "UK government", name: "co-cddo", url: "https://github.com/co-cddo", what: "Cross-government data and digital standards work."}
-- {group: "UK government", name: "co-cddo/ukgov-metadata-exchange-model", url: "https://github.com/co-cddo/ukgov-metadata-exchange-model", what: "The cross-government metadata model the Weaver aligns with."}
+- {group: "UK government", name: "gds-dtx/ukgov-metadata-exchange-model", url: "https://github.com/gds-dtx/ukgov-metadata-exchange-model", what: "The cross-government metadata model the Weaver aligns with."}
 - {group: "UK government", name: "ONSdigital", url: "https://github.com/ONSdigital", what: "Office for National Statistics code."}
 - {group: "UK government", name: "i-dot-ai", url: "https://github.com/i-dot-ai", what: "Incubator for Artificial Intelligence."}
 - {group: "UK government", name: "gds-dtx", url: "https://github.com/gds-dtx", what: "Related digital transformation work."}

@@ -19,7 +19,7 @@ Date: 14 October 2026. Interactive version: the "Public Sector DQ Tooling Atlas"
 2. **Planning data has the most mature model.** `digital-land/specification`:
    - `issue-type.csv` holds 45 issue types, each with a severity, a quality dimension, and whether the council or MHCLG must fix it.
    - `quality.csv` defines a 7-level ladder: none, some, indicative, verifiable, authoritative, usable, trustworthy.
-3. **The CDDO metadata exchange model has no quality properties.** `co-cddo/ukgov-metadata-exchange-model` is LinkML, outputs DCAT, JSON Schema and SHACL, and has no quality slots. So CDA baseline scores can't be exchanged in a machine-readable way.
+3. **The CDDO metadata exchange model has no quality properties.** `gds-dtx/ukgov-metadata-exchange-model` is LinkML, outputs DCAT, JSON Schema and SHACL, and has no quality slots. So CDA baseline scores can't be exchanged in a machine-readable way.
 4. **Dimension coverage is uneven.** Repos mentioning each dimension, out of 21:
 
    | Dimension | Repos |
@@ -59,7 +59,7 @@ Date: 14 October 2026. Interactive version: the "Public Sector DQ Tooling Atlas"
 - best-practice-and-impact/Data-Quality-Question-Bank, best-practice-and-impact/admin-data-quality-stats, best-practice-and-impact/dqhub-resources, best-practice-and-impact/qa-of-code-guidance
 - moj-analytical-services/splink
 - nhsengland/quality-assurance-framework-for-data-linkage
-- co-cddo/ukgov-metadata-exchange-model
+- gds-dtx/ukgov-metadata-exchange-model
 - DFE-Digital/dfe-reference-data
 - alphagov/GDS-Accessibility-Monitoring-Platform-Data-Audit-2022
 - data-cleaning/validate (Statistics Netherlands)

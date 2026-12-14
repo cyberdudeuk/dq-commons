@@ -64,7 +64,7 @@ All in `data/` (built) and `reference/` (kept by hand). Every column is describe
 | `data/local-authority-asset-gaps.csv` | Every council and every asset type it holds: who it is shared with, whether it holds personal data, who is at risk, and found or gap |
 | `data/cda-return-starter.csv` | A head start on the annual critical data asset return for the 246 strong candidates, in the layout of `dqkit/cdareturn.py`. Only what public evidence says is filled in |
 | `data/candidates.dcat-ap-uk.json` | Every candidate as a [DCAT-AP-UK](https://github.com/cyberdudeuk/dcat-ap-uk) record (one per line). Never marked as a critical data asset: only owners designate |
-| `data/candidates.mem.json` | Every candidate as a [Metadata Exchange Model](https://github.com/co-cddo/ukgov-metadata-exchange-model) Dataset record, as far as public evidence goes |
+| `data/candidates.mem.json` | Every candidate as a [Metadata Exchange Model](https://github.com/gds-dtx/ukgov-metadata-exchange-model) Dataset record, as far as public evidence goes |
 | `data/standards-conformance.csv` | Each candidate checked against both: what is missing, what only the owner can supply, what public evidence could fill, and the gaps the standards themselves cause |
 | `data/standards-summary.json` | Counts of the same |
 | `data/catalogue.jsonld` | Organisations and candidate assets as linked data (DCAT 3 and W3C ORG) |
@@ -126,7 +126,7 @@ The standards check uses each standard's own rules, copied into `vendor/` so it 
 DCAT-AP-UK's validator and profile (MIT, `vendor/dcat-ap-uk/`) and the Metadata Exchange Model's Dataset
 slots, value lists and organisations (Open Government Licence, `vendor/ukgov-metadata-exchange-model/`).
 To pick up a newer model, run `python catalogue/check_standards.py --refresh-mem PATH` with a checkout of
-co-cddo/ukgov-metadata-exchange-model. To pick up a newer profile, copy `site_src/validator.js` and the
+gds-dtx/ukgov-metadata-exchange-model. To pick up a newer profile, copy `site_src/validator.js` and the
 built `site/downloads/profile.json` from dcat-ap-uk.
 
 The workflow `.github/workflows/cda-catalogue.yml` does this every Sunday night and saves the result only
@@ -145,7 +145,7 @@ publisher to `SUCCESSORS` in `build_catalogue.py`.
   agent (`managed-agents/`) reads the catalogue to choose what to assess; `dqkit/cdareturn.py` and the
   Weaver (`dqkit/weaver.py`) are reused for the return layout and the metadata check.
 - In other repositories: `reference/related-repositories.csv` lists 66, with evidence. The closest are the
-  [UK Cross-Government Metadata Exchange Model](https://github.com/co-cddo/ukgov-metadata-exchange-model),
+  [UK Cross-Government Metadata Exchange Model](https://github.com/gds-dtx/ukgov-metadata-exchange-model),
   the [API catalogue](https://github.com/co-cddo/api-catalogue) (data services are data assets too),
   [alphagov/datagovuk](https://github.com/alphagov/datagovuk) (the National Data Library), the
   [opengovernment-uk](https://github.com/cyberdudeuk/opengovernment-uk) register,
@@ -184,5 +184,5 @@ council codes from the Office for National Statistics (Open Government Licence v
 
 `vendor/dcat-ap-uk/` is copied unchanged from [dcat-ap-uk](https://github.com/cyberdudeuk/dcat-ap-uk) (MIT,
 licence alongside). `vendor/ukgov-metadata-exchange-model/mem-dataset.json` holds lists from the
-[UK Cross-Government Metadata Exchange Model](https://github.com/co-cddo/ukgov-metadata-exchange-model) and
+[UK Cross-Government Metadata Exchange Model](https://github.com/gds-dtx/ukgov-metadata-exchange-model) and
 contains public sector information licensed under the Open Government Licence v3.0.

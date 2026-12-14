@@ -1,5 +1,5 @@
 # Proposed extension to the UK Cross-Government Metadata Exchange Model
-# (https://github.com/co-cddo/ukgov-metadata-exchange-model) — decision D-014.
+# (https://github.com/gds-dtx/ukgov-metadata-exchange-model) — decision D-014.
 #
 # It adds the quality properties the model is missing, so that a critical data
 # asset (CDA) can carry its data quality action plan (DQAP) and baseline results
