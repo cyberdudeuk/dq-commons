@@ -1,6 +1,6 @@
 # Data quality run: National Data Library chart data
 
-- **Measured as of:** 2026-12-07 (run at 2026-12-07T19:13:31Z)
+- **Measured as of:** 2026-12-15 (run at 2026-12-15T01:32:40Z)
 - **Owner:** National Data Library team
 - **Assets:** 8 (0 measured this run)
 - **Rules meeting target:** 43 of 49
@@ -22,7 +22,7 @@
 
 ## What changed since the last run
 
-Compared with the run measured on 2026-11-09.
+Compared with the run measured on 2026-12-07.
 
 ### New issues
 
@@ -56,7 +56,7 @@ None this run.
 | CDA-2 Time period stated (temporalCoverage) | 70.2 | 90.0 | High |
 | CDA-3 Licence stated for the asset | 50.0 | 90.0 | High |
 | CDA-4 Schema or standard declared (conformsTo) | 11.3 | 90.0 | High |
-| NDL-1 Up to date (checked in the last 6 months) | 61.3 | 97.5 | High |
+| NDL-1 Up to date (checked in the last 6 months) | 60.1 | 97.5 | High |
 | NDL-2 Update frequency stated | 32.1 | 90.0 | High |
 | NDL-3 Every data link names its publisher | 41.1 | 75.0 | Medium |
 | NDL-4 Links go to authoritative public sector sources | 91.1 | 75.0 | Meets target |
