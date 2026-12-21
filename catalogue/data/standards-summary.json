@@ -1,35 +1,35 @@
 {
- "candidates": 2724,
+ "candidates": 2730,
  "dcat_ap_uk_levels": {
-  "Does not conform": 2724
+  "Does not conform": 2730
  },
  "dcat_ap_uk_missing": {
-  "contactPoint": 2724,
-  "securityClassification": 2724,
-  "accrualPeriodicity": 2724,
-  "accessRights": 1780,
-  "licence": 1780,
+  "contactPoint": 2730,
+  "securityClassification": 2730,
+  "accrualPeriodicity": 2730,
+  "accessRights": 1785,
+  "licence": 1785,
   "publisher": 33
  },
  "dcat_ap_uk_if_designated_also": {
-  "created": 2724,
-  "conformsTo": 2724,
-  "temporal": 2724,
+  "created": 2730,
+  "conformsTo": 2730,
+  "temporal": 2730,
   "creator": 33
  },
  "mem_conforming": 0,
  "mem_publisher_not_listed": 361,
  "owner_to_supply": {
-  "accrualPeriodicity": 2724,
-  "conformsTo": 2724,
-  "contactPoint": 2724,
-  "created": 2724,
-  "securityClassification": 2724,
-  "temporal": 2724,
-  "updateFrequency": 2724,
-  "version": 2724,
-  "accessRights": 1780,
-  "licence": 1780
+  "accrualPeriodicity": 2730,
+  "conformsTo": 2730,
+  "contactPoint": 2730,
+  "created": 2730,
+  "securityClassification": 2730,
+  "temporal": 2730,
+  "updateFrequency": 2730,
+  "version": 2730,
+  "accessRights": 1785,
+  "licence": 1785
  },
  "gap_from_public_evidence": {
   "creator": 33,

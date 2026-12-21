@@ -1,10 +1,10 @@
 {
-  "built": "2026-12-14",
-  "fingerprint": "e94abecd7eca2473",
+  "built": "2026-12-21",
+  "fingerprint": "85d00545cab4305f",
   "sources": {
-    "govuk_organisations": "2026-12-14T10:15:31Z",
-    "datagovuk_publishers": "2026-12-14T10:15:31Z",
-    "datagovuk_datasets": "2026-12-14T10:15:31Z"
+    "govuk_organisations": "2026-12-21T01:35:47Z",
+    "datagovuk_publishers": "2026-12-21T01:35:47Z",
+    "datagovuk_datasets": "2026-12-21T01:35:47Z"
   },
   "organisations_in_scope": 1333,
   "organisations_by_applicability": {
@@ -21,48 +21,48 @@
     "not in scope (not a public body)": 13
   },
   "datagovuk": {
-    "datasets": 61564,
+    "datasets": 61879,
     "publishers": 1044,
-    "no_licence_recorded": 27779,
-    "current_created_or_covering_last_2_years": 15638,
+    "no_licence_recorded": 28081,
+    "current_created_or_covering_last_2_years": 15957,
     "bulk_refresh_days": {
-      "2026-07-08": 8857,
-      "2026-12-11": 4533,
-      "2026-11-27": 3396,
-      "2026-09-25": 2633,
+      "2026-07-08": 8856,
+      "2026-12-18": 4893,
+      "2026-11-27": 3362,
+      "2026-09-25": 2630,
       "2026-07-13": 2159,
       "2025-08-26": 1398,
       "2016-02-10": 1395,
-      "2026-11-06": 1356,
+      "2026-11-06": 1339,
       "2013-12-12": 1266,
       "2018-05-17": 1037
     },
-    "with_a_purpose": 36974,
-    "series": 38258,
+    "with_a_purpose": 37243,
+    "series": 38296,
     "published_under_abolished_councils": 865
   },
   "candidate_assets": {
-    "total": 2724,
+    "total": 2730,
     "from_top_75": 75,
     "from_govuk_services": 225,
     "council_asset_types": 32,
-    "from_datagovuk": 2392,
+    "from_datagovuk": 2398,
     "strong": 288,
     "uk_cda_metadata_known": {
       "1 of 11": 1,
       "2 of 11": 299,
       "3 of 11": 32,
       "4 of 11": 509,
-      "5 of 11": 990,
-      "6 of 11": 893
+      "5 of 11": 991,
+      "6 of 11": 898
     },
     "by_purpose": {
-      "P1": 2003,
+      "P1": 2009,
       "P2": 293,
       "P3": 358,
-      "P4": 820,
+      "P4": 824,
       "P5": 963,
-      "P6": 245,
+      "P6": 246,
       "P7": 65
     }
   },
@@ -70,7 +70,7 @@
     "authorities": 398,
     "on_datagovuk": 289,
     "expected_asset_records": 8516,
-    "found_on_datagovuk": 860,
+    "found_on_datagovuk": 857,
     "by_nation": {
       "England": {
         "authorities": 333,
@@ -98,7 +98,7 @@
       "LA02": {
         "name": "Brownfield land register",
         "expected": 296,
-        "found": 171
+        "found": 170
       },
       "LA03": {
         "name": "Planning applications and decisions",
@@ -158,7 +158,7 @@
       "LA14": {
         "name": "Electoral register",
         "expected": 350,
-        "found": 55
+        "found": 54
       },
       "LA15": {
         "name": "Registration of births, deaths and marriages",
@@ -233,7 +233,7 @@
       "LA29": {
         "name": "Local air quality",
         "expected": 361,
-        "found": 89
+        "found": 88
       },
       "LA30": {
         "name": "Blue Badges",
