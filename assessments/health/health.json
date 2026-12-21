@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-14",
+  "as_of": "2026-12-21",
   "version": "2.16.1",
   "counts": {
     "error": 0,
     "warning": 0,
-    "note": 4
+    "note": 5
   },
   "verification": {
     "by_file": {
@@ -86,6 +86,12 @@
       "check": "freshness",
       "where": "events.yaml events/e-irm-dai-2026",
       "message": "Event ended on 2026-11-06: the page shows it as past; remove it after a year."
+    },
+    {
+      "level": "note",
+      "check": "freshness",
+      "where": "events.yaml events/e-unssc-dq-python-2026",
+      "message": "Event ended on 2026-11-20: the page shows it as past; remove it after a year."
     },
     {
       "level": "note",
