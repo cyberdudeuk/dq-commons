@@ -5,9 +5,9 @@
   "title": "National Data Library chart data",
   "owner": "National Data Library team"
  },
- "as_of": "2026-12-15",
- "run_at": "2026-12-15T01:32:40Z",
- "fingerprint": "2b0209d0355afe8d",
+ "as_of": "2026-12-21",
+ "run_at": "2026-12-21T15:07:28Z",
+ "fingerprint": "5b1b55759b4fe51e",
  "totals": {
   "assets": 8,
   "assets_measured": 0,
@@ -909,12 +909,12 @@
  "metadata": {
   "records_file": "assessments/ndl/harvest.jsonl",
   "records": 84,
-  "mean_score": 50.6,
+  "mean_score": 50.4,
   "mean_cda_coverage": 46.4,
   "rag": {
    "green": 1,
-   "amber": 45,
-   "red": 38
+   "amber": 44,
+   "red": 39
   },
   "checks": [
    {
@@ -1027,10 +1027,10 @@
     "source": "NDL",
     "dimension": "metadata",
     "applicable": 84,
-    "pass": 17,
-    "partial": 67,
+    "pass": 13,
+    "partial": 71,
     "fail": 0,
-    "performance": 60.1,
+    "performance": 57.7,
     "target": 97.5,
     "priority": "High"
    },
@@ -1180,7 +1180,7 @@
   ]
  },
  "changes": {
-  "compared_with": "2026-12-07",
+  "compared_with": "2026-12-15",
   "new": [],
   "resolved": [],
   "still_open": [
