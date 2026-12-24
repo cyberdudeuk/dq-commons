@@ -12,7 +12,7 @@ questions:
 - asked: A department, to the maintainer, November 2026
   question: Who else runs a master data management tool such as Semarchy, and what did they learn about hosting, releases, support, vulnerabilities and accessibility?
   answer: Public notices name Semarchy at UKHSA, Genomics England and Defra, and HMCTS deploys it on Azure. The repos asset catalogue's register of expertise lists every public body with evidence of each tool. See Semarchy under Connectors, and the DAM playbooks' plays for choosing a master data tool with exit in mind.
-  links: ["https://cyberdudeuk.github.io/github-repos-asset-catalogue/#tooling"]
+  links: ["https://gds-dtx.github.io/github-repos-asset-catalogue/#tooling"]
 - asked: Knowledge Hub, Cross-Government Data Management Community, October 2026
   question: How should a department scope and cost Microsoft Fabric capacity?
   answer: Microsoft's method is a trial capacity on one workload, measured with the Fabric Capacity Metrics app, then scaled until utilisation stays within limits; the Fabric SKU Estimator gives a first budget figure. Public notices from 35 buyers name Azure Synapse or Microsoft Fabric.

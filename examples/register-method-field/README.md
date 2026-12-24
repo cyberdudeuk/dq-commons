@@ -32,7 +32,7 @@ electronic access to DWP's Citizen Application Programming Interface (CAPI) will
 - **Fixing the records alone won't do it, because the model is the cause.** The fix belongs at the source: the
   register's owner could let an agreement record more than one method and link the API catalogue entry it uses. A
   matching change to DCAT-AP-UK is proposed in
-  [cyberdudeuk/dcat-ap-uk#34](https://github.com/cyberdudeuk/dcat-ap-uk/issues/34).
+  [cyberdudeuk/dcat-ap-uk#34](https://github.com/gds-dtx/dcat-ap-uk/issues/34).
 - **The register counts agreements, not volume.** The largest flows, such as payroll earnings for Universal Credit,
   run under other legal gateways and aren't in it.
 
@@ -74,5 +74,5 @@ example is the Commons' own content under CC BY 4.0.
 
 - [NDL PubSec MCP](https://cyberdudeuk.github.io/ndl-pubsec-mcp/#exchanges) maps data exchanges by journey, and
   explains the register's figures and their limits.
-- The [GitHub Repos Asset Catalogue](https://cyberdudeuk.github.io/github-repos-asset-catalogue/) API view links
+- The [GitHub Repos Asset Catalogue](https://gds-dtx.github.io/github-repos-asset-catalogue/) API view links
   government APIs to those exchanges.
