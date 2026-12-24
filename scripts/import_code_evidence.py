@@ -62,7 +62,7 @@ def main(path: str) -> None:
     standards = [{"name": n, "repos": sum(lv[n].values()), "applied_in_data": lv[n][3] + lv[n][4], "every_record": lv[n][4],
                   "orgs": len(orgs[n]), "examples": ex[n]} for n in sorted(lv, key=lambda n: -sum(lv[n].values()))]
     out = {"review": {"last_reviewed": date.today().isoformat(), "owner_role": "Product owner (Commons)"},
-           "source": {"name": "GitHub Repos Asset Catalogue (open edition)", "url": "https://cyberdudeuk.github.io/github-repos-asset-catalogue/",
+           "source": {"name": "GitHub Repos Asset Catalogue (open edition)", "url": "https://gds-dtx.github.io/github-repos-asset-catalogue/",
                       "version": d.get("version", ""), "data_as_of": d["meta"].get("ref_date", ""), "licence": "Open Government Licence v3.0",
                       "method": "Counts of public code projects whose files, dependencies or infrastructure (in code) or names and descriptions show each knowledge area, and standards graded 1 to 4 per repository (mentioned, schema or profile, applied in data, every record). Evidence of use, not a census: private code and catalogue databases are not visible."},
            "levels": {int(k): v for k, v in S["levels"].items()},

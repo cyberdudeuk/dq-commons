@@ -4,7 +4,7 @@ review:
   owner_role: Product owner (Commons)
 source:
   name: GitHub Repos Asset Catalogue (open edition)
-  url: https://cyberdudeuk.github.io/github-repos-asset-catalogue/
+  url: https://gds-dtx.github.io/github-repos-asset-catalogue/
   version: 7.15.0
   data_as_of: '2026-10-08'
   licence: Open Government Licence v3.0

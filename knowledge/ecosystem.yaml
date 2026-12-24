@@ -24,9 +24,9 @@ portals:
   - id: dam
     name: DAM capability playbooks
     short: DAM playbooks
-    url: https://cyberdudeuk.github.io/dam-capability-playbooks/
-    repo: https://github.com/cyberdudeuk/dam-capability-playbooks
-    xref: https://cyberdudeuk.github.io/dam-capability-playbooks/data/xref.json
+    url: https://gds-dtx.github.io/dam-capability-playbooks/
+    repo: https://github.com/gds-dtx/dam-capability-playbooks
+    xref: https://gds-dtx.github.io/dam-capability-playbooks/data/xref.json
     status: Prototype guidance for the DAM Policy
     hue: 1
     role: "Implement the Data Asset Management Policy: every requirement, step-by-step governance, cataloguing and quality methods, sector supplements, capabilities and delivery practices."
@@ -35,8 +35,8 @@ portals:
   - id: cat
     name: GitHub Repos Asset Catalogue
     short: Repos catalogue
-    url: https://cyberdudeuk.github.io/github-repos-asset-catalogue/
-    repo: https://github.com/cyberdudeuk/github-repos-asset-catalogue
+    url: https://gds-dtx.github.io/github-repos-asset-catalogue/
+    repo: https://github.com/gds-dtx/github-repos-asset-catalogue
     xref: ""
     status: Specialist evidence tool
     hue: 2

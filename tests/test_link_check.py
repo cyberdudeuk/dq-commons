@@ -5,6 +5,7 @@ reported as broken 404s, though they are identifiers that are never fetched, and
 reported as broken because GitHub answered 503 to the checker. Each test has a deliberate break.
 """
 import importlib.util
+import re
 import unittest
 import unittest.mock as mock
 import urllib.error
@@ -36,6 +37,14 @@ class LinkCheck(unittest.TestCase):
         self.assertNotIn(ns, cl.collect())
         with mock.patch.object(cl, "IDENTIFIERS", ("https://never.invalid/",)):
             self.assertIn(ns, cl.collect())
+
+    def test_moved_projects_use_their_new_address(self):
+        # Five projects moved to gds-dtx on 9 December 2026. GitHub does not redirect Pages sites, so old addresses break.
+        old = re.compile(r"https://cyberdudeuk\.github\.io/(dam-capability-playbooks|dam-policy-explorer|dcat-ap-uk|dsit-aoc-2026|github-repos-asset-catalogue)\b")
+        self.assertFalse([u for u in cl.collect() if old.match(u)])
+        # deliberate break: the pattern must catch an old address and leave this site's own alone
+        self.assertTrue(old.match("https://cyberdudeuk.github.io/github-repos-asset-catalogue/#tooling"))
+        self.assertFalse(old.match("https://cyberdudeuk.github.io/dq-commons/"))
 
     def test_rate_limit_and_busy_server_are_checked_by_hand(self):
         for code in (429, 503):

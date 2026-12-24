@@ -4,6 +4,10 @@ Releases and version numbers come from `knowledge/releases.yaml`, which also fee
 
 ## Unreleased
 
+### Fixed (links to projects that moved to gds-dtx, 24 December 2026)
+
+- Links to the GitHub Repos Asset Catalogue and the DAM capability playbooks use their gds-dtx addresses. Both moved on 9 December 2026, and GitHub does not redirect Pages sites after a move. A test in `tests/test_link_check.py` fails if an old address returns. The vendored DCAT-AP-UK validator is unchanged: it is a pinned copy.
+
 ### Fixed (metadata exchange model links, 14 December 2026)
 
 - The UK Cross-Government Metadata Exchange Model moved from co-cddo to gds-dtx. GitHub does not redirect Pages sites after a move, so links to co-cddo.github.io/ukgov-metadata-exchange-model returned 404. The standards catalogue, standards-applied list, related repositories, tooling page, research note, LinkML model header and `check_standards.py` now point at gds-dtx; the documentation bundle is regenerated. Vendored copies keep the co-cddo address they were taken from, as a record of their source.
