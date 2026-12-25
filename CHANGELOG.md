@@ -4,6 +4,10 @@ Releases and version numbers come from `knowledge/releases.yaml`, which also fee
 
 ## Unreleased
 
+### Fixed (source labels on gds-dtx links, 25 December 2026)
+
+- Links to gds-dtx.github.io now carry the "Official" source label, as co-cddo links already did. Since the metadata exchange model and other projects moved to gds-dtx, the portal had labelled them "Other source". A test holds the list.
+
 ### Fixed (links to projects that moved to gds-dtx, 24 December 2026)
 
 - Links to the GitHub Repos Asset Catalogue and the DAM capability playbooks use their gds-dtx addresses. Both moved on 9 December 2026, and GitHub does not redirect Pages sites after a move. A test in `tests/test_link_check.py` fails if an old address returns. The vendored DCAT-AP-UK validator is unchanged: it is a pinned copy.
