@@ -116,6 +116,16 @@ class Shell(unittest.TestCase):
         for needle in ('id="dqp-disp-open"', 'name="fs" value="150"', 'value="high"', "dqp-display", "dqp-src", "dqp-journey", 'data-k="official"' if False else "official"):
             self.assertIn(needle, s)
 
+    def test_government_pages_sites_are_labelled_official(self):
+        # Projects moved from co-cddo and cyberdudeuk to gds-dtx in December 2026; their links read "Other source" until it was listed
+        s = (ROOT / "portal" / "src" / "shell.html").read_text(encoding="utf-8")
+        gov = re.compile(re.search(r"GOVPAGES = /(.+?)/;", s).group(1))
+        for host in ("gds-dtx.github.io", "co-cddo.github.io", "alphagov.github.io"):
+            self.assertTrue(gov.search(host), host)
+        # deliberate break: a look-alike or unlisted address must not be called official
+        for host in ("gds-dtx.github.io.example.org", "not-gds-dtx.github.io", "example.github.io"):
+            self.assertFalse(gov.search(host), host)
+
 
 if __name__ == "__main__":
     unittest.main()
