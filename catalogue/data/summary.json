@@ -1,16 +1,16 @@
 {
-  "built": "2026-12-21",
-  "fingerprint": "85d00545cab4305f",
+  "built": "2026-12-28",
+  "fingerprint": "8a2c9042433b5408",
   "sources": {
-    "govuk_organisations": "2026-12-21T01:35:47Z",
-    "datagovuk_publishers": "2026-12-21T01:35:47Z",
-    "datagovuk_datasets": "2026-12-21T01:35:47Z"
+    "govuk_organisations": "2026-12-28T02:24:55Z",
+    "datagovuk_publishers": "2026-12-28T02:24:55Z",
+    "datagovuk_datasets": "2026-12-28T02:24:55Z"
   },
-  "organisations_in_scope": 1333,
+  "organisations_in_scope": 1334,
   "organisations_by_applicability": {
     "not required: alignment encouraged (local authority)": 401,
     "check: NHS body (health data has its own governance)": 328,
-    "mandatory (arm's-length body)": 290,
+    "mandatory (arm's-length body)": 291,
     "closed": 111,
     "mandatory (department)": 51,
     "check: type not recorded on data.gov.uk": 50,
@@ -21,13 +21,13 @@
     "not in scope (not a public body)": 13
   },
   "datagovuk": {
-    "datasets": 61879,
+    "datasets": 62139,
     "publishers": 1044,
-    "no_licence_recorded": 28081,
-    "current_created_or_covering_last_2_years": 15957,
+    "no_licence_recorded": 28338,
+    "current_created_or_covering_last_2_years": 16273,
     "bulk_refresh_days": {
-      "2026-07-08": 8856,
-      "2026-12-18": 4893,
+      "2026-07-08": 8855,
+      "2026-12-25": 4425,
       "2026-11-27": 3362,
       "2026-09-25": 2630,
       "2026-07-13": 2159,
@@ -37,8 +37,8 @@
       "2013-12-12": 1266,
       "2018-05-17": 1037
     },
-    "with_a_purpose": 37243,
-    "series": 38296,
+    "with_a_purpose": 37463,
+    "series": 38300,
     "published_under_abolished_councils": 865
   },
   "candidate_assets": {
