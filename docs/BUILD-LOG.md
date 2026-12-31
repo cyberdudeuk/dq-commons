@@ -1,5 +1,13 @@
 # Build journal
 
+## 2026-12-31 — Facts that disagreed with their source (no release)
+- **Found:** a page-by-page comparison of the live portal with a data quality standards paper.
+- **Cause:** counts and dates were typed into pages and not updated when the toolkit, the vocabulary or the department changed.
+- **Fixed:** the tooling page's counts come from the code; the policy date in the conformance record; the Government Digital Service's department in six entries; the baseline page's references to answers that readers never saw.
+- **Checked at source:** GOV.UK dates the data asset management policy 27 May 2026. The metadata and ownership guidance are dated 16 April 2026, and the guidance on identifying assets was updated that day, so those dates stay.
+- **Prevention:** `tests/test_page_facts.py`, four tests.
+- **Not changed:** the outside links in #71, because each replacement must be read at its publisher first.
+
 ## 2026-12-28 — Weekly maintenance check (no release)
 - **Checked:** GitHub Actions since the last check (79 runs): no failures. The data quality pipeline of 21 December and the critical data asset catalogue of 28 December both succeeded. Open issues: contribution #80 is now labelled overdue (decision target was 18 December); link check #71 had the gds-dtx moves fixed by #90 on 24 December, and the other publishers' 404s remain; join request #42 is waiting on the member; the backlog items that need people stay open. Pull requests: #89 (Dependabot) was merged on 23 December; #91 (label gds-dtx links as official sources, with a test) has every check green and is waiting for the owner. Locally: 408 tests passed (3 skipped), 37 of 37 parity cases, content health (0 errors, 0 warnings, 5 notes, unchanged) and the portal build (48 pages).
 - **Changed (documentation only):** this entry, the operations status line, the content health report and the offline bundle.

@@ -4,6 +4,10 @@ Releases and version numbers come from `knowledge/releases.yaml`, which also fee
 
 ## Unreleased
 
+### Fixed (facts that disagreed with their source, 31 December 2026)
+
+- The tooling page's counts of checks, issue types and dimensions are now worked out from the code and the vocabulary at build time (it said 15, 43 and 8; the figures are 17, 45 and 11). `docs/CONFORMANCE.md` dates the data asset management policy 27 May 2026, as GOV.UK does. Six entries now give the Government Digital Service's department as DCMS. The baseline page no longer refers to "earlier AI Mode answers": the table stays, as "What the guidance does not require". New tests in `tests/test_page_facts.py`, each with a deliberate break.
+
 ### Fixed (source labels on gds-dtx links, 25 December 2026)
 
 - Links to gds-dtx.github.io now carry the "Official" source label, as co-cddo links already did. Since the metadata exchange model and other projects moved to gds-dtx, the portal had labelled them "Other source". A test holds the list.
