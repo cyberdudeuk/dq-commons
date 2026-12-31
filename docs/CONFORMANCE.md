@@ -10,7 +10,7 @@ Frameworks page.
 
 | Source | Status | Published or updated |
 |---|---|---|
-| [Data asset management policy in government](https://www.gov.uk/government/publications/data-asset-management-policy-in-government/data-asset-management-policy-in-government) | Mandatory for central government departments and ALBs | 16 April 2026 |
+| [Data asset management policy in government](https://www.gov.uk/government/publications/data-asset-management-policy-in-government/data-asset-management-policy-in-government) | Mandatory for central government departments and ALBs | 27 May 2026 |
 | [Identifying and recording critical data assets](https://www.gov.uk/government/publications/identify-and-record-critical-data-assets/identifying-and-recording-critical-data-assets) | Mandatory, as above | 16 April 2026 |
 | [Recording metadata to describe critical data assets](https://www.gov.uk/government/publications/record-metadata-to-describe-critical-data-assets/recording-metadata-to-describe-critical-data-assets) | Supports the policy | 16 April 2026 |
 | [Data ownership model](https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model) | Supports the policy | 16 April 2026 |

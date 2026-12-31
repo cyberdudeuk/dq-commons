@@ -1,7 +1,7 @@
 """The browser engine (portal/src/js/engine.js) must give the same answers as the Python kit.
 
 Runs scripts/parity_check.py, which compares the two on the NDL chart files, the test data in
-test_dqkit.py, synthetic fixtures covering all 15 checks, the scoring grid, issue operations and
+test_dqkit.py, synthetic fixtures covering every check, the scoring grid, issue operations and
 the exports. Skipped when Node.js is not installed.
 """
 import shutil

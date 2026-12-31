@@ -193,6 +193,18 @@ def history_series(results_dir: Path, port: dict) -> dict:
     return out
 
 
+def count_tokens() -> dict[str, str]:
+    """Counts used in page text, worked out from the toolkit and the vocabulary files."""
+    from dqkit.rules import CHECKS
+
+    def rows(name: str) -> int:
+        with (ROOT / "vocab" / name).open(encoding="utf-8", newline="") as f:
+            return sum(1 for _ in csv.DictReader(f))
+
+    return {"__N_CHECKS__": str(len(CHECKS)), "__N_ISSUE_TYPES__": str(rows("issue-types.csv")),
+            "__N_DIMENSIONS__": str(rows("dimensions.csv"))}
+
+
 def vocab() -> dict:
     """The same vocabulary the parity check gives the browser engine."""
     import sys
@@ -1252,6 +1264,8 @@ def main(argv=None) -> int:
         "__PORTFOLIO__": js_json(port),
         "__HISTORY__": js_json(history_series(results_dir, port)),
         "__VOCAB__": js_json(vocab()),
+        # Counts come from the code and the vocabulary, never typed into a page (the tooling page said 15 checks, not 17).
+        **count_tokens(),
         "__EXAMPLES__": js_json(examples(Path(a.portfolio))),
         "__BASE_CSS__": (SRC / "base.css").read_text(encoding="utf-8"),
         # js-yaml 4.2.0 (MIT, portal/src/js/vendor/js-yaml.LICENSE), bundled so pages work with no CDN:

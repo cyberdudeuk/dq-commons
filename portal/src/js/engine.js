@@ -4,7 +4,7 @@
  * It runs a rules file against a CSV file entirely in the page, with no server, and gives the
  * same answers as the Python kit. scripts/parity_check.py proves that, case by case.
  *
- * Mirrors: framework.py (GOV.UK issues framework scoring), rules.py (the 15 checks), trust.py,
+ * Mirrors: framework.py (GOV.UK issues framework scoring), rules.py (every check), trust.py,
  * pathway.py, operations.py, dqv.py (result_to_dqv) and exporters.py (to_dqap_csv).
  *
  * Usage:   DQ.setVocab(issueTypes, dimensions);  var t = DQ.parseCSV(text);
@@ -582,7 +582,7 @@
   };
 
   // ---------------------------------------------------------------------------------------
-  // 6. The 16 checks (rules.py). Each returns [checked, passed, examples, detail].
+  // 6. The checks (rules.py). Each returns [checked, passed, examples, detail].
   // ---------------------------------------------------------------------------------------
 
   DQ.DEFAULT_ISSUE = { not_null: 'missing-value', required_columns: 'missing-field', unique: 'duplicate-reference',
