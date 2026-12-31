@@ -61,7 +61,7 @@ frameworks:
   pack: uk-gdqf
 - id: uk-dam-policy
   name: Data asset management policy in government
-  publisher: Government Digital Service (DSIT)
+  publisher: Government Digital Service (DCMS since November 2026; formerly DSIT)
   jurisdiction: UK
   sector: Cross-government
   type: policy
@@ -95,7 +95,7 @@ frameworks:
   notes: Not mandatory for the devolved governments, which can adopt it voluntarily.
 - id: uk-dqap
   name: Implement a data quality action plan, and the data quality issues framework
-  publisher: Government Digital Service (DSIT)
+  publisher: Government Digital Service (DCMS since November 2026; formerly DSIT)
   jurisdiction: UK
   sector: Cross-government
   type: guidance
@@ -136,7 +136,7 @@ frameworks:
   pack: uk-dam-cda
 - id: uk-cda-metadata
   name: Recording metadata to describe critical data assets
-  publisher: Government Digital Service (DSIT)
+  publisher: Government Digital Service (DCMS since November 2026; formerly DSIT)
   jurisdiction: UK
   sector: Cross-government
   type: guidance
@@ -152,7 +152,7 @@ frameworks:
   pack: uk-dam-cda
 - id: uk-identify-cda
   name: Identifying and recording critical data assets
-  publisher: Government Digital Service (DSIT)
+  publisher: Government Digital Service (DCMS since November 2026; formerly DSIT)
   jurisdiction: UK
   sector: Cross-government
   type: guidance
@@ -168,7 +168,7 @@ frameworks:
   pack: uk-dam-cda
 - id: uk-data-ownership-model
   name: Data ownership model (data ownership in government)
-  publisher: Government Digital Service (DSIT)
+  publisher: Government Digital Service (DCMS since November 2026; formerly DSIT)
   jurisdiction: UK
   sector: Cross-government
   type: guidance
